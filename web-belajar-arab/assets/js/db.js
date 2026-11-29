@@ -1519,32 +1519,109 @@
             return scores.length > 0 ? scores[0] : null;
         },
 
+        getScore: function(scoreId) {
+            const db = this._getData();
+            const targetId = parseInt(scoreId);
+            const s = (db.scores || []).find(item => parseInt(item.id) === targetId);
+            if (!s) return null;
+            const user = (db.users || []).find(u => u.id === s.user_id) || {};
+            const mat = (db.materials || []).find(m => m.id === s.material_id) || {};
+            return {
+                ...s,
+                nama_lengkap: user.nama_lengkap || s.nama_lengkap || 'Siswa',
+                kelas: user.kelas || s.kelas || '-',
+                judul_indo: mat.judul_indo || s.judul_indo || ('Materi ' + s.material_id),
+                nomor_materi: mat.nomor_materi || s.nomor_materi || s.material_id
+            };
+        },
+
+        updateScore: async function(data) {
+            const db = this._getData();
+            const sId = parseInt(data.id || 0);
+            const idx = (db.scores || []).findIndex(s => parseInt(s.id) === sId);
+            if (idx === -1) {
+                return { success: false, message: 'Data nilai tidak ditemukan!' };
+            }
+            const totalSoal = Math.max(1, parseInt(data.total_soal || db.scores[idx].total_soal || 10));
+            const jawabanBenar = Math.max(0, Math.min(totalSoal, parseInt(data.jawaban_benar ?? 0)));
+            const nilai = Math.max(0, Math.min(100, parseInt(data.nilai ?? Math.round((jawabanBenar / totalSoal) * 100))));
+            const tanggal = (data.tanggal || '').trim() || db.scores[idx].tanggal;
+
+            db.scores[idx] = {
+                ...db.scores[idx],
+                nilai,
+                jawaban_benar: jawabanBenar,
+                total_soal: totalSoal,
+                tanggal
+            };
+            this._saveData(db);
+
+            try {
+                const res = await fetch('/api/update_score', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: sId,
+                        nilai,
+                        jawaban_benar: jawabanBenar,
+                        total_soal: totalSoal,
+                        tanggal
+                    })
+                });
+                const ct = (res.headers.get('content-type') || '').toLowerCase();
+                if (res.ok && ct.includes('application/json')) {
+                    await this.syncAllFromServer();
+                }
+            } catch (e) {
+                console.warn('Gagal sync update_score ke backend:', e);
+            }
+            return { success: true, message: 'Data nilai siswa berhasil diperbarui!' };
+        },
+
+        deleteScore: async function(scoreId) {
+            const db = this._getData();
+            const sId = parseInt(scoreId || 0);
+            db.scores = (db.scores || []).filter(s => parseInt(s.id) !== sId);
+            this._saveData(db);
+
+            try {
+                const res = await fetch('/api/delete_score', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: sId })
+                });
+                const ct = (res.headers.get('content-type') || '').toLowerCase();
+                if (res.ok && ct.includes('application/json')) {
+                    await this.syncAllFromServer();
+                }
+            } catch (e) {
+                console.warn('Gagal sync delete_score ke backend:', e);
+            }
+            return { success: true, message: 'Data nilai berhasil dihapus!' };
+        },
+
         /**
-         * Sinkronisasi data nilai dari server SQLite backend ke memori lokal
+         * Sinkronisasi data nilai dari server backend ke memori lokal
          */
         syncScoresFromServer: async function() {
             try {
                 const res = await fetch('/api/scores');
-                if (res.ok) {
+                const ct = (res.headers.get('content-type') || '').toLowerCase();
+                if (res.ok && ct.includes('application/json')) {
                     const serverScores = await res.json();
-                    if (Array.isArray(serverScores) && serverScores.length > 0) {
+                    if (Array.isArray(serverScores)) {
                         const db = this._getData();
-                        serverScores.forEach(ss => {
-                            const exists = db.scores.find(s => s.id === ss.id || (s.user_id === ss.user_id && s.material_id === ss.material_id && s.tanggal === ss.tanggal));
-                            if (!exists) {
-                                db.scores.push({
-                                    id: ss.id,
-                                    user_id: ss.user_id,
-                                    material_id: ss.material_id,
-                                    nilai: ss.nilai,
-                                    jawaban_benar: ss.jawaban_benar,
-                                    total_soal: ss.total_soal,
-                                    jawaban_user: typeof ss.jawaban_user === 'string' ? JSON.parse(ss.jawaban_user || '{}') : (ss.jawaban_user || {}),
-                                    is_locked_attempt: true,
-                                    tanggal: ss.tanggal
-                                });
-                            }
-                        });
+                        db.scores = serverScores.map(ss => ({
+                            id: ss.id,
+                            user_id: ss.user_id,
+                            material_id: ss.material_id,
+                            nilai: ss.nilai,
+                            jawaban_benar: ss.jawaban_benar,
+                            total_soal: ss.total_soal,
+                            jawaban_user: typeof ss.jawaban_user === 'string' ? JSON.parse(ss.jawaban_user || '{}') : (ss.jawaban_user || {}),
+                            is_locked_attempt: true,
+                            tanggal: ss.tanggal
+                        }));
                         this._saveData(db);
                         return true;
                     }

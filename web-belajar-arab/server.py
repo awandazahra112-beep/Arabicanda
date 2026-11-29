@@ -702,6 +702,68 @@ class CustomHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(json.dumps({'success': False, 'error': str(e)}).encode('utf-8'))
                 return
 
+        # API POST Update Score (Admin Edit Nilai)
+        if self.path == '/api/update_score':
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            try:
+                data = json.loads(body)
+                s_id = int(data.get('id') or 0)
+                total_soal = max(1, int(data.get('total_soal') or 10))
+                jawaban_benar = max(0, min(total_soal, int(data.get('jawaban_benar') or 0)))
+                nilai = max(0, min(100, int(data.get('nilai') if data.get('nilai') is not None else round((jawaban_benar / total_soal) * 100))))
+                tanggal = (data.get('tanggal') or '').strip()
+
+                conn = get_db()
+                c = conn.cursor()
+                if tanggal:
+                    c.execute("""
+                        UPDATE scores SET nilai = ?, jawaban_benar = ?, total_soal = ?, tanggal = ?
+                        WHERE id = ?
+                    """, (nilai, jawaban_benar, total_soal, tanggal, s_id))
+                else:
+                    c.execute("""
+                        UPDATE scores SET nilai = ?, jawaban_benar = ?, total_soal = ?
+                        WHERE id = ?
+                    """, (nilai, jawaban_benar, total_soal, s_id))
+                conn.commit()
+                conn.close()
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(json.dumps({'success': True, 'message': 'Data nilai berhasil diperbarui!'}).encode('utf-8'))
+                return
+            except Exception as e:
+                self.send_response(500)
+                self.send_header('Content-Type', 'application/json')
+                self.end_headers()
+                self.wfile.write(json.dumps({'success': False, 'error': str(e)}).encode('utf-8'))
+                return
+
+        # API POST Delete Score (Admin Hapus Nilai)
+        if self.path == '/api/delete_score':
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            try:
+                data = json.loads(body)
+                s_id = int(data.get('id') or 0)
+                conn = get_db()
+                c = conn.cursor()
+                c.execute("DELETE FROM scores WHERE id = ?", (s_id,))
+                conn.commit()
+                conn.close()
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(json.dumps({'success': True, 'message': 'Data nilai berhasil dihapus!'}).encode('utf-8'))
+                return
+            except Exception as e:
+                self.send_response(500)
+                self.send_header('Content-Type', 'application/json')
+                self.end_headers()
+                self.wfile.write(json.dumps({'success': False, 'error': str(e)}).encode('utf-8'))
+                return
+
         # API POST Register User
         if self.path == '/api/register':
             content_length = int(self.headers.get('Content-Length', 0))

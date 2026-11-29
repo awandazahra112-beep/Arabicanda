@@ -689,6 +689,52 @@
                     </div>
                 </div>
 
+                <!-- Form Box Edit Nilai Siswa -->
+                <div id="scoreFormBox" class="admin-form-box no-print" style="display:none;">
+                    <div class="admin-form-header">
+                        <h4 id="scoreFormTitle">✏️ Edit Nilai Siswa</h4>
+                        <button type="button" class="btn-admin btn-admin-secondary btn-admin-sm" onclick="hideScoreForm()">✕ Tutup</button>
+                    </div>
+                    <form id="scoreForm" onsubmit="handleSaveScore(event)">
+                        <input type="hidden" id="sc_id" value="">
+                        <div class="form-grid-2">
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Siswa &amp; Kelas:</label>
+                                <input type="text" id="sc_siswa_info" class="form-control-admin" readonly style="background:#f1f5f9; color:#475569;">
+                            </div>
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Modul Materi:</label>
+                                <input type="text" id="sc_materi_info" class="form-control-admin" readonly style="background:#f1f5f9; color:#475569;">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Jawaban Benar:</label>
+                                <input type="number" id="sc_benar" class="form-control-admin" required min="0" oninput="recalcScoreFromCorrect()">
+                            </div>
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Total Soal:</label>
+                                <input type="number" id="sc_total" class="form-control-admin" required min="1" oninput="recalcScoreFromCorrect()">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Nilai Skor (0 - 100):</label>
+                                <input type="number" id="sc_nilai" class="form-control-admin" required min="0" max="100">
+                                <small class="form-hint">Otomatis dihitung dari Jawaban Benar / Total Soal, atau Anda dapat mengubahnya langsung.</small>
+                            </div>
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Waktu Tes:</label>
+                                <input type="text" id="sc_tanggal" class="form-control-admin" placeholder="YYYY-MM-DD HH:MM:SS">
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:12px;">
+                            <button type="submit" class="btn-admin btn-admin-success">💾 Simpan Perubahan Nilai</button>
+                            <button type="button" class="btn-admin btn-admin-secondary" onclick="hideScoreForm()">Batal</button>
+                        </div>
+                    </form>
+                </div>
+
                 <!-- Tabel Rekap Nilai -->
                 <div class="table-responsive-admin">
                     <table class="modern-table">
@@ -702,6 +748,7 @@
                                 <th>Nilai Skor</th>
                                 <th>Predikat</th>
                                 <th>Waktu Tes</th>
+                                <th class="no-print" style="width:130px;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="scoresReportTableBody">
@@ -1823,7 +1870,23 @@
     // ==========================================
     // TAB 5: REKAPITULASI & CETAK NILAI
     // ==========================================
+    function populateScoreMaterialFilter() {
+        const sel = document.getElementById('filterMateri');
+        if (!sel) return;
+        const prevVal = sel.value || '0';
+        const materials = SQLiteDB.getMaterials();
+        let html = '<option value="0">-- Semua Modul --</option>';
+        materials.forEach(m => {
+            html += `<option value="${m.id}">Materi ${m.nomor_materi}: ${m.judul_indo}</option>`;
+        });
+        sel.innerHTML = html;
+        if ([...sel.options].some(o => o.value === prevVal)) {
+            sel.value = prevVal;
+        }
+    }
+
     function loadScoresReport() {
+        populateScoreMaterialFilter();
         const fKelas = document.getElementById('filterKelas').value;
         const fMateri = document.getElementById('filterMateri').value;
         const fSearch = document.getElementById('filterSearch').value;
@@ -1847,7 +1910,7 @@
         document.getElementById('kkmPersen').textContent = persen + '%';
 
         if (scores.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:2rem; color:#94a3b8;">Tidak ada catatan nilai yang cocok dengan filter.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:2rem; color:#94a3b8;">Tidak ada catatan nilai yang cocok dengan filter.</td></tr>`;
             return;
         }
 
@@ -1869,10 +1932,76 @@
                     <td><span class="score-tag ${s.nilai >= 75 ? 'high' : 'low'}">${s.nilai}</span></td>
                     <td>${predikat}</td>
                     <td style="color:#64748b; font-size:0.82rem;">${s.tanggal}</td>
+                    <td class="no-print">
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn-admin btn-admin-secondary btn-admin-sm" onclick="editScore(${s.id})" title="Edit nilai siswa">✏️ Edit</button>
+                            <button type="button" class="btn-admin btn-admin-danger btn-admin-sm" onclick="deleteScore(${s.id})" title="Hapus nilai (mengizinkan siswa mengerjakan ulang)">🗑️</button>
+                        </div>
+                    </td>
                 </tr>
             `;
         });
         tbody.innerHTML = html;
+    }
+
+    function editScore(id) {
+        const s = SQLiteDB.getScore(id);
+        if (!s) return;
+        const box = document.getElementById('scoreFormBox');
+        box.style.display = 'block';
+        document.getElementById('scoreFormTitle').textContent = `✏️ Edit Nilai: ${s.nama_lengkap}`;
+        document.getElementById('sc_id').value = s.id;
+        document.getElementById('sc_siswa_info').value = `${s.nama_lengkap} (${s.kelas})`;
+        document.getElementById('sc_materi_info').value = `Materi ${s.nomor_materi}: ${s.judul_indo}`;
+        document.getElementById('sc_benar').value = s.jawaban_benar;
+        document.getElementById('sc_total').value = s.total_soal || 10;
+        document.getElementById('sc_nilai').value = s.nilai;
+        document.getElementById('sc_tanggal').value = s.tanggal || '';
+        box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function hideScoreForm() {
+        const box = document.getElementById('scoreFormBox');
+        if (box) box.style.display = 'none';
+    }
+
+    function recalcScoreFromCorrect() {
+        const benar = Math.max(0, parseInt(document.getElementById('sc_benar').value || '0', 10));
+        const total = Math.max(1, parseInt(document.getElementById('sc_total').value || '10', 10));
+        const clampedBenar = Math.min(benar, total);
+        document.getElementById('sc_nilai').value = Math.round((clampedBenar / total) * 100);
+    }
+
+    async function handleSaveScore(e) {
+        e.preventDefault();
+        const data = {
+            id: document.getElementById('sc_id').value,
+            jawaban_benar: document.getElementById('sc_benar').value,
+            total_soal: document.getElementById('sc_total').value,
+            nilai: document.getElementById('sc_nilai').value,
+            tanggal: document.getElementById('sc_tanggal').value
+        };
+        const res = await SQLiteDB.updateScore(data);
+        showAdminToast(res.message, res.success ? 'success' : 'danger');
+        if (res.success) {
+            hideScoreForm();
+            loadScoresReport();
+            loadDashboardStats();
+            updateTabBadges();
+        }
+    }
+
+    async function deleteScore(id) {
+        const s = SQLiteDB.getScore(id);
+        const label = s ? `${s.nama_lengkap} (Materi ${s.nomor_materi})` : 'ini';
+        if (confirm(`Apakah Anda yakin ingin menghapus nilai ${label}?\nCatatan: Menghapus nilai juga membuka kembali akses latihan materi tersebut bagi siswa.`)) {
+            const res = await SQLiteDB.deleteScore(id);
+            showAdminToast(res.message, res.success ? 'success' : 'danger');
+            hideScoreForm();
+            loadScoresReport();
+            loadDashboardStats();
+            updateTabBadges();
+        }
     }
 
     function handleResetDatabase() {

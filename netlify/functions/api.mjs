@@ -467,6 +467,40 @@ export default async function handler(req) {
         return jsonResponse({ success: true, score_id: newScore.id, message: 'Nilai berhasil disimpan ke cloud!' });
       }
 
+      // 5b. Update Score (Admin Edit Nilai)
+      if (pathname === '/api/update_score') {
+        const sId = parseInt(data.id || 0, 10);
+        const idx = db.scores.findIndex((s) => Number(s.id) === sId);
+        if (idx === -1) {
+          return jsonResponse({ success: false, message: 'Data nilai tidak ditemukan!' }, 404);
+        }
+        const totalSoal = Math.max(1, parseInt(data.total_soal || db.scores[idx].total_soal || 10, 10));
+        const jawabanBenar = Math.max(0, Math.min(totalSoal, parseInt(data.jawaban_benar ?? db.scores[idx].jawaban_benar ?? 0, 10)));
+        const rawNilai = data.nilai !== undefined && data.nilai !== ''
+          ? parseInt(data.nilai, 10)
+          : Math.round((jawabanBenar / totalSoal) * 100);
+        const nilai = Math.max(0, Math.min(100, Number.isNaN(rawNilai) ? 0 : rawNilai));
+        const tanggal = String(data.tanggal || '').trim();
+
+        db.scores[idx] = {
+          ...db.scores[idx],
+          nilai,
+          jawaban_benar: jawabanBenar,
+          total_soal: totalSoal,
+          tanggal: tanggal || db.scores[idx].tanggal,
+        };
+        await saveDb(store, db);
+        return jsonResponse({ success: true, score: db.scores[idx], message: 'Data nilai berhasil diperbarui!' });
+      }
+
+      // 5c. Delete Score (Admin Hapus Nilai)
+      if (pathname === '/api/delete_score') {
+        const sId = parseInt(data.id || 0, 10);
+        db.scores = db.scores.filter((s) => Number(s.id) !== sId);
+        await saveDb(store, db);
+        return jsonResponse({ success: true, message: 'Data nilai berhasil dihapus!' });
+      }
+
       // 6. Save Material (dengan reindex nomor urut otomatis)
       if (pathname === '/api/save_material') {
         let mId = parseInt(data.id || 0, 10);
