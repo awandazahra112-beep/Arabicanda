@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Profil & Riwayat Nilai Siswa | Pembelajaran Bahasa Arab</title>
+    <!-- CSS Utama & Materi -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/materi.css">
+    <!-- Google Fonts: Amiri & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-body">
+
+    <!-- Top Unified App Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <a href="index.html" class="brand-link">
+                    <div class="brand-icon">
+                        <span class="arabic-calligraphy">ع</span>
+                    </div>
+                    <div class="brand-text">
+                        <h1 class="brand-title">العَرَبِيَّةُ لِلْحَيَاةِ</h1>
+                        <span class="brand-subtitle">Bahasa Arab Kelas 11 • Maharah Qira'ah</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                    <span>Dashboard</span>
+                </a>
+                <div class="nav-dropdown">
+                    <button class="nav-item nav-dropdown-btn">
+                        <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg></span>
+                        <span>Materi Pembelajaran</span>
+                        <span class="dropdown-caret">▾</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="materi.html?id=1" class="dropdown-item">
+                            <span class="badge-num">1</span>
+                            <span>Materi 1: الصِّحَّةُ (Kesehatan)</span>
+                        </a>
+                        <a href="materi.html?id=2" class="dropdown-item">
+                            <span class="badge-num">2</span>
+                            <span>Materi 2: السَّفَرُ (Perjalanan)</span>
+                        </a>
+                        <a href="materi.html?id=3" class="dropdown-item">
+                            <span class="badge-num">3</span>
+                            <span>Materi 3: المَرَافِقُ (Fasilitas Umum)</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="profil.html" class="nav-item active">
+                    <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                    <span>Profil Siswa</span>
+                </a>
+                <a href="admin.html" class="nav-item" id="adminNavBtn" style="display:none;">
+                    <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                    <span>Panel Guru</span>
+                </a>
+            </nav>
+
+            <!-- User Status & Logout -->
+            <div class="header-user">
+                <div class="user-chip">
+                    <div class="user-avatar" id="headerAvatar">A</div>
+                    <div class="user-info-text">
+                        <span class="user-name-display" id="headerUserName">Siswa</span>
+                        <span class="user-class-display" id="headerUserClass">Kelas 11</span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-logout-icon" onclick="SQLiteDB.logout()" title="Keluar">
+                    <svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container profile-container">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-nav">
+            <a href="index.html">Dashboard</a>
+            <span class="sep">/</span>
+            <span class="current">Profil Siswa & Riwayat Nilai</span>
+        </nav>
+
+        <!-- Profile Header Card -->
+        <div class="profile-hero-card">
+            <div class="profile-avatar-large">
+                <span class="avatar-letter" id="profileLargeAvatar">S</span>
+            </div>
+            <div class="profile-details">
+                <div class="profile-role-tag" id="profileRoleTag">Siswa Terdaftar (طَالِبٌ)</div>
+                <h2 class="profile-name" id="profileName">Nama Siswa</h2>
+                <div class="profile-meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 8-4 8 4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M14 22v-4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v4"/><path d="M18 5v17"/><path d="M6 5v17"/></svg></span>
+                        <span class="meta-text"><strong>Kelas:</strong> <span id="profileClass">XI IPA 1</span></span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                        <span class="meta-text"><strong>Email:</strong> <span id="profileEmail">siswa@sekolah.sch.id</span></span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+                        <span class="meta-text"><strong>Program:</strong> Bahasa Arab Kelas XI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="stat-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></div>
+                <div class="stat-info">
+                    <span class="stat-number" id="profileTotalAttempts">0</span>
+                    <span class="stat-title">Total Latihan Dikerjakan</span>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                <div class="stat-info">
+                    <span class="stat-number"><span id="profileAvgScore">0</span> <small>/ 100</small></span>
+                    <span class="stat-title">Rata-rata Nilai</span>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+                <div class="stat-info">
+                    <span class="stat-number"><span id="profileMaxScore">0</span> <small>/ 100</small></span>
+                    <span class="stat-title">Skor Tertinggi</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Riwayat Nilai Latihan Soal -->
+        <div class="card content-card">
+            <div class="card-header-styled">
+                <div class="header-left">
+                    <span class="header-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                    <div>
+                        <h3 class="header-title">Riwayat Nilai Latihan Maharah Qira'ah</h3>
+                        <p class="header-desc">Rekapitulasi pengerjaan latihan isian singkat per materi tersimpan di database SQLite.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive" id="tableContainer">
+                <!-- Dynamically rendered by JS -->
+            </div>
+        </div>
+
+        <!-- Action Section -->
+        <div class="profile-actions-box">
+            <a href="index.html" class="btn btn-secondary">
+                <svg class="icon-2d" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>Kembali ke Dashboard</span>
+            </a>
+            <button type="button" class="btn btn-danger" onclick="SQLiteDB.logout();">
+                <svg class="icon-2d" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Keluar Akun (تسجيل الخروج)</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Uniform Bottom App Dock -->
+    <nav class="app-dock">
+        <div class="dock-container">
+            <a href="index.html" class="dock-item">
+                <span class="dock-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                <span class="dock-label">Dashboard</span>
+            </a>
+            <a href="materi.html?id=1" class="dock-item">
+                <span class="dock-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg></span>
+                <span class="dock-label">Materi</span>
+            </a>
+            <a href="profil.html" class="dock-item active">
+                <span class="dock-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                <span class="dock-label">Profil</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Global App Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <p class="footer-text">&copy; 2026 Al-Arabiyyah Lil Hayah • Pembelajaran Bahasa Arab Kelas 11</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/icons.js"></script>
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const user = SQLiteDB.requireLogin();
+        if (!user) return;
+
+        if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) {
+            await window.SQLiteDB.syncAllFromServer();
+        }
+
+        // Render User Header
+        document.getElementById('headerUserName').textContent = user.nama_lengkap;
+        document.getElementById('headerUserClass').textContent = user.kelas;
+        document.getElementById('headerAvatar').textContent = user.nama_lengkap.charAt(0).toUpperCase();
+
+        if (user.role === 'admin') {
+            const adminNav = document.getElementById('adminNavBtn');
+            if (adminNav) adminNav.style.display = 'flex';
+        }
+
+        // Render Navbar Dropdown Dinamis
+        const navMenu = document.querySelector('.dropdown-menu');
+        const materials = SQLiteDB.getMaterials();
+        if (navMenu && materials.length > 0) {
+            navMenu.innerHTML = materials.map(m => {
+                const num = m.nomor_materi || m.id;
+                const unlocked = SQLiteDB.isMaterialUnlocked(user.id, num);
+                const pageUrl = `materi.html?id=${m.id}`;
+                if (unlocked) {
+                    return `<a href="${pageUrl}" class="dropdown-item"><span class="badge-num">${num}</span><span>Materi ${num}: ${m.judul_arab ? m.judul_arab + ' - ' : ''}${m.judul_indo}</span></a>`;
+                } else {
+                    return `<a href="#" class="dropdown-item" onclick="event.preventDefault(); alert('Modul Materi ${num} masih terkunci!\\nSilakan selesaikan materi sebelumnya.');"><span class="badge-num">${window.Icons2D ? window.Icons2D.get('lock', 12) : ''}</span><span>Materi ${num}: Terkunci</span></a>`;
+                }
+            }).join('');
+        }
+
+        // Render Profile Hero Card
+        document.getElementById('profileLargeAvatar').textContent = user.nama_lengkap.charAt(0).toUpperCase();
+        document.getElementById('profileName').textContent = user.nama_lengkap;
+        document.getElementById('profileClass').textContent = user.kelas;
+        document.getElementById('profileEmail').textContent = user.email || '-';
+        document.getElementById('profileRoleTag').textContent = user.role === 'admin' ? 'Guru / Pengajar (مُعَلِّمٌ)' : 'Siswa Terdaftar (طَالِبٌ)';
+
+        // Ambil Data Statistik SQLite
+        const stats = SQLiteDB.getUserStats(user.id);
+        document.getElementById('profileTotalAttempts').textContent = stats.totalDikerjakan;
+        document.getElementById('profileAvgScore').textContent = stats.rataRata;
+        document.getElementById('profileMaxScore').textContent = stats.maxNilai;
+
+        // Render Table Riwayat
+        const container = document.getElementById('tableContainer');
+        if (stats.history.length === 0) {
+            const docSvg = window.Icons2D ? window.Icons2D.get('fileText', 36) : '';
+            const arrowSvg = window.Icons2D ? window.Icons2D.get('arrowRight', 14) : '→';
+            container.innerHTML = `
+                <div class="empty-state">
+                    <span class="empty-icon">${docSvg}</span>
+                    <h4>Belum Ada Riwayat Latihan</h4>
+                    <p>Anda belum mengerjakan latihan soal maharah qira'ah. Silakan pilih materi di bawah untuk mulai berlatih!</p>
+                    <a href="materi.html?id=1" class="btn btn-primary mt-2" style="display:inline-flex; align-items:center; gap:6px;">
+                        <span>Mulai Kerjakan Materi 1</span>
+                        <span>${arrowSvg}</span>
+                    </a>
+                </div>
+            `;
+        } else {
+            let rowsHtml = '';
+            stats.history.forEach((row, idx) => {
+                let predikatHtml = '';
+                if (row.nilai >= 90) predikatHtml = '<span class="badge badge-success">Mumtaz (ممتاز)</span>';
+                else if (row.nilai >= 75) predikatHtml = '<span class="badge badge-primary">Jayyid Jiddan (جيد جدا)</span>';
+                else if (row.nilai >= 60) predikatHtml = '<span class="badge badge-warning">Jayyid (جيد)</span>';
+                else predikatHtml = '<span class="badge badge-danger">Maqbul (مقبول)</span>';
+
+                rowsHtml += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>
+                            <strong>Materi ${row.nomor_materi}: ${row.judul_indo}</strong>
+                            <div class="text-arabic-sm" dir="rtl">${row.judul_arab}</div>
+                        </td>
+                        <td>
+                            <span class="badge badge-info">${row.jawaban_benar} dari ${row.total_soal} Soal</span>
+                        </td>
+                        <td>
+                            <span class="score-pill ${row.nilai >= 75 ? 'pill-high' : 'pill-low'}">
+                                ${row.nilai} / 100
+                            </span>
+                        </td>
+                        <td>${predikatHtml}</td>
+                        <td>${row.tanggal} WIB</td>
+                    </tr>
+                `;
+            });
+
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Materi Pembelajaran</th>
+                            <th>Benar / Total</th>
+                            <th>Nilai Akhir</th>
+                            <th>Predikat</th>
+                            <th>Waktu Pengerjaan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+            `;
+        }
+    });
+    </script>
+</body>
+</html>

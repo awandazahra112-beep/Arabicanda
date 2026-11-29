@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dashboard Pembelajaran Bahasa Arab Kelas 11</title>
+    <!-- CSS Utama & Materi -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/materi.css">
+    <!-- Google Fonts: Amiri & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-body">
+
+    <!-- Top Unified App Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <a href="index.html" class="brand-link">
+                    <div class="brand-icon">
+                        <span class="arabic-calligraphy">ع</span>
+                    </div>
+                    <div class="brand-text">
+                        <h1 class="brand-title">العَرَبِيَّةُ لِلْحَيَاةِ</h1>
+                        <span class="brand-subtitle">Bahasa Arab Kelas 11 • Maharah Qira'ah</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-item active">
+                    <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                    <span>Dashboard</span>
+                </a>
+                <div class="nav-dropdown">
+                    <button class="nav-item nav-dropdown-btn">
+                        <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg></span>
+                        <span>Materi Pembelajaran</span>
+                        <span class="dropdown-caret">▾</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+                <a href="profil.html" class="nav-item">
+                    <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                    <span>Profil Siswa</span>
+                </a>
+                <a href="admin.html" class="nav-item" id="adminNavBtn" style="display:none;">
+                    <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                    <span>Panel Guru</span>
+                </a>
+            </nav>
+
+            <!-- User Status & Logout -->
+            <div class="header-user">
+                <div class="user-chip">
+                    <div class="user-avatar" id="headerAvatar">A</div>
+                    <div class="user-info-text">
+                        <span class="user-name-display" id="headerUserName">Siswa</span>
+                        <span class="user-class-display" id="headerUserClass">Kelas 11</span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-logout-icon" onclick="SQLiteDB.logout()" title="Keluar">
+                    <svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container dashboard-container">
+
+        <!-- Hero Gamifikasi Banner -->
+        <section class="hero-card">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+                </div>
+                <h2 class="hero-title">
+                    أَهْلًا وَسَهْلًا، <span class="highlight-name" id="heroUserName">Siswa</span>!
+                </h2>
+                <p class="hero-desc">
+                    Selamat datang di platform pembelajaran bahasa Arab kelas 11. Tingkatkan kemampuan <em>Maharah Qira'ah</em> melalui teks bacaan, pelafalan audio kosakata, dan evaluasi latihan isian interaktif.
+                </p>
+                <div class="hero-meta">
+                    <span class="meta-pill" id="heroUserClass">Kelas XI</span>
+                    <span class="meta-pill">Target: 3 Modul Materi</span>
+                    <span class="meta-pill">Rata-rata Skor: <strong id="heroAvgScore">0/100</strong></span>
+                </div>
+            </div>
+            <div class="hero-artwork">
+                <div class="floating-arabic-circle">
+                    <span class="circle-text">اقْرَأْ</span>
+                    <span class="circle-sub">Iqra' • Bacalah</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Papan Peringkat Siswa (Leaderboard Gamifikasi) -->
+        <section class="leaderboard-card">
+            <div class="leaderboard-header">
+                <div class="leaderboard-title-group">
+                    <span class="leaderboard-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+                    <div>
+                        <h3 class="leaderboard-title">Papan Peringkat Siswa (لَوْحَةُ الصَّدَارَةِ)</h3>
+                        <p class="leaderboard-subtitle">Daftar peringkat siswa berprestasi berdasarkan perolehan skor latihan Maharah Qira'ah</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Pill Peringkat Siswa Sesuai Desain -->
+            <div class="leaderboard-grid" id="leaderboardListContainer">
+                <!-- Dynamically rendered by JS -->
+            </div>
+        </section>
+
+        <!-- Section Title: 5 Tombol Materi (Indeks Pembelajaran) -->
+        <div class="section-header">
+            <div class="section-title-wrapper">
+                <span class="section-tag">قَائِمَةُ الدُّرُوسِ</span>
+                <h3 class="section-title">Modul Materi Pembelajaran (Materi 1 - 3)</h3>
+                <p class="section-desc">Pilih modul materi untuk memulai membaca teks, mendengarkan pelafalan audio kosakata, dan mengerjakan 10 latihan soal.</p>
+            </div>
+            <div class="curriculum-badge">
+                <span>Kurikulum Merdeka / K13 Kelas XI</span>
+            </div>
+        </div>
+
+        <!-- Grid Modul Materi (Dirender secara Dinamis dari SQLite) -->
+        <div class="materi-grid" id="materiGridContainer">
+            <!-- Kartu materi dimuat secara dinamis dari database.sqlite -->
+        </div>
+
+        <!-- Ringkasan Statistik Belajar -->
+        <section class="stats-summary-card">
+            <h4 class="stats-title"><svg class="icon-2d" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Capaian Belajar Maharah Qira'ah</h4>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-number" id="statCompletedMat">0 / 3</span>
+                    <span class="stat-desc">Modul Materi Selesai</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" id="statTotalQuizzes">0</span>
+                    <span class="stat-desc">Total Latihan Dikerjakan</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" id="statAvgScore">0</span>
+                    <span class="stat-desc">Rata-rata Skor (0-100)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" id="statKkmStatus">Belum Tes</span>
+                    <span class="stat-desc">Status KKM (≥ 75)</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Uniform Bottom App Dock (3 Tombol Wajib: Dashboard, Materi, Profil) -->
+    <nav class="app-dock">
+        <div class="dock-container">
+            <a href="index.html" class="dock-item active">
+                <span class="dock-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                <span class="dock-label">Dashboard</span>
+            </a>
+            <a href="materi.html?id=1" class="dock-item">
+                <span class="dock-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg></span>
+                <span class="dock-label">Materi</span>
+            </a>
+            <a href="profil.html" class="dock-item">
+                <span class="dock-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                <span class="dock-label">Profil</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Global App Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <p class="footer-text">&copy; 2026 Al-Arabiyyah Lil Hayah • Platform Pembelajaran Bahasa Arab Kelas 11</p>
+            <p class="footer-subtext">Dirancang untuk Maharah Qira'ah, Audio Otentik Harakat & Evaluasi 10 Latihan Soal Isian</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/icons.js"></script>
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const user = SQLiteDB.requireLogin();
+        if (!user) return;
+
+        if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) {
+            await window.SQLiteDB.syncAllFromServer();
+        }
+
+        // Render User Info
+        document.getElementById('headerUserName').textContent = user.nama_lengkap;
+        document.getElementById('headerUserClass').textContent = user.kelas;
+        document.getElementById('headerAvatar').textContent = user.nama_lengkap.charAt(0).toUpperCase();
+        document.getElementById('heroUserName').textContent = user.nama_lengkap;
+        document.getElementById('heroUserClass').textContent = user.kelas;
+
+        if (user.role === 'admin') {
+            const adminNav = document.getElementById('adminNavBtn');
+            if (adminNav) adminNav.style.display = 'flex';
+        }
+
+        // Ambil data statistik dari SQLite
+        const stats = SQLiteDB.getUserStats(user.id);
+        document.getElementById('heroAvgScore').textContent = stats.rataRata + '/100';
+        document.getElementById('statTotalQuizzes').textContent = stats.totalDikerjakan;
+        document.getElementById('statAvgScore').textContent = stats.rataRata;
+
+        // Render Daftar Materi Pembelajaran secara Dinamis dari SQLite
+        const materials = SQLiteDB.getMaterials();
+        const materiGrid = document.getElementById('materiGridContainer');
+        const dropdownMenu = document.querySelector('.dropdown-menu');
+
+        // Render Desktop Navigation Dropdown
+        if (dropdownMenu && materials.length > 0) {
+            dropdownMenu.innerHTML = materials.map(m => {
+                const num = m.nomor_materi || m.id;
+                const isUnlocked = SQLiteDB.isMaterialUnlocked(user.id, num);
+                const pageUrl = `materi.html?id=${m.id}`;
+                if (isUnlocked) {
+                    return `
+                        <a href="${pageUrl}" class="dropdown-item">
+                            <span class="badge-num">${num}</span>
+                            <span>Materi ${num}: ${m.judul_arab ? m.judul_arab + ' - ' : ''}${m.judul_indo}</span>
+                        </a>
+                    `;
+                } else {
+                    return `
+                        <a href="#" class="dropdown-item" onclick="event.preventDefault(); alert('Modul Materi ${num} masih terkunci!\\nSilakan selesaikan 10 latihan soal kuis materi sebelumnya terlebih dahulu.')">
+                            <span class="badge-num">${window.Icons2D ? window.Icons2D.get('lock', 12) : ''}</span>
+                            <span>Materi ${num}: Terkunci</span>
+                        </a>
+                    `;
+                }
+            }).join('');
+        }
+
+        // Render Modul Materi Cards
+        let completedCount = 0;
+        const arabicOrdinals = {
+            1: 'الدَّرْسُ الأَوَّل',
+            2: 'الدَّرْسُ الثَّانِي',
+            3: 'الدَّرْسُ الثَّالِث',
+            4: 'الدَّرْسُ الرَّابِع',
+            5: 'الدَّرْسُ الخَامِس',
+            6: 'الدَّرْسُ السَّادِس',
+            7: 'الدَّرْسُ السَّابِع',
+            8: 'الدَّرْسُ الثَّامِن',
+            9: 'الدَّرْسُ التَّاسِع',
+            10: 'الدَّرْسُ العَاشِر'
+        };
+
+        if (materiGrid) {
+            materiGrid.innerHTML = '';
+            materials.forEach((m, idx) => {
+                const num = m.nomor_materi || (idx + 1);
+                const numStr = String(num).padStart(2, '0');
+                const isUnlocked = SQLiteDB.isMaterialUnlocked(user.id, num);
+                const score = stats.skorMateri[m.id] !== undefined && stats.skorMateri[m.id] !== null 
+                    ? stats.skorMateri[m.id] 
+                    : stats.skorMateri[num];
+                const hasScore = (score !== null && score !== undefined);
+                if (hasScore) completedCount++;
+
+                const pageUrl = `materi.html?id=${m.id}`;
+                const ordinalText = arabicOrdinals[num] || `الدَّرْسُ ${num}`;
+
+                const cardEl = document.createElement('div');
+                cardEl.className = `materi-card ${num === 1 ? 'card-featured' : ''} ${!isUnlocked ? 'card-locked' : ''}`;
+
+                let statusHtml = '';
+                let actionHtml = '';
+
+                const arrowIcon = window.Icons2D ? window.Icons2D.get('arrowRight', 14) : '→';
+                const lockIcon = window.Icons2D ? window.Icons2D.get('lock', 14) : '';
+
+                if (isUnlocked) {
+                    if (hasScore) {
+                        statusHtml = `
+                            <div class="card-status status-open" style="background:#ecfdf5; color:#065f46; border: 1px solid #a7f3d0;">
+                                <span class="status-indicator" style="background:#10b981;"></span>
+                                <span>Latihan Selesai Dikerjakan</span>
+                            </div>
+                        `;
+                        actionHtml = `
+                            <a href="${pageUrl}" class="btn btn-outline btn-materi" style="border-color:#10b981; color:#065f46;">
+                                <span>Lihat Hasil & Pembahasan</span>
+                                <span class="btn-arrow" style="display:inline-flex; align-items:center; margin-left:4px;">${arrowIcon}</span>
+                            </a>
+                        `;
+                    } else {
+                        statusHtml = `
+                            <div class="card-status status-open">
+                                <span class="status-indicator"></span>
+                                <span>Tersedia & Siap Belajar</span>
+                            </div>
+                        `;
+                        actionHtml = `
+                            <a href="${pageUrl}" class="btn ${num === 1 ? 'btn-primary' : 'btn-secondary'} btn-materi">
+                                <span>Mulai Materi ${num}</span>
+                                <span class="btn-arrow" style="display:inline-flex; align-items:center; margin-left:4px;">${arrowIcon}</span>
+                            </a>
+                        `;
+                    }
+                } else {
+                    statusHtml = `
+                        <div class="card-status status-soon">
+                            <span style="display:inline-flex; align-items:center; gap:4px;">${lockIcon} Terkunci (Selesaikan Materi Sebelumnya)</span>
+                        </div>
+                    `;
+                    actionHtml = `
+                        <button type="button" class="btn btn-disabled btn-block btn-locked" onclick="alert('Modul Materi ${num} masih terkunci!\\nSilakan selesaikan 10 latihan soal materi sebelumnya terlebih dahulu untuk membukanya.')">
+                            <span style="display:inline-flex; align-items:center; gap:4px;">${lockIcon} Terkunci</span>
+                        </button>
+                    `;
+                }
+
+                let scoreBadgeHtml = '';
+                if (hasScore) {
+                    const isPass = score >= 75;
+                    scoreBadgeHtml = `
+                        <span class="score-label">Skor Terbaik:</span>
+                        <span class="score-badge ${isPass ? 'score-high' : 'score-mid'}">${score} / 100</span>
+                    `;
+                } else {
+                    scoreBadgeHtml = `<span class="score-badge score-empty">Belum Mengerjakan</span>`;
+                }
+
+                const questionCount = (SQLiteDB.getQuestions(m.id) || []).length;
+                const spkIcon = window.Icons2D ? window.Icons2D.get('speaker', 13) : '';
+                const docIcon = window.Icons2D ? window.Icons2D.get('fileText', 13) : '';
+                const edtIcon = window.Icons2D ? window.Icons2D.get('edit', 13) : '';
+
+                cardEl.innerHTML = `
+                    ${statusHtml}
+                    <div class="materi-number-badge">
+                        <span class="num">${numStr}</span>
+                        <span class="num-label">${ordinalText}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="arabic-theme-chip">${m.judul_arab || 'المَادَّةُ'}</div>
+                        <h4 class="card-title">Materi ${num}: ${m.judul_indo}</h4>
+                        <p class="card-summary">${m.deskripsi || 'Materi pembelajaran bahasa Arab kelas 11 dengan teks qira\'ah, audio harakat, dan latihan evaluasi.'}</p>
+                        <div class="card-features">
+                            <span class="feature-tag">${spkIcon} Audio</span>
+                            <span class="feature-tag">${docIcon} Teks Qira'ah</span>
+                            <span class="feature-tag">${edtIcon} ${questionCount > 0 ? questionCount : 10} Soal</span>
+                        </div>
+                    </div>
+                    <div class="card-footer-box">
+                        <div class="user-score-box">
+                            ${scoreBadgeHtml}
+                        </div>
+                        <div style="width: 100%;">
+                            ${actionHtml}
+                        </div>
+                    </div>
+                `;
+                materiGrid.appendChild(cardEl);
+            });
+        }
+
+        document.getElementById('statCompletedMat').textContent = `${completedCount} / ${materials.length}`;
+
+        const kkmEl = document.getElementById('statKkmStatus');
+        if (stats.totalDikerjakan === 0) {
+            kkmEl.textContent = 'Belum Tes';
+            kkmEl.style.color = '#64748b';
+        } else if (stats.rataRata >= 75) {
+            kkmEl.textContent = 'Lulus KKM (Mumtaz)';
+            kkmEl.style.color = '#16a34a';
+        } else {
+            kkmEl.textContent = 'Perlu Remedial';
+            kkmEl.style.color = '#dc2626';
+        }
+
+        // Render Papan Peringkat Siswa
+        const leaderboard = SQLiteDB.getLeaderboard();
+        const lbContainer = document.getElementById('leaderboardListContainer');
+        if (lbContainer) {
+            if (leaderboard.length === 0) {
+                lbContainer.innerHTML = `<p style="color:#64748b; font-size:0.88rem; padding:10px;">Belum ada siswa yang mengerjakan latihan.</p>`;
+            } else {
+                let lbHtml = '';
+                leaderboard.forEach(item => {
+                    const isCurrentUser = (item.id === user.id);
+                    const rankClass = item.rank <= 3 ? `rank-${item.rank}` : '';
+                    const youBadge = isCurrentUser ? `<span class="pill-you-tag">Anda</span>` : '';
+                    const currentClass = isCurrentUser ? 'is-current-user' : '';
+
+                    lbHtml += `
+                        <div class="leaderboard-pill ${rankClass} ${currentClass}">
+                            <div class="pill-left">
+                                <span class="pill-rank-badge">#${item.rank}</span>
+                                <div class="pill-info">
+                                    <span class="pill-name">
+                                        ${item.nama_lengkap} ${youBadge}
+                                    </span>
+                                    <span class="pill-class">${item.kelas}</span>
+                                </div>
+                            </div>
+                            <div class="pill-right">
+                                <span class="pill-score">Skor: ${item.rataRata}/100</span>
+                                <span class="pill-attempts">${item.totalDikerjakan} Latihan</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                lbContainer.innerHTML = lbHtml;
+            }
+        }
+    });
+    </script>
+</body>
+</html>

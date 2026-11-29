@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title id="pageTitle">Modul Pembelajaran | Pembelajaran Bahasa Arab Kelas 11</title>
+    <!-- CSS Utama & Materi -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/materi.css">
+    <!-- Google Fonts: Amiri & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="app-body">
+
+    <!-- Top Unified App Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <a href="index.html" class="brand-link">
+                    <div class="brand-icon">
+                        <span class="arabic-calligraphy">ع</span>
+                    </div>
+                    <div class="brand-text">
+                        <h1 class="brand-title">العَرَبِيَّةُ لِلْحَيَاةِ</h1>
+                        <span class="brand-subtitle">Bahasa Arab Kelas 11 • Maharah Qira'ah</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                    <span>Dashboard</span>
+                </a>
+                <div class="nav-dropdown">
+                    <button class="nav-item nav-dropdown-btn active">
+                        <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg></span>
+                        <span>Materi Pembelajaran</span>
+                        <span class="dropdown-caret">▾</span>
+                    </button>
+                    <div class="dropdown-menu" id="navDropdownMenu">
+                        <!-- Populated dynamically from SQLite -->
+                    </div>
+                </div>
+                <a href="profil.html" class="nav-item">
+                    <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                    <span>Profil Siswa</span>
+                </a>
+                <a href="admin.html" class="nav-item" id="adminNavBtn" style="display:none;">
+                    <span class="nav-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                    <span>Panel Guru</span>
+                </a>
+            </nav>
+
+            <!-- User Status & Logout -->
+            <div class="header-user">
+                <div class="user-chip">
+                    <div class="user-avatar" id="headerAvatar">A</div>
+                    <div class="user-info-text">
+                        <span class="user-name-display" id="headerUserName">Siswa</span>
+                        <span class="user-class-display" id="headerUserClass">Kelas 11</span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-logout-icon" onclick="SQLiteDB.logout()" title="Keluar">
+                    <svg class="icon-2d" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container materi-page-container">
+
+        <!-- Breadcrumb Navigation -->
+        <nav class="breadcrumb-nav">
+            <a href="index.html">Dashboard</a>
+            <span class="sep">/</span>
+            <span class="current" id="breadcrumbTitle">Materi Pembelajaran</span>
+        </nav>
+
+        <!-- Header Materi Banner -->
+        <header class="materi-header-banner">
+            <div class="materi-meta-top">
+                <span class="materi-badge" id="materiBadge">الدَّرْسُ • KELAS 11</span>
+                <span class="theme-tag" id="materiThemeTag">Tema: Maharah Qira'ah</span>
+            </div>
+            <h2 class="materi-arabic-title" id="materiArabicTitle">المَادَّةُ الدِّرَاسِيَّةُ</h2>
+            <h3 class="materi-indo-title" id="materiIndoTitle">Materi Pembelajaran</h3>
+            <p class="materi-description" id="materiDesc">
+                Materi pembelajaran bahasa Arab kelas 11.
+            </p>
+
+            <!-- Quick Jump Buttons -->
+            <div class="materi-quick-nav">
+                <a href="#mufradatSection" class="btn btn-sm btn-light">Kosakata (المفردات)</a>
+                <a href="#qiraahSection" class="btn btn-sm btn-light">Teks Bacaan (القراءة)</a>
+                <a href="#tadribatSection" class="btn btn-sm btn-accent">Latihan Soal (التدريبات)</a>
+            </div>
+        </header>
+
+        <!-- ========================================================
+             BAGIAN 1: AL-MUFRADAT (KOSAKATA) DILENGKAPI TOMBOL AUDIO
+             ======================================================== -->
+        <section class="content-section" id="mufradatSection">
+            <div class="section-title-bar">
+                <div class="title-with-icon">
+                    <span class="title-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
+                    <div>
+                        <h3 class="title-text">المُفْرَدَاتُ الجَدِيدَةُ (Kosakata Baru)</h3>
+                        <p class="title-sub">Klik tombol <strong>Dengarkan</strong> pada setiap kartu untuk
+                            mendengarkan lafal harakat Arab yang tepat.</p>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline"
+                    onclick="window.ArabicAudio.speakList(document.querySelectorAll('.vocab-arabic-text'))">
+                    <svg class="icon-2d" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span>Putar Semua Kosakata</span>
+                </button>
+            </div>
+
+            <!-- Vocab Grid (Rendered by JS) -->
+            <div class="vocab-grid" id="vocabGridContainer">
+                <!-- Data loaded dynamically from SQLite -->
+            </div>
+        </section>
+
+        <!-- ========================================================
+             BAGIAN 2: AL-QIRA'AH (TEKS BACAAN ARAB DENGAN AUDIO)
+             ======================================================== -->
+        <section class="content-section" id="qiraahSection">
+            <div class="section-title-bar">
+                <div class="title-with-icon">
+                    <span class="title-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+                    <div>
+                        <h3 class="title-text">نَصُّ القِرَاءَةِ (Teks Bacaan Arab)</h3>
+                        <p class="title-sub">Bacalah teks di bawah ini dengan tartil dan perhatikan harakatnya, atau
+                            dengarkan melalui tombol audio.</p>
+                    </div>
+                </div>
+                <div class="qiraah-toolbar">
+                    <div class="audio-control-cluster">
+                        <button type="button" class="btn btn-primary btn-play-qiraah" id="btnPlayQiraah"
+                            onclick="playReadingAudio()">
+                            <svg class="icon-2d" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none" style="margin-right:4px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                            <span id="readingAudioBtnText">Dengarkan Teks Lengkap</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="window.ArabicAudio.stop()">
+                            <svg class="icon-2d" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" stroke="none" style="margin-right:4px;"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+                            <span>Stop</span>
+                        </button>
+                        <button type="button" class="btn btn-outline" id="btnToggleTerjemah" onclick="toggleTerjemah()">
+                            <svg class="icon-2d" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <span>Terjemahan</span>
+                        </button>
+                    </div>
+                    <div class="reading-font-controls">
+                        <span class="control-label">Ukuran Font:</span>
+                        <div class="btn-group-fs">
+                            <button type="button" class="btn-fs" onclick="changeArabicFontSize(-0.15)" title="Perkecil Font">A-</button>
+                            <span class="fs-indicator" id="fsIndicator">100%</span>
+                            <button type="button" class="btn-fs" onclick="changeArabicFontSize(0.15)" title="Perbesar Font">A+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arabic Reading Card -->
+            <div class="qiraah-box">
+                <div class="qiraah-header-badge">
+                    <span>فَهْمُ المَقْرُوءِ • Pemahaman Teks</span>
+                </div>
+
+                <article class="arabic-article" id="arabicTextArticle" dir="rtl">
+                    <!-- Loaded dynamically from SQLite -->
+                </article>
+
+                <!-- Translation Dropdown -->
+                <div class="terjemah-box hidden" id="terjemahBox">
+                    <div class="terjemah-header">
+                        <strong>Terjemahan Bahasa Indonesia:</strong>
+                    </div>
+                    <div class="terjemah-content" id="terjemahContent">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             BAGIAN 3: AT-TADRIBAT (10 SOAL ISIAN DRAG & DROP 4 PILIHAN)
+             ======================================================== -->
+        <section class="content-section" id="tadribatSection">
+            <div class="section-title-bar">
+                <div class="title-with-icon">
+                    <span class="title-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></span>
+                    <div>
+                        <h3 class="title-text">التَّدْرِيبَاتُ (Latihan Evaluasi Pemahaman)</h3>
+                        <p class="title-sub">
+                            Pilihlah kata yang tepat untuk melengkapi kalimat rumpang di bawah ini. Anda dapat
+                            <strong>menggeser (drag & drop)</strong> atau <strong>mengklik</strong> kartu pilihan kata
+                            ke dalam kotak slot rumpang <code>[ ... ]</code>.
+                        </p>
+                    </div>
+                </div>
+                <div class="quiz-badge-info">
+                    <span class="badge-total" id="badgeTotalSoal">Latihan Soal Isian</span>
+                </div>
+            </div>
+
+            <!-- Kotak Peringatan Pengerjaan Hanya Sekali -->
+            <div class="quiz-info-callout" id="quizInfoCallout">
+                <div class="callout-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+                <div class="callout-content">
+                    <strong>Pemberitahuan Pengerjaan:</strong>
+                    Setiap siswa hanya memiliki <strong>1 kesempatan</strong> pengiriman jawaban. Setelah dikirim,
+                    jawaban dan nilai Anda akan langsung tersimpan secara permanen di SQLite.
+                </div>
+            </div>
+
+            <!-- Notice Banner Saat Soal Sudah Dikerjakan -->
+            <div class="quiz-locked-notice" id="quizLockedNotice" style="display: none;">
+                <div class="lock-icon">
+                    <svg class="icon-2d" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <div class="notice-content" style="flex:1;">
+                    <strong id="lockedNoticeTitle" style="display:block; margin-bottom:2px; font-weight:700;">Soal Latihan Ini Sudah Selesai Dikerjakan</strong>
+                    <span id="lockedNoticeDesc" style="font-size:0.84rem; color:#475569;">Jawaban Anda telah tersimpan secara permanen. Anda dapat meninjau hasil evaluasi dan pembahasan di bawah ini, namun soal tidak dapat dikerjakan ulang.</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline" onclick="showAlreadyDoneModal()" style="margin-left:auto; white-space:nowrap;">
+                    Lihat Nilai
+                </button>
+            </div>
+
+            <!-- Form Evaluasi Kuis Soal -->
+            <form id="quizForm" class="quiz-form">
+
+                <!-- Live Quiz Progress Tracker -->
+                <div class="quiz-progress-banner" id="quizProgressBarContainer">
+                    <div class="progress-info-row">
+                        <span class="progress-label"><strong>Progres Pengerjaan:</strong></span>
+                        <span class="progress-count"><strong id="progressAnsweredCount">0</strong> dari <span id="progressTotalCount">10</span> Soal Terjawab</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="quizProgressFill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Questions Container -->
+                <div id="quizQuestionsContainer" class="quiz-questions-list">
+                    <!-- Rendered by JS from SQLite -->
+                </div>
+
+                <!-- Action Button Cluster -->
+                <div class="quiz-submit-cluster">
+                    <button type="submit" class="btn btn-primary btn-submit-quiz" id="btnSubmitQuiz">
+                        <svg class="icon-2d" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        <span>Kirim Jawaban & Lihat Nilai</span>
+                    </button>
+                    <a href="index.html" class="btn btn-secondary">
+                        <span>Kembali ke Dashboard</span>
+                    </a>
+                </div>
+
+            </form>
+
+            <!-- Skor & Hasil Evaluasi (Hidden until submitted) -->
+            <div class="quiz-result-card hidden" id="quizResultCard">
+                <div class="result-header">
+                    <h3 class="result-title">Hasil Evaluasi Latihan</h3>
+                    <span class="result-date" id="resultDate"></span>
+                </div>
+                <div class="result-body">
+                    <div class="score-circle-wrapper">
+                        <div class="score-circle" id="scoreCircle">
+                            <span class="score-number" id="finalScoreVal">0</span>
+                            <span class="score-scale">/ 100</span>
+                        </div>
+                    </div>
+                    <div class="result-summary">
+                        <h4 class="result-status" id="resultStatusText">Memeriksa...</h4>
+                        <p class="result-desc" id="resultDescText"></p>
+                        <div class="result-stats-row">
+                            <div class="res-stat-item">
+                                <span class="res-stat-num text-success" id="resCorrectCount">0</span>
+                                <span class="res-stat-label">Jawaban Benar</span>
+                            </div>
+                            <div class="res-stat-item">
+                                <span class="res-stat-num text-danger" id="resWrongCount">0</span>
+                                <span class="res-stat-label">Jawaban Salah</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <a href="index.html" class="btn btn-primary">
+                        <span>Kembali ke Beranda</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Uniform Bottom App Dock -->
+    <nav class="app-dock">
+        <div class="dock-container">
+            <a href="index.html" class="dock-item">
+                <span class="dock-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                <span class="dock-label">Dashboard</span>
+            </a>
+            <a href="index.html" class="dock-item active">
+                <span class="dock-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg></span>
+                <span class="dock-label">Materi</span>
+            </a>
+            <a href="profil.html" class="dock-item">
+                <span class="dock-icon"><svg class="icon-2d" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                <span class="dock-label">Profil</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Global App Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <p class="footer-text">&copy; 2026 Al-Arabiyyah Lil Hayah • Pembelajaran Bahasa Arab Kelas 11</p>
+        </div>
+    </footer>
+
+    <!-- Modal Pop-Up Soal Sudah Dikerjakan -->
+    <div id="quizAlreadyDoneModal" class="custom-modal">
+        <div class="modal-backdrop" onclick="closeAlreadyDoneModal()"></div>
+        <div class="modal-content already-done-card">
+            <button type="button" class="modal-btn-close" onclick="closeAlreadyDoneModal()" title="Tutup">
+                <svg class="icon-2d" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <div class="already-done-icon-box">
+                <svg class="icon-2d" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3 class="already-done-title">Soal Sudah Dikerjakan!</h3>
+            <p class="already-done-arabic">التَّدْرِيبَاتُ قَدْ تَمَّ إِرْسَالُهَا</p>
+            <p class="already-done-subtitle" id="alreadyDoneSubtitle">
+                Anda sudah menyelesaikan dan mengirim latihan evaluasi untuk materi ini.
+            </p>
+
+            <div class="already-done-score-box">
+                <div class="ad-score-number" id="adScoreNum">0</div>
+                <div class="ad-score-scale">/ 100</div>
+                <div class="ad-score-status" id="adScoreStatus">Lulus KKM</div>
+            </div>
+
+            <div class="already-done-details-grid">
+                <div class="ad-detail-item">
+                    <span class="ad-label">Jawaban Benar</span>
+                    <span class="ad-val text-success" id="adCorrectCount">0 Soal</span>
+                </div>
+                <div class="ad-detail-item">
+                    <span class="ad-label">Total Pertanyaan</span>
+                    <span class="ad-val" id="adTotalCount">10 Soal</span>
+                </div>
+                <div class="ad-detail-item" style="grid-column: 1 / -1;">
+                    <span class="ad-label">Waktu Pengiriman</span>
+                    <span class="ad-val" id="adDateText">-</span>
+                </div>
+            </div>
+
+            <div class="already-done-callout">
+                <svg class="icon-2d" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>Setiap siswa hanya memiliki <strong>1 kali kesempatan</strong> pengerjaan. Jawaban telah tersimpan permanen di SQLite dan tidak dapat dikerjakan ulang.</span>
+            </div>
+
+            <div class="already-done-actions" id="alreadyDoneActions">
+                <button type="button" class="btn btn-outline" onclick="closeAlreadyDoneModal()">
+                    <svg class="icon-2d" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Lihat Jawaban Terkunci</span>
+                </button>
+                <a href="index.html" class="btn btn-secondary">
+                    <span>Kembali ke Beranda</span>
+                </a>
+                <a href="#" id="btnNextMateriFromDone" class="btn btn-primary" style="display:none;">
+                    <span>Materi Selanjutnya</span>
+                    <svg class="icon-2d" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/icons.js"></script>
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/audio.js"></script>
+    <script src="assets/js/quiz.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        let currentReadingText = '';
+        let currentMaterial = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = SQLiteDB.requireLogin();
+            if (!user) return;
+
+            if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) {
+                await window.SQLiteDB.syncAllFromServer();
+            }
+
+            // Render User Info Header
+            document.getElementById('headerUserName').textContent = user.nama_lengkap;
+            document.getElementById('headerUserClass').textContent = user.kelas;
+            document.getElementById('headerAvatar').textContent = user.nama_lengkap.charAt(0).toUpperCase();
+
+            if (user.role === 'admin') {
+                const adminNav = document.getElementById('adminNavBtn');
+                if (adminNav) adminNav.style.display = 'flex';
+            }
+
+            // Dapatkan parameter ID materi dari URL
+            const urlParams = new URLSearchParams(window.location.search);
+            let targetId = parseInt(urlParams.get('id') || urlParams.get('nomor') || 1);
+
+            const materials = SQLiteDB.getMaterials();
+            let mat = materials.find(m => m.id === targetId || m.nomor_materi === targetId);
+            if (!mat && materials.length > 0) {
+                mat = materials[0];
+            }
+            if (!mat) {
+                alert('Materi pembelajaran tidak ditemukan!');
+                window.location.href = 'index.html';
+                return;
+            }
+            currentMaterial = mat;
+
+            // Cek apakah modul terbuka untuk siswa ini
+            const isUnlocked = SQLiteDB.isMaterialUnlocked(user.id, mat.nomor_materi || mat.id);
+            if (!isUnlocked && user.role !== 'admin') {
+                alert(`Modul Materi ${mat.nomor_materi || mat.id} masih terkunci!\nSilakan selesaikan latihan materi sebelumnya terlebih dahulu.`);
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Render Dropdown Nav
+            const navMenu = document.getElementById('navDropdownMenu');
+            if (navMenu && materials.length > 0) {
+                navMenu.innerHTML = materials.map(m => {
+                    const num = m.nomor_materi || m.id;
+                    const activeClass = (m.id === mat.id) ? 'active' : '';
+                    const unlocked = SQLiteDB.isMaterialUnlocked(user.id, num);
+                    const pageUrl = `materi.html?id=${m.id}`;
+                    if (unlocked) {
+                        return `
+                        <a href="${pageUrl}" class="dropdown-item ${activeClass}">
+                            <span class="badge-num">${num}</span>
+                            <span>Materi ${num}: ${m.judul_arab ? m.judul_arab + ' - ' : ''}${m.judul_indo}</span>
+                        </a>
+                    `;
+                    } else {
+                        return `
+                        <a href="#" class="dropdown-item" onclick="event.preventDefault(); alert('Modul Materi ${num} masih terkunci!\\nSilakan selesaikan materi sebelumnya.');">
+                            <span class="badge-num">${window.Icons2D ? window.Icons2D.get('lock', 12) : ''}</span>
+                            <span>Materi ${num}: Terkunci</span>
+                        </a>
+                    `;
+                    }
+                }).join('');
+            }
+
+            loadMateriData(mat);
+
+            // Cek jika kuis sudah pernah dikerjakan sebelumnya
+            const existingScore = SQLiteDB.getUserMaterialScore(user.id, mat.id);
+            if (existingScore && user.role !== 'admin') {
+                restoreAndLockPreviousAnswers(existingScore, mat.id);
+                updateLockedNoticeBanner(existingScore, mat);
+                setTimeout(() => {
+                    showAlreadyDoneModal(existingScore, mat);
+                }, 350);
+            }
+        });
+
+        function toggleTerjemah() {
+            const box = document.getElementById('terjemahBox');
+            box.classList.toggle('hidden');
+        }
+
+        function playReadingAudio() {
+            if (currentMaterial && currentMaterial.audio_url) {
+                window.ArabicAudio.playOrSpeak(currentMaterial.audio_url, currentReadingText, document.getElementById('btnPlayQiraah'));
+            } else if (currentReadingText) {
+                window.ArabicAudio.speak(currentReadingText, document.getElementById('btnPlayQiraah'));
+            }
+        }
+
+        function formatRichMaterialContent(raw, defaultDir = 'rtl') {
+            const str = String(raw || '').trim();
+            if (!str) return '';
+            const hasHtml = /<(table|thead|tbody|tr|td|th|p|div|br|ul|ol|li|strong|b|em|i|u|h[1-6]|blockquote)\b/i.test(str);
+            if (!hasHtml) {
+                return str
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/\r?\n/g, '<br>');
+            }
+            const temp = document.createElement('div');
+            temp.innerHTML = str;
+            // Hapus tag berbahaya jika ada
+            temp.querySelectorAll('script, iframe, object, embed, style').forEach(el => el.remove());
+            temp.querySelectorAll('*').forEach(el => {
+                Array.from(el.attributes).forEach(attr => {
+                    if (/^on/i.test(attr.name) || (attr.name === 'href' && /^\s*javascript:/i.test(attr.value))) {
+                        el.removeAttribute(attr.name);
+                    }
+                });
+            });
+            // Bungkus setiap tabel dengan wrapper responsif agar bisa di-scroll rapi di mobile
+            temp.querySelectorAll('table').forEach(tbl => {
+                tbl.classList.add('material-table');
+                if (!tbl.getAttribute('dir')) tbl.setAttribute('dir', defaultDir);
+                if (!tbl.parentElement || !tbl.parentElement.classList.contains('material-table-wrapper')) {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'material-table-wrapper';
+                    tbl.parentNode.insertBefore(wrap, tbl);
+                    wrap.appendChild(tbl);
+                }
+            });
+            return temp.innerHTML;
+        }
+
+        function extractPlainTextForTTS(raw) {
+            const str = String(raw || '').trim();
+            if (!str) return '';
+            if (!/<[a-z][\s\S]*>/i.test(str)) return str;
+            const temp = document.createElement('div');
+            temp.innerHTML = str;
+            temp.querySelectorAll('script, style').forEach(el => el.remove());
+            temp.querySelectorAll('td, th').forEach(cell => {
+                cell.insertAdjacentText('beforeend', '، ');
+            });
+            temp.querySelectorAll('tr, p, li, div, br').forEach(el => {
+                el.insertAdjacentText('afterend', ' ');
+            });
+            return (temp.textContent || '').replace(/\s+/g, ' ').trim();
+        }
+
+        function loadMateriData(mat) {
+            const num = mat.nomor_materi || mat.id;
+            document.getElementById('pageTitle').textContent = `Materi ${num}: ${mat.judul_indo} | Al-Arabiyyah Lil Hayah`;
+            document.getElementById('breadcrumbTitle').textContent = `Materi ${num}: ${mat.judul_indo}`;
+            document.getElementById('materiBadge').textContent = `الدَّرْسُ ${num} • KELAS 11`;
+            document.getElementById('materiArabicTitle').textContent = mat.judul_arab || `المَادَّةُ ${num}`;
+            document.getElementById('materiIndoTitle').textContent = mat.judul_indo || `Materi ${num}`;
+            document.getElementById('materiDesc').textContent = mat.deskripsi || 'Materi pembelajaran bahasa Arab kelas 11.';
+
+            currentReadingText = extractPlainTextForTTS(mat.teks_bacaan || '');
+            document.getElementById('arabicTextArticle').innerHTML = formatRichMaterialContent(mat.teks_bacaan || '', 'rtl');
+            document.getElementById('terjemahContent').innerHTML = mat.terjemah_bacaan && mat.terjemah_bacaan.trim()
+                ? formatRichMaterialContent(mat.terjemah_bacaan, 'ltr')
+                : 'Belum ada terjemahan.';
+
+            // Render Vocabularies
+            const vocabs = SQLiteDB.getVocabularies(mat.id);
+            const vocabContainer = document.getElementById('vocabGridContainer');
+            vocabContainer.innerHTML = '';
+            if (vocabs.length === 0) {
+                vocabContainer.innerHTML = '<p style="color:#64748b; padding:15px; grid-column:1/-1;">Belum ada daftar kosakata untuk materi ini.</p>';
+            } else {
+                vocabs.forEach((v, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'vocab-card';
+                    card.id = `vocab-card-${idx}`;
+                    const spkSvg = window.Icons2D ? window.Icons2D.get('speaker', 15) : '';
+                    card.innerHTML = `
+                    <div class="vocab-top">
+                        <span class="vocab-num">${idx + 1}</span>
+                        <button type="button" class="btn-audio-circle" onclick="window.ArabicAudio.playOrSpeak('${(v.audio_url || '').replace(/'/g, "\\'")}', '${(v.kata_arab || '').replace(/'/g, "\\'")}', this)" title="Dengarkan pelafalan">
+                            <span class="speaker-icon">${spkSvg}</span>
+                        </button>
+                    </div>
+                    <div class="vocab-arabic-wrapper">
+                        <span class="vocab-arabic-text" dir="rtl">${v.kata_arab}</span>
+                    </div>
+                    <div class="vocab-latin-trans">${v.transliterasi || ''}</div>
+                    <div class="vocab-meaning-id">${v.arti_indo}</div>
+                `;
+                    vocabContainer.appendChild(card);
+                });
+            }
+
+            // Render Questions (Drag & Drop 4 Pilihan)
+            const questions = SQLiteDB.getQuestions(mat.id);
+            const qContainer = document.getElementById('quizQuestionsContainer');
+            qContainer.innerHTML = '';
+            document.getElementById('badgeTotalSoal').textContent = `${questions.length} Latihan Soal Isian`;
+
+            if (questions.length === 0) {
+                qContainer.innerHTML = '<p style="color:#64748b; padding:20px; text-align:center;">Belum ada soal latihan untuk materi ini.</p>';
+                return;
+            }
+
+            questions.forEach(q => {
+                const qCard = document.createElement('div');
+                qCard.className = 'quiz-card';
+                qCard.id = `card-soal-${q.id}`;
+                qCard.setAttribute('data-qid', q.id);
+
+                let sebelum = q.kalimat_sebelum || '';
+                let sesudah = q.kalimat_sesudah || '';
+                if (!sebelum && !sesudah) {
+                    if (q.pertanyaan && q.pertanyaan.includes('[ ... ]')) {
+                        const parts = q.pertanyaan.split('[ ... ]');
+                        sebelum = parts[0] || '';
+                        sesudah = parts[1] || '';
+                    } else {
+                        sebelum = q.pertanyaan || '';
+                        sesudah = '';
+                    }
+                }
+
+                const options = q.pilihan && q.pilihan.length > 0 ? q.pilihan : [q.kunci_jawaban, 'خيار ٢', 'خيار ٣', 'خيار ٤'];
+                const arabicLetters = ['أ', 'ب', 'ج', 'د'];
+                const qSpkSvg = window.Icons2D ? window.Icons2D.get('speaker', 14) : '';
+                const qEditSvg = window.Icons2D ? window.Icons2D.get('edit', 14) : '';
+                const qCheckSvg = window.Icons2D ? window.Icons2D.get('check', 14) : '✓';
+                const qGripSvg = window.Icons2D ? window.Icons2D.get('grip', 14) : '⋮⋮';
+
+                qCard.innerHTML = `
+                <div class="quiz-question-header">
+                    <div class="q-number-pill">
+                        <span class="q-pill-badge">Soal ${q.nomor_soal}</span>
+                        <span class="q-pill-total">dari ${questions.length}</span>
+                    </div>
+                    <div class="header-right-tools">
+                        <span class="status-indicator" id="status-icon-${q.id}"></span>
+                        <button type="button" class="btn-listen-q" onclick="window.ArabicAudio.playOrSpeak('${(q.audio_url || '').replace(/'/g, "\\'")}', '${(q.pertanyaan || '').replace(/'/g, "\\'")}', this)" title="Dengarkan kalimat soal">
+                            ${qSpkSvg} <span>Dengarkan Soal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quiz-sentence-box">
+                    <span class="quiz-sentence-text">${sebelum}</span>
+                    
+                    <div class="drop-zone" 
+                         id="drop-zone-${q.id}" 
+                         data-qid="${q.id}"
+                         ondragover="handleDragOver(event)" 
+                         ondragleave="handleDragLeave(event)" 
+                         ondrop="handleDrop(event, ${q.id})"
+                         onclick="focusOrClearDropZone(event, ${q.id})"
+                         title="Kotak Jawaban: Klik atau geser pilihan kata ke sini">
+                        <span class="drop-placeholder" id="placeholder-${q.id}">
+                            <span class="dots">[ Pilih Kata di Bawah ]</span>
+                        </span>
+                        <div class="drop-content" id="drop-content-${q.id}" style="display:none;">
+                            <span class="drop-text" id="drop-text-${q.id}"></span>
+                            <button type="button" class="btn-clear-slot" onclick="clearDropZone(event, ${q.id})" title="Ganti pilihan">
+                                <svg class="icon-2d" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                <span>Ganti</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <span class="quiz-sentence-text">${sesudah}</span>
+                </div>
+
+                <input type="hidden" id="ans_${q.id}" name="answers[${q.id}]" class="quiz-input" value="">
+
+                <div class="choices-section">
+                    <div class="choices-heading">
+                        <span class="choices-title">${qEditSvg} Pilihan Kata:</span>
+                        <span class="choices-hint">Sentuh / Klik pilihan atau geser ke kotak</span>
+                    </div>
+                    <div class="choices-grid" id="choices-grid-${q.id}">
+                        ${options.map((opt, oIdx) => {
+                    const letter = arabicLetters[oIdx] || (oIdx + 1);
+                    const safeOpt = opt.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                    return `
+                            <div class="choice-card" 
+                                 id="choice-${q.id}-${oIdx}"
+                                 data-qid="${q.id}" 
+                                 data-val="${opt.replace(/"/g, '&quot;')}"
+                                 draggable="true" 
+                                 ondragstart="handleDragStart(event, ${q.id}, '${safeOpt}')"
+                                 ondragend="handleDragEnd(event)"
+                                 onclick="selectChoice(${q.id}, '${safeOpt}', this)"
+                                 title="Klik atau geser kata ini ke kotak jawaban">
+                                <div class="choice-badge-wrapper">
+                                    <span class="choice-badge">${letter}</span>
+                                </div>
+                                <div class="choice-body">
+                                    <span class="choice-text" dir="rtl">${opt}</span>
+                                </div>
+                                <div class="choice-action-indicator">
+                                    <span class="choice-selected-icon">${qCheckSvg}</span>
+                                    <span class="choice-drag-grip" title="Geser ke kotak">${qGripSvg}</span>
+                                </div>
+                            </div>
+                            `;
+                }).join('')}
+                    </div>
+                </div>
+
+                <div class="quiz-feedback hidden" id="feedback-${q.id}">
+                    <div class="feedback-badge" id="fb-badge-${q.id}"></div>
+                </div>
+            `;
+                qContainer.appendChild(qCard);
+            });
+
+            updateQuizProgress();
+
+            const quizForm = document.getElementById('quizForm');
+            if (quizForm) {
+                quizForm.onsubmit = (e) => {
+                    e.preventDefault();
+                    window.ArabicQuiz.submit(mat.id);
+                };
+            }
+            const btnSubmit = document.getElementById('btnSubmitQuiz');
+            if (btnSubmit) {
+                btnSubmit.onclick = () => {
+                    window.ArabicQuiz.submit(mat.id);
+                };
+            }
+        }
+
+        // ==========================================
+        // INTERAKSI DRAG & DROP SERTA KLIK PILIHAN
+        // ==========================================
+        window._currentDrag = null;
+
+        function handleDragStart(e, qId, val) {
+            if (window._quizIsLocked) {
+                e.preventDefault();
+                showAlreadyDoneModal();
+                return;
+            }
+            window._currentDrag = { qId, val };
+            e.dataTransfer.setData('text/plain', JSON.stringify({ qId, val }));
+            e.dataTransfer.effectAllowed = 'copyMove';
+            e.currentTarget.classList.add('is-dragging');
+        }
+
+        function handleDragEnd(e) {
+            e.currentTarget.classList.remove('is-dragging');
+            window._currentDrag = null;
+        }
+
+        function handleDragOver(e) {
+            if (window._quizIsLocked) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'copy';
+            e.currentTarget.classList.add('drag-over');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('drag-over');
+        }
+
+        function handleDrop(e, qId) {
+            if (window._quizIsLocked) {
+                e.preventDefault();
+                showAlreadyDoneModal();
+                return;
+            }
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+
+            let val = '';
+            try {
+                const raw = e.dataTransfer.getData('text/plain');
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    if (data.qId === qId) {
+                        val = data.val;
+                    }
+                }
+            } catch (err) { }
+
+            if (!val && window._currentDrag && window._currentDrag.qId === qId) {
+                val = window._currentDrag.val;
+            }
+
+            if (val) {
+                applyChoiceToQuestion(qId, val);
+            }
+        }
+
+        function selectChoice(qId, val, cardEl) {
+            if (window._quizIsLocked) {
+                showAlreadyDoneModal();
+                return;
+            }
+            const input = document.getElementById(`ans_${qId}`);
+            if (input && input.value === val) {
+                clearDropZone(null, qId);
+                return;
+            }
+            applyChoiceToQuestion(qId, val);
+        }
+
+        function focusOrClearDropZone(e, qId) {
+            if (window._quizIsLocked) {
+                showAlreadyDoneModal();
+                return;
+            }
+            if (e.target.closest('.btn-clear-slot')) return;
+        }
+
+        let currentArabicScale = 1.0;
+        function changeArabicFontSize(delta) {
+            currentArabicScale = Math.max(0.8, Math.min(1.5, Math.round((currentArabicScale + delta) * 100) / 100));
+            const article = document.getElementById('arabicTextArticle');
+            if (article) {
+                article.style.fontSize = (1.55 * currentArabicScale) + 'rem';
+                article.style.lineHeight = (2.4 * currentArabicScale) + '';
+            }
+            const indicator = document.getElementById('fsIndicator');
+            if (indicator) {
+                indicator.textContent = Math.round(currentArabicScale * 100) + '%';
+            }
+        }
+
+        function updateQuizProgress() {
+            const allInputs = document.querySelectorAll('.quiz-input');
+            let answered = 0;
+            allInputs.forEach(i => {
+                if (i.value && i.value.trim() !== '') answered++;
+            });
+            const total = allInputs.length || 10;
+            const pct = Math.round((answered / total) * 100);
+            const countEl = document.getElementById('progressAnsweredCount');
+            const totalEl = document.getElementById('progressTotalCount');
+            const fillEl = document.getElementById('quizProgressFill');
+            if (countEl) countEl.textContent = answered;
+            if (totalEl) totalEl.textContent = total;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+        }
+
+        function applyChoiceToQuestion(qId, val) {
+            const input = document.getElementById(`ans_${qId}`);
+            const dropZone = document.getElementById(`drop-zone-${qId}`);
+            const placeholder = document.getElementById(`placeholder-${qId}`);
+            const dropContent = document.getElementById(`drop-content-${qId}`);
+            const dropText = document.getElementById(`drop-text-${qId}`);
+
+            if (input) input.value = val;
+
+            if (dropZone && placeholder && dropContent && dropText) {
+                dropText.textContent = val;
+                placeholder.style.display = 'none';
+                dropContent.style.display = 'inline-flex';
+                dropZone.classList.add('filled');
+                dropZone.classList.remove('drop-correct', 'drop-incorrect');
+            }
+
+            const grid = document.getElementById(`choices-grid-${qId}`);
+            if (grid) {
+                const cards = grid.querySelectorAll('.choice-card');
+                cards.forEach(c => {
+                    if (c.getAttribute('data-val') === val) {
+                        c.classList.add('selected');
+                    } else {
+                        c.classList.remove('selected');
+                    }
+                });
+            }
+            updateQuizProgress();
+        }
+
+        function clearDropZone(e, qId) {
+            if (window._quizIsLocked) {
+                if (e) e.stopPropagation();
+                showAlreadyDoneModal();
+                return;
+            }
+            if (e) e.stopPropagation();
+            const input = document.getElementById(`ans_${qId}`);
+            const dropZone = document.getElementById(`drop-zone-${qId}`);
+            const placeholder = document.getElementById(`placeholder-${qId}`);
+            const dropContent = document.getElementById(`drop-content-${qId}`);
+            const dropText = document.getElementById(`drop-text-${qId}`);
+
+            if (input) input.value = '';
+
+            if (dropZone && placeholder && dropContent && dropText) {
+                dropText.textContent = '';
+                dropContent.style.display = 'none';
+                placeholder.style.display = 'flex';
+                dropZone.classList.remove('filled', 'drop-correct', 'drop-incorrect');
+            }
+
+            const grid = document.getElementById(`choices-grid-${qId}`);
+            if (grid) {
+                const cards = grid.querySelectorAll('.choice-card');
+                cards.forEach(c => c.classList.remove('selected'));
+            }
+            updateQuizProgress();
+        }
+
+        function restoreAndLockPreviousAnswers(existingScore, materialId) {
+            if (!existingScore) return;
+            const answers = existingScore.jawaban_user || {};
+            const questions = SQLiteDB.getQuestions(materialId);
+
+            questions.forEach(q => {
+                const val = answers[q.id] || answers['q_' + q.id] || answers[q.nomor_soal] || '';
+                if (val) {
+                    applyChoiceToQuestion(q.id, val);
+                }
+            });
+
+            const details = [];
+            questions.forEach(q => {
+                const val = answers[q.id] || answers['q_' + q.id] || answers[q.nomor_soal] || '';
+                const normUser = SQLiteDB.normalizeText(val);
+                const keywords = (q.kata_kunci + '|' + q.kunci_jawaban).split('|');
+                let isCorrect = false;
+                if (normUser.length > 0) {
+                    for (let kw of keywords) {
+                        const normKw = SQLiteDB.normalizeText(kw);
+                        if (!normKw) continue;
+                        if (normUser === normKw || normUser.includes(normKw) || normKw.includes(normUser)) {
+                            isCorrect = true;
+                            break;
+                        }
+                    }
+                }
+                details.push({
+                    question_id: q.id,
+                    nomor_soal: q.nomor_soal,
+                    is_correct: isCorrect,
+                    jawaban_user: val
+                });
+            });
+
+            if (window.ArabicQuiz) {
+                window.ArabicQuiz.renderFeedback(details);
+                window.ArabicQuiz.lockQuiz(materialId);
+            }
+        }
+
+        function updateLockedNoticeBanner(score, mat) {
+            const notice = document.getElementById('quizLockedNotice');
+            const callout = document.getElementById('quizInfoCallout');
+            if (callout) callout.style.display = 'none';
+            if (notice) {
+                notice.style.display = 'flex';
+                const nilai = score ? (score.nilai !== undefined ? score.nilai : 0) : 0;
+                const desc = document.getElementById('lockedNoticeDesc');
+                if (desc) {
+                    desc.innerHTML = `Latihan evaluasi modul ini telah Anda selesaikan dengan perolehan nilai <strong>${nilai} / 100</strong> pada ${score.tanggal || '-'}. Seluruh jawaban telah tersimpan secara permanen di database dan tidak dapat dikerjakan ulang.`;
+                }
+            }
+        }
+
+        function showAlreadyDoneModal(scoreData, matData) {
+            const user = SQLiteDB.getCurrentUser();
+            const mat = matData || currentMaterial;
+            if (!mat) return;
+            const score = scoreData || (user ? SQLiteDB.getUserMaterialScore(user.id, mat.id) : null);
+            if (!score) return;
+
+            const modal = document.getElementById('quizAlreadyDoneModal');
+            if (!modal) return;
+
+            const num = mat.nomor_materi || mat.id;
+            const sub = document.getElementById('alreadyDoneSubtitle');
+            if (sub) {
+                sub.innerHTML = `Anda sudah menyelesaikan dan mengirim latihan evaluasi untuk <strong>Materi ${num}: ${mat.judul_indo || ''}</strong>.`;
+            }
+
+            const nilai = score.nilai !== undefined ? score.nilai : 0;
+            const isPass = nilai >= 75;
+            const numEl = document.getElementById('adScoreNum');
+            if (numEl) numEl.textContent = nilai;
+
+            const statusEl = document.getElementById('adScoreStatus');
+            if (statusEl) {
+                statusEl.textContent = isPass ? 'LULUS KKM (MUMTAZ)' : 'PERLU BELAJAR LAGI (REMEDIAL)';
+                statusEl.className = 'ad-score-status ' + (isPass ? 'status-pass' : 'status-remedial');
+            }
+
+            const corrEl = document.getElementById('adCorrectCount');
+            if (corrEl) corrEl.textContent = `${score.jawaban_benar || 0} Soal`;
+
+            const totEl = document.getElementById('adTotalCount');
+            if (totEl) totEl.textContent = `${score.total_soal || 10} Soal`;
+
+            const dateEl = document.getElementById('adDateText');
+            if (dateEl) dateEl.textContent = score.tanggal || '-';
+
+            // Next button if available
+            const allMats = SQLiteDB.getMaterials();
+            const nextMat = allMats.find(m => (m.nomor_materi || m.id) > num);
+            const nextBtn = document.getElementById('btnNextMateriFromDone');
+            if (nextMat && nextBtn) {
+                const isUnlocked = user ? SQLiteDB.isMaterialUnlocked(user.id, nextMat.nomor_materi || nextMat.id) : false;
+                if (isUnlocked) {
+                    nextBtn.href = `materi.html?id=${nextMat.id}`;
+                    nextBtn.style.display = 'inline-flex';
+                    const txtSpan = nextBtn.querySelector('span');
+                    if (txtSpan) txtSpan.textContent = `Lanjut Materi ${nextMat.nomor_materi || nextMat.id}`;
+                } else {
+                    nextBtn.style.display = 'none';
+                }
+            } else if (nextBtn) {
+                nextBtn.style.display = 'none';
+            }
+
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+        }
+
+        function closeAlreadyDoneModal() {
+            const modal = document.getElementById('quizAlreadyDoneModal');
+            if (modal) {
+                modal.classList.remove('active');
+                setTimeout(() => { modal.style.display = 'none'; }, 200);
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Guru & Administrator - Pembelajaran Bahasa Arab (SQLite)</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+    <!-- Admin Top Navbar -->
+    <header class="admin-navbar no-print">
+        <div class="admin-nav-container">
+            <div class="admin-brand">
+                <a href="admin.html" class="brand-link">
+                    <span class="admin-logo-badge">ADMIN LMS</span>
+                    <span class="brand-title">Panel Guru • Al-Arabiyyah</span>
+                    <span class="sqlite-badge-nav">
+                        <span class="live-dot"></span>
+                        <span>SQLite 3 Terhubung</span>
+                    </span>
+                </a>
+            </div>
+            <div class="admin-user-info">
+                <div class="user-chip">
+                    <div class="user-avatar-sm" id="adminAvatar">G</div>
+                    <span id="adminUserName">Guru Pengampu</span>
+                </div>
+                <button type="button" class="btn-admin btn-admin-success btn-admin-sm" onclick="refreshAdminData(true)" title="Segarkan data dari database.sqlite">
+                    <span>🔄</span> <span>Segarkan</span>
+                </button>
+                <a href="index.html" class="btn-admin btn-admin-secondary btn-admin-sm" title="Buka tampilan siswa">
+                    <span>🌐</span> <span>Portal Siswa</span>
+                </a>
+                <button type="button" class="btn-admin btn-admin-danger btn-admin-sm" onclick="SQLiteDB.logout()" title="Keluar dari sesi">
+                    <span>🚪</span> <span>Keluar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Print Header (Hanya tampil saat dicetak / PDF) -->
+    <div class="print-header">
+        <h2 style="margin:0 0 4px; font-size:18pt;">Laporan Rekapitulasi Pembelajaran Bahasa Arab (Kelas XI)</h2>
+        <p style="margin:0; font-size:11pt; color:#475569;">Evaluasi Maharah Qira'ah • Terintegrasi Database SQLite</p>
+        <hr style="margin:12px 0; border:none; border-top:1.5px solid #000;">
+    </div>
+
+    <!-- Admin Main Layout -->
+    <main class="admin-layout">
+
+        <!-- Floating Toast Alert -->
+        <div id="adminToast" class="admin-toast" style="display:none;">
+            <span id="toastIcon" style="font-size:1.3rem;">✅</span>
+            <div id="toastMessage" style="font-size:0.88rem; font-weight:600; color:#1e293b;"></div>
+        </div>
+
+        <!-- Segmented Tab Navigation -->
+        <nav class="admin-tabs-nav no-print">
+            <button class="admin-tab-btn active" id="tabBtn-dashboard" onclick="switchAdminTab('dashboard', this)">
+                <span>📊</span> <span>Dashboard & Statistik</span>
+            </button>
+            <button class="admin-tab-btn" id="tabBtn-materi" onclick="switchAdminTab('materi', this)">
+                <span>📚</span> <span>Kelola Materi</span>
+                <span class="tab-badge" id="tabBadgeMateri">3</span>
+            </button>
+            <button class="admin-tab-btn" id="tabBtn-kosakata" onclick="switchAdminTab('kosakata', this)">
+                <span>📖</span> <span>Kelola Kosakata</span>
+                <span class="tab-badge" id="tabBadgeKosakata">36</span>
+            </button>
+            <button class="admin-tab-btn" id="tabBtn-soal" onclick="switchAdminTab('soal', this)">
+                <span>✍️</span> <span>Kelola Soal Latihan</span>
+                <span class="tab-badge" id="tabBadgeSoal">30</span>
+            </button>
+            <button class="admin-tab-btn" id="tabBtn-kelas" onclick="switchAdminTab('kelas', this)">
+                <span>🏫</span> <span>Kelola Kelas</span>
+                <span class="tab-badge" id="tabBadgeKelas">3</span>
+            </button>
+            <button class="admin-tab-btn" id="tabBtn-users" onclick="switchAdminTab('users', this)">
+                <span>👥</span> <span>Kelola Pengguna</span>
+                <span class="tab-badge" id="tabBadgeUsers">6</span>
+            </button>
+            <button class="admin-tab-btn" id="tabBtn-nilai" onclick="switchAdminTab('nilai', this)">
+                <span>📋</span> <span>Rekap & Cetak Nilai</span>
+            </button>
+            <button class="admin-tab-btn" id="tabBtn-sqlite" onclick="switchAdminTab('sqlite', this)">
+                <span>🗄️</span> <span>Database SQLite</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================
+             TAB 1: DASHBOARD RINGKASAN
+             ======================================================== -->
+        <section id="tab-dashboard" class="tab-pane active">
+            <!-- 4 Modern Stat Cards -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card card-accent-blue">
+                    <div class="stat-icon-box bg-blue-soft">👨‍🎓</div>
+                    <div class="stat-info">
+                        <span class="stat-label-text">Total Siswa Terdaftar</span>
+                        <h3 class="stat-value-text" id="dashTotalSiswa">0</h3>
+                        <span class="stat-subtext">Akun siswa aktif di SQLite</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card card-accent-green">
+                    <div class="stat-icon-box bg-green-soft">📚</div>
+                    <div class="stat-info">
+                        <span class="stat-label-text">Modul Materi Aktif</span>
+                        <h3 class="stat-value-text" id="dashTotalMateri">3</h3>
+                        <span class="stat-subtext">3 Modul Tersedia & Terkunci</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card card-accent-purple">
+                    <div class="stat-icon-box bg-purple-soft">✍️</div>
+                    <div class="stat-info">
+                        <span class="stat-label-text">Total Soal Isian</span>
+                        <h3 class="stat-value-text" id="dashTotalSoal">30</h3>
+                        <span class="stat-subtext">10 Soal per Materi (Drag & Drop)</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card card-accent-orange">
+                    <div class="stat-icon-box bg-orange-soft">⭐</div>
+                    <div class="stat-info">
+                        <span class="stat-label-text">Rata-rata Nilai Siswa</span>
+                        <h3 class="stat-value-text" id="dashRataRata">0 / 100</h3>
+                        <span class="stat-subtext">Standar KKM Nasional: 75</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Submissions Table -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <div class="card-title-group">
+                        <h4><span>📝</span> 8 Aktivitas Latihan Siswa Terbaru</h4>
+                        <p class="card-subtitle">Data pengerjaan latihan Maharah Qira'ah yang tersimpan otomatis di database.sqlite</p>
+                    </div>
+                    <button class="btn-admin btn-admin-primary btn-admin-sm" onclick="switchAdminTab('nilai', document.getElementById('tabBtn-nilai'))">
+                        <span>Lihat Semua Rekap Nilai</span> <span>➔</span>
+                    </button>
+                </div>
+
+                <div class="table-responsive-admin">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Siswa</th>
+                                <th>Kelas</th>
+                                <th>Materi</th>
+                                <th>Skor</th>
+                                <th>Status KKM</th>
+                                <th>Waktu Pengiriman</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashRecentScoresTable">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 2: KELOLA MATERI (CRUD)
+             ======================================================== -->
+        <section id="tab-materi" class="tab-pane">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <div class="card-title-group">
+                        <h4><span>📚</span> Manajemen Modul Materi Pembelajaran</h4>
+                        <p class="card-subtitle">Kelola teks qira'ah, judul berharakat, dan terjemahan bahasa Indonesia untuk kelas XI.</p>
+                    </div>
+                    <button class="btn-admin btn-admin-primary" onclick="showMaterialForm()">
+                        <span>+</span> <span>Tambah Modul Baru</span>
+                    </button>
+                </div>
+
+                <!-- Form Box Tambah / Edit Materi -->
+                <div id="materialFormBox" class="admin-form-box" style="display:none;">
+                    <div class="admin-form-header">
+                        <h4 id="matFormTitle">Tambah Modul Materi</h4>
+                        <button type="button" class="btn-admin btn-admin-secondary btn-admin-sm" onclick="hideMaterialForm()">✕ Tutup</button>
+                    </div>
+                    <form id="materialForm" onsubmit="handleSaveMaterial(event)">
+                        <input type="hidden" id="mat_id" value="">
+                        <div class="form-grid-2">
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Nomor Urut Materi:</label>
+                                <input type="number" id="mat_nomor" class="form-control-admin" required min="1">
+                            </div>
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Judul Indonesia:</label>
+                                <input type="text" id="mat_judul_indo" class="form-control-admin" required placeholder="Contoh: Kesehatan dan Perawatan Medis">
+                            </div>
+                        </div>
+                        <div class="form-group-admin">
+                            <label class="form-label-admin">Judul Arab (Lengkap Harakat):</label>
+                            <input type="text" id="mat_judul_arab" class="form-control-admin arabic-input" dir="rtl" required placeholder="الصِّحَّةُ وَالرِّعَايَةُ الطِّبِّيَّةُ">
+                        </div>
+                        <div class="form-group-admin">
+                            <label class="form-label-admin">Deskripsi Singkat:</label>
+                            <input type="text" id="mat_desc" class="form-control-admin" placeholder="Deskripsi kurikulum atau tujuan pembelajaran...">
+                        </div>
+                        <div class="form-group-admin">
+                            <label class="form-label-admin">Teks Bacaan Arab (Berharakat Otentik — Teks & Tabel):</label>
+                            <textarea id="mat_teks" class="form-control-admin arabic-input" dir="rtl" rows="5" placeholder="Ketik teks bacaan bahasa Arab atau klik Sisipkan Tabel..."></textarea>
+                        </div>
+                        <div class="form-group-admin">
+                            <label class="form-label-admin">Terjemahan Bahasa Indonesia (Teks & Tabel):</label>
+                            <textarea id="mat_terjemah" class="form-control-admin" rows="3" placeholder="Ketik terjemahan bahasa Indonesia atau klik Sisipkan Tabel..."></textarea>
+                        </div>
+                        <div class="form-group-admin">
+                            <label class="form-label-admin">File Audio Teks Qira'ah (MP3 / WAV / M4A / OGG):</label>
+                            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                                <input type="file" id="mat_audio_file" class="form-control-admin" accept="audio/*" style="flex:1;" onchange="handleMaterialAudioSelected(this)">
+                                <input type="hidden" id="mat_audio_url" value="">
+                                <button type="button" class="btn-admin btn-admin-danger btn-admin-sm" id="btnRemoveMatAudio" style="display:none;" onclick="removeMaterialAudio()">🗑️ Hapus Audio</button>
+                            </div>
+                            <div id="mat_audio_status" style="margin-top:6px; font-size:0.85rem; color:#64748b;">
+                                ℹ️ Belum ada audio yang diunggah. Teks akan dilafalkan secara otomatis menggunakan Web Speech API TTS.
+                            </div>
+                            <div id="mat_audio_preview_box" style="margin-top:8px; display:none;">
+                                <audio id="mat_audio_player" controls style="height:36px; width:100%;"></audio>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:16px;">
+                            <button type="submit" class="btn-admin btn-admin-success">💾 Simpan ke Database SQLite</button>
+                            <button type="button" class="btn-admin btn-admin-secondary" onclick="hideMaterialForm()">Batal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabel Modul Materi -->
+                <div class="table-responsive-admin">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th style="width:60px;">No</th>
+                                <th>Judul Modul</th>
+                                <th>Judul Arab</th>
+                                <th>Deskripsi Materi</th>
+                                <th style="width:130px;">Audio Bacaan</th>
+                                <th style="width:140px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="materialsTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB KOSAKATA: KELOLA KOSAKATA (MUFRADAT) & AUDIO
+             ======================================================== -->
+        <section id="tab-kosakata" class="tab-pane">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <div class="card-title-group">
+                        <h4><span>📖</span> Manajemen Kosakata (المُفْرَدَاتُ) & Audio Pelafalan</h4>
+                        <p class="card-subtitle">Tambah kosakata baru, transliterasi, arti bahasa Indonesia, dan unggah rekaman audio per kata.</p>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <label style="font-weight:700; font-size:0.85rem; color:#475569;">Pilih Modul:</label>
+                        <select id="selectMateriVocab" class="form-control-admin" style="width:auto; min-width:240px;" onchange="loadVocabulariesForSelectedMateri()">
+                            <!-- Options dynamically rendered -->
+                        </select>
+                        <button class="btn-admin btn-admin-primary" onclick="showVocabForm()">
+                            <span>+</span> <span>Tambah Kosakata Baru</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form Box Tambah / Edit Kosakata -->
+                <div id="vocabFormBox" class="admin-form-box" style="display:none;">
+                    <div class="admin-form-header">
+                        <h4 id="vocabFormTitle">Tambah Kosakata Baru</h4>
+                        <button type="button" class="btn-admin btn-admin-secondary btn-admin-sm" onclick="hideVocabForm()">✕ Tutup</button>
+                    </div>
+                    <form id="vocabForm" onsubmit="handleSaveVocab(event)">
+                        <input type="hidden" id="vocab_id" value="">
+                        <input type="hidden" id="vocab_audio_url" value="">
+                        
+                        <div class="form-grid-2">
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Modul Materi:</label>
+                                <select id="vocab_mat_id" class="form-control-admin" required>
+                                    <!-- Options dynamically rendered -->
+                                </select>
+                            </div>
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Kata Arab (Lengkap Harakat):</label>
+                                <input type="text" id="vocab_kata_arab" class="form-control-admin arabic-input" dir="rtl" required placeholder="Contoh: مُسْتَشْفَى">
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Transliterasi / Pelafalan Latin:</label>
+                                <input type="text" id="vocab_transliterasi" class="form-control-admin" placeholder="Contoh: Mustasyfa">
+                            </div>
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Arti Bahasa Indonesia:</label>
+                                <input type="text" id="vocab_arti_indo" class="form-control-admin" required placeholder="Contoh: Rumah Sakit">
+                            </div>
+                        </div>
+
+                        <div class="form-group-admin">
+                            <label class="form-label-admin">Upload File Audio Pelafalan (MP3 / WAV / M4A):</label>
+                            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                                <input type="file" id="vocab_audio_file" class="form-control-admin" accept="audio/*" style="flex:1;" onchange="handleVocabAudioSelected(this)">
+                                <button type="button" class="btn-admin btn-admin-danger btn-admin-sm" id="btnRemoveVocabAudio" style="display:none;" onclick="removeVocabAudio()">🗑️ Hapus Audio</button>
+                            </div>
+                            <div id="vocab_audio_status" style="margin-top:6px; font-size:0.85rem; color:#64748b;">
+                                ℹ️ Opsional. Jika tidak diunggah, pelafalan akan otomatis menggunakan Web Speech API TTS.
+                            </div>
+                            <div id="vocab_audio_preview_box" style="margin-top:8px; display:none;">
+                                <audio id="vocab_audio_player" controls style="height:36px; width:100%;"></audio>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; margin-top:16px;">
+                            <button type="submit" class="btn-admin btn-admin-success" id="btnSaveVocab">💾 Simpan Kosakata ke SQLite</button>
+                            <button type="button" class="btn-admin btn-admin-secondary" onclick="hideVocabForm()">Batal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabel Kosakata -->
+                <div class="table-responsive-admin">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th style="width:50px;">No</th>
+                                <th>Kata Arab</th>
+                                <th>Transliterasi</th>
+                                <th>Arti Bahasa Indonesia</th>
+                                <th style="width:130px;">Audio</th>
+                                <th style="width:140px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vocabTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 3: KELOLA SOAL LATIHAN ISIAN (CRUD)
+             ======================================================== -->
+        <section id="tab-soal" class="tab-pane">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <div class="card-title-group">
+                        <h4><span>✍️</span> Manajemen Butir Soal Latihan Maharah Qira'ah</h4>
+                        <p class="card-subtitle">Format latihan isian singkat berbasis Drag & Drop 4 pilihan kolom atau ketik langsung.</p>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <label style="font-weight:700; font-size:0.85rem; color:#475569;">Pilih Modul:</label>
+                        <select id="selectMateriSoal" class="form-control-admin" style="width:auto; min-width:240px;" onchange="loadQuestionsForSelectedMateri()">
+                            <!-- Options dynamically rendered -->
+                        </select>
+                        <button class="btn-admin btn-admin-primary" onclick="showQuestionForm()">
+                            <span>+</span> <span>Tambah Soal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form Box Tambah / Edit Soal -->
+                <div id="questionFormBox" class="admin-form-box" style="display:none;">
+                    <div class="admin-form-header">
+                        <h4 id="qFormTitle">Tambah Butir Soal</h4>
+                        <button type="button" class="btn-admin btn-admin-secondary btn-admin-sm" onclick="hideQuestionForm()">✕ Tutup</button>
+                    </div>
+                    <form id="questionForm" onsubmit="handleSaveQuestion(event)">
+                        <input type="hidden" id="q_id" value="">
+                        <input type="hidden" id="q_mat_id" value="">
+                        <input type="hidden" id="q_audio_url" value="">
+                        <div class="form-grid-2">
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Nomor Urut Soal (1 - 10):</label>
+                                <input type="number" id="q_nomor" class="form-control-admin" required min="1" max="50">
+                            </div>
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Kunci Jawaban Benar:</label>
+                                <select id="q_kunci_select" class="form-control-admin" required style="font-weight:600; color:#0f766e; background:#f0fdf4; border:1.5px solid #86efac;">
+                                    <option value="1">Pilihan (1) - أ</option>
+                                    <option value="2">Pilihan (2) - ب</option>
+                                    <option value="3">Pilihan (3) - ج</option>
+                                    <option value="4">Pilihan (4) - د</option>
+                                </select>
+                                <small class="form-hint" style="color:#059669; font-weight:500;">Pilih opsi (1, 2, 3, atau 4) yang merupakan kunci jawaban yang benar.</small>
+                            </div>
+                        </div>
+                        <div class="form-group-admin">
+                            <label class="form-label-admin">Teks Pertanyaan / Kalimat Lengkap (Gunakan tanda <code>[ ... ]</code> untuk posisi rumpang):</label>
+                            <textarea id="q_pertanyaan" class="form-control-admin arabic-input" dir="rtl" rows="3" required placeholder="يَذْهَبُ المَرْءُ عِنْدَمَا يَشْعُرُ بِالأَلَمِ إِلَى [ ... ] لِفَحْصِ جِسْمِهِ."></textarea>
+                        </div>
+
+                        <!-- 4 Kolom Pilihan Jawaban Drag & Drop -->
+                        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 16px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+                                <label class="form-label-admin" style="color: #0369a1; font-weight: 700; margin:0;">
+                                    🎯 4 Kolom Pilihan Jawaban (Drag & Drop Siswa):
+                                </label>
+                                <span style="font-size:0.75rem; background:#e0f2fe; color:#0369a1; padding:3px 8px; border-radius:12px; font-weight:600;">Pilih salah satu sebagai kunci di atas</span>
+                            </div>
+                            <p style="font-size: 0.8rem; color: #64748b; margin-top: 0; margin-bottom: 10px;">
+                                Masukkan 4 opsi yang akan muncul sebagai kolom pilihan untuk digeser siswa. Kunci jawaban otomatis diambil dari pilihan yang Anda pilih di dropdown atas.
+                            </p>
+                            <div class="form-grid-2">
+                                <div class="form-group-admin">
+                                    <label class="form-label-admin" id="lbl_opt_1">Pilihan (1) أ :</label>
+                                    <input type="text" id="q_opt_1" class="form-control-admin arabic-input" dir="rtl" required placeholder="Contoh: المُسْتَشْفَى" oninput="updateKeySelectLabels()">
+                                </div>
+                                <div class="form-group-admin">
+                                    <label class="form-label-admin" id="lbl_opt_2">Pilihan (2) ب :</label>
+                                    <input type="text" id="q_opt_2" class="form-control-admin arabic-input" dir="rtl" required placeholder="Contoh: المَطَار" oninput="updateKeySelectLabels()">
+                                </div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group-admin">
+                                    <label class="form-label-admin" id="lbl_opt_3">Pilihan (3) ج :</label>
+                                    <input type="text" id="q_opt_3" class="form-control-admin arabic-input" dir="rtl" required placeholder="Contoh: المَحَطَّة" oninput="updateKeySelectLabels()">
+                                </div>
+                                <div class="form-group-admin">
+                                    <label class="form-label-admin" id="lbl_opt_4">Pilihan (4) د :</label>
+                                    <input type="text" id="q_opt_4" class="form-control-admin arabic-input" dir="rtl" required placeholder="Contoh: الفُنْدُق" oninput="updateKeySelectLabels()">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Upload Audio untuk Mendengarkan Soal -->
+                        <div class="form-group-admin">
+                            <label class="form-label-admin">🔊 Upload File Audio Soal (MP3 / WAV / M4A):</label>
+                            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                                <input type="file" id="q_audio_file" class="form-control-admin" accept="audio/*" style="flex:1;" onchange="handleQuestionAudioSelected(this)">
+                                <button type="button" class="btn-admin btn-admin-danger btn-admin-sm" id="btnRemoveQuestionAudio" style="display:none;" onclick="removeQuestionAudio()">🗑️ Hapus Audio</button>
+                            </div>
+                            <div id="q_audio_status" style="margin-top:6px; font-size:0.85rem; color:#64748b;">
+                                ℹ️ Opsional. Jika tidak diunggah, tombol Dengarkan Soal siswa akan otomatis menggunakan Web Speech API TTS.
+                            </div>
+                            <div id="q_audio_preview_box" style="margin-top:8px; display:none;">
+                                <audio id="q_audio_player" controls style="height:36px; width:100%;"></audio>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; margin-top:16px;">
+                            <button type="submit" class="btn-admin btn-admin-success">💾 Simpan Soal ke Database SQLite</button>
+                            <button type="button" class="btn-admin btn-admin-secondary" onclick="hideQuestionForm()">Batal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabel Butir Soal -->
+                <div class="table-responsive-admin">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th style="width:50px;">No</th>
+                                <th>Kalimat Pertanyaan Arab</th>
+                                <th>4 Pilihan Kolom (Drag & Drop)</th>
+                                <th>Kunci Jawaban</th>
+                                <th style="width:125px;">Audio Soal</th>
+                                <th style="width:110px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="questionsTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB KELAS: KELOLA DAFTAR KELAS (CRUD)
+             ======================================================== -->
+        <section id="tab-kelas" class="tab-pane">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <div class="card-title-group">
+                        <h4><span>🏫</span> Manajemen Daftar Kelas</h4>
+                        <p class="card-subtitle">Tambah, edit, dan hapus daftar kelas (XI F1, XI F2, XI F3, dll.) yang tersimpan di database.sqlite.</p>
+                    </div>
+                    <button class="btn-admin btn-admin-primary" onclick="showClassForm()">
+                        <span>+</span> <span>Tambah Kelas Baru</span>
+                    </button>
+                </div>
+
+                <!-- Form Box Tambah / Edit Kelas -->
+                <div id="classFormBox" class="admin-form-box" style="display:none;">
+                    <div class="admin-form-header">
+                        <h4 id="classFormTitle">Tambah Kelas Baru</h4>
+                        <button type="button" class="btn-admin btn-admin-secondary btn-admin-sm" onclick="hideClassForm()">✕ Tutup</button>
+                    </div>
+                    <form id="classForm" onsubmit="handleSaveClass(event)">
+                        <input type="hidden" id="c_id" value="">
+                        <div class="form-grid-2">
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Nama Kelas:</label>
+                                <input type="text" id="c_nama" class="form-control-admin" required placeholder="Contoh: XI F1 / XI F2 / XI F3">
+                            </div>
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Wali Kelas / Pengampu (Opsional):</label>
+                                <input type="text" id="c_wali" class="form-control-admin" placeholder="Contoh: Ust. Ahmad Fauzan, S.Pd.I">
+                            </div>
+                        </div>
+                        <div class="form-group-admin">
+                            <label class="form-label-admin">Keterangan (Opsional):</label>
+                            <input type="text" id="c_ket" class="form-control-admin" placeholder="Contoh: Kelas XI Fase F1">
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:16px;">
+                            <button type="submit" class="btn-admin btn-admin-success" id="btnSaveClass">💾 Simpan Kelas ke SQLite</button>
+                            <button type="button" class="btn-admin btn-admin-secondary" onclick="hideClassForm()">Batal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabel Daftar Kelas -->
+                <div class="table-responsive-admin">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th style="width:55px;">No</th>
+                                <th>Nama Kelas</th>
+                                <th>Wali Kelas</th>
+                                <th>Keterangan</th>
+                                <th style="width:130px;">Jumlah Siswa</th>
+                                <th style="width:140px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classesTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 4: KELOLA PENGGUNA (SISWA & GURU)
+             ======================================================== -->
+        <section id="tab-users" class="tab-pane">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <div class="card-title-group">
+                        <h4><span>👥</span> Manajemen Akun Siswa & Guru</h4>
+                        <p class="card-subtitle">Kelola hak akses peran, data kelas, email, dan kata sandi pengguna di database.sqlite.</p>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <input type="text" id="searchUserInput" class="form-control-admin" style="width:240px;" placeholder="🔍 Cari nama atau kelas..." oninput="filterUsersList()">
+                        <button class="btn-admin btn-admin-primary" onclick="showUserForm()">
+                            <span>+</span> <span>Tambah Pengguna</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form Box Tambah / Edit Pengguna -->
+                <div id="userFormBox" class="admin-form-box" style="display:none;">
+                    <div class="admin-form-header">
+                        <h4 id="userFormTitle">Tambah Pengguna Baru</h4>
+                        <button type="button" class="btn-admin btn-admin-secondary btn-admin-sm" onclick="hideUserForm()">✕ Tutup</button>
+                    </div>
+                    <form id="userForm" onsubmit="handleSaveUser(event)">
+                        <input type="hidden" id="u_id" value="">
+                        <div class="form-grid-2">
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Nama Lengkap Siswa / Guru:</label>
+                                <input type="text" id="u_nama" class="form-control-admin" required placeholder="Contoh: Muhammad Ihsan">
+                            </div>
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Peran (Role):</label>
+                                <select id="u_role" class="form-control-admin" required>
+                                    <option value="user">Siswa (User)</option>
+                                    <option value="admin">Guru (Administrator)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Kelas / Penugasan:</label>
+                                <select id="u_kelas" class="form-control-admin" required>
+                                    <!-- Populated dynamically from database.sqlite classes -->
+                                </select>
+                            </div>
+                            <div class="form-group-admin">
+                                <label class="form-label-admin">Alamat Email:</label>
+                                <input type="email" id="u_email" class="form-control-admin" required placeholder="siswa@sekolah.sch.id">
+                            </div>
+                        </div>
+                        <div class="form-group-admin">
+                            <label class="form-label-admin">Kata Sandi (Password):</label>
+                            <input type="password" id="u_pass" class="form-control-admin" placeholder="Ketik kata sandi baru (kosongkan jika tidak diubah)">
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:16px;">
+                            <button type="submit" class="btn-admin btn-admin-success">💾 Simpan Pengguna ke SQLite</button>
+                            <button type="button" class="btn-admin btn-admin-secondary" onclick="hideUserForm()">Batal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabel Akun Pengguna -->
+                <div class="table-responsive-admin">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th style="width:50px;">ID</th>
+                                <th>Nama Lengkap</th>
+                                <th>Kelas</th>
+                                <th>Email</th>
+                                <th>Kata Sandi</th>
+                                <th>Peran</th>
+                                <th style="width:130px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 5: REKAPITULASI & CETAK NILAI
+             ======================================================== -->
+        <section id="tab-nilai" class="tab-pane">
+            <div class="admin-card">
+                <div class="admin-card-header no-print">
+                    <div class="card-title-group">
+                        <h4><span>📋</span> Rekapitulasi Nilai Siswa (Maharah Qira'ah)</h4>
+                        <p class="card-subtitle">Seluruh riwayat evaluasi pengerjaan kuis siswa tersimpan otomatis di database.sqlite.</p>
+                    </div>
+                    <button class="btn-admin btn-admin-success" onclick="window.print()">
+                        <span>🖨️</span> <span>Cetak / Ekspor PDF</span>
+                    </button>
+                </div>
+
+                <!-- Filter Card -->
+                <div class="admin-filter-bar no-print">
+                    <div class="filter-item">
+                        <label>Filter Kelas:</label>
+                        <select id="filterKelas" class="form-control-admin" style="min-width:160px;" onchange="loadScoresReport()">
+                            <option value="">-- Semua Kelas --</option>
+                            <option value="XI IPA 1">XI IPA 1</option>
+                            <option value="XI IPA 2">XI IPA 2</option>
+                            <option value="XI IPS 1">XI IPS 1</option>
+                            <option value="XI IPS 2">XI IPS 2</option>
+                            <option value="XI F1">XI F1</option>
+                            <option value="XI Keagamaan">XI Keagamaan</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label>Filter Modul Materi:</label>
+                        <select id="filterMateri" class="form-control-admin" style="min-width:180px;" onchange="loadScoresReport()">
+                            <option value="0">-- Semua Modul --</option>
+                            <option value="1">Materi 1: Ash-Shihhah</option>
+                            <option value="2">Materi 2: As-Safar</option>
+                            <option value="3">Materi 3: Al-Marafiq</option>
+                        </select>
+                    </div>
+                    <div class="filter-item" style="flex:1; min-width:200px;">
+                        <label>Cari Nama Siswa:</label>
+                        <input type="text" id="filterSearch" class="form-control-admin" placeholder="Ketik nama siswa..." oninput="loadScoresReport()">
+                    </div>
+                </div>
+
+                <!-- KKM Metrics Overview -->
+                <div class="kkm-metric-grid">
+                    <div class="kkm-metric-card pass">
+                        <div class="kkm-number" id="kkmLulusCount">0</div>
+                        <div class="kkm-label">Lulus KKM (Nilai ≥ 75)</div>
+                    </div>
+                    <div class="kkm-metric-card remedial">
+                        <div class="kkm-number" id="kkmRemedialCount">0</div>
+                        <div class="kkm-label">Perlu Remedial (Nilai &lt; 75)</div>
+                    </div>
+                    <div class="kkm-metric-card rate">
+                        <div class="kkm-number" id="kkmPersen">0%</div>
+                        <div class="kkm-label">Persentase Ketuntasan Belajar</div>
+                    </div>
+                </div>
+
+                <!-- Tabel Rekap Nilai -->
+                <div class="table-responsive-admin">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;">No</th>
+                                <th>Nama Siswa</th>
+                                <th>Kelas</th>
+                                <th>Modul Materi</th>
+                                <th>Jawaban Benar</th>
+                                <th>Nilai Skor</th>
+                                <th>Predikat</th>
+                                <th>Waktu Tes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scoresReportTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TAB 6: PENGELOLA DATABASE SQLITE
+             ======================================================== -->
+        <section id="tab-sqlite" class="tab-pane">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <div class="card-title-group">
+                        <h4><span>🗄️</span> Status & Manajemen Database SQLite</h4>
+                        <p class="card-subtitle">File database mandiri, cepat, dan terhubung langsung dengan backend server.py</p>
+                    </div>
+                    <span class="sqlite-badge-nav">
+                        <span class="live-dot"></span>
+                        <span>SQLite Active</span>
+                    </span>
+                </div>
+
+                <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:18px; margin-bottom:20px;">
+                    <h5 style="margin:0 0 6px; color:#0f172a; font-size:0.95rem;">📂 Lokasi File Database SQLite Fisik:</h5>
+                    <p style="margin:0; font-family:monospace; font-size:0.9rem; color:#0284c7; font-weight:700;">
+                        <code>web-belajar-arab/database.sqlite</code>
+                    </p>
+                    <p style="margin:8px 0 0; font-size:0.82rem; color:#64748b;">
+                        Database ini menampung seluruh tabel: <code>classes</code>, <code>users</code>, <code>materials</code>, <code>questions</code>, <code>vocabularies</code>, dan <code>scores</code> secara terpadu.
+                    </p>
+                </div>
+
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <button type="button" class="btn-admin btn-admin-primary" onclick="SQLiteDB.downloadSqliteDump()">
+                        <span>📥</span> <span>Unduh Cadangan SQLite Dump (.SQL)</span>
+                    </button>
+                    <button type="button" class="btn-admin btn-admin-danger" onclick="handleResetDatabase()">
+                        <span>🔄</span> <span>Reset ke Setelan Awal Pabrik</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="assets/js/icons.js"></script>
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/audio.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/rich-editor.js"></script>
+    <script>
+    let _allUsersCache = [];
+
+    function showAdminToast(msg, type = 'success') {
+        const toast = document.getElementById('adminToast');
+        const icon = document.getElementById('toastIcon');
+        const text = document.getElementById('toastMessage');
+
+        icon.textContent = type === 'success' ? '✅' : '⚠️';
+        text.textContent = msg;
+        toast.className = `admin-toast ${type === 'danger' ? 'toast-error' : ''}`;
+        toast.style.display = 'flex';
+
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 4000);
+    }
+
+    async function refreshAdminData(showToast = false) {
+        if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) {
+            await window.SQLiteDB.syncAllFromServer();
+        }
+        loadDashboardStats();
+        loadMaterialsList();
+        loadMateriDropdownForVocab();
+        loadMateriDropdownForSoal();
+        loadClassesList();
+        populateClassDropdowns();
+        loadUsersList();
+        loadScoresReport();
+        updateTabBadges();
+        if (showToast) showAdminToast('Data berhasil disegarkan dari database.sqlite!');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const admin = SQLiteDB.requireAdmin();
+        if (!admin) return;
+
+        document.getElementById('adminUserName').textContent = admin.nama_lengkap;
+        document.getElementById('adminAvatar').textContent = admin.nama_lengkap.charAt(0).toUpperCase();
+
+        if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) {
+            await window.SQLiteDB.syncAllFromServer();
+        }
+
+        loadDashboardStats();
+        loadMaterialsList();
+        loadMateriDropdownForVocab();
+        loadMateriDropdownForSoal();
+        loadClassesList();
+        populateClassDropdowns();
+        loadUsersList();
+        loadScoresReport();
+        updateTabBadges();
+        initMaterialRichEditors();
+    });
+
+    function initMaterialRichEditors() {
+        if (!window.RichMaterialEditor) return;
+        window.RichMaterialEditor.init('mat_teks', {
+            dir: 'rtl',
+            placeholder: 'Ketik teks bacaan bahasa Arab atau klik "Sisipkan Tabel" untuk membuat tabel...'
+        });
+        window.RichMaterialEditor.init('mat_terjemah', {
+            dir: 'ltr',
+            placeholder: 'Ketik terjemahan bahasa Indonesia atau klik "Sisipkan Tabel" untuk membuat tabel...'
+        });
+    }
+
+    function updateTabBadges() {
+        const db = SQLiteDB._getData();
+        const badgeMateri = document.getElementById('tabBadgeMateri');
+        const badgeKosakata = document.getElementById('tabBadgeKosakata');
+        const badgeSoal = document.getElementById('tabBadgeSoal');
+        const badgeKelas = document.getElementById('tabBadgeKelas');
+        const badgeUsers = document.getElementById('tabBadgeUsers');
+
+        if (badgeMateri) badgeMateri.textContent = db.materials.length;
+        if (badgeKosakata) badgeKosakata.textContent = (db.vocabularies || []).length;
+        if (badgeSoal) badgeSoal.textContent = db.questions.length;
+        if (badgeKelas) badgeKelas.textContent = (db.classes || []).length;
+        if (badgeUsers) badgeUsers.textContent = db.users.length;
+    }
+
+    async function switchAdminTab(tabName, btn) {
+        document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.admin-tab-btn').forEach(el => el.classList.remove('active'));
+
+        const target = document.getElementById('tab-' + tabName);
+        if (target) target.classList.add('active');
+        if (btn) btn.classList.add('active');
+
+        if (tabName === 'dashboard') {
+            if (window.SQLiteDB && window.SQLiteDB.syncScoresFromServer) await window.SQLiteDB.syncScoresFromServer();
+            loadDashboardStats();
+        }
+        if (tabName === 'materi') loadMaterialsList();
+        if (tabName === 'kosakata') {
+            if (window.SQLiteDB && window.SQLiteDB.syncVocabulariesFromServer) await window.SQLiteDB.syncVocabulariesFromServer();
+            loadMateriDropdownForVocab();
+            loadVocabulariesForSelectedMateri();
+        }
+        if (tabName === 'soal') {
+            if (window.SQLiteDB && window.SQLiteDB.syncQuestionsFromServer) await window.SQLiteDB.syncQuestionsFromServer();
+            loadQuestionsForSelectedMateri();
+        }
+        if (tabName === 'kelas') {
+            if (window.SQLiteDB && window.SQLiteDB.syncClassesFromServer) await window.SQLiteDB.syncClassesFromServer();
+            loadClassesList();
+        }
+        if (tabName === 'users') {
+            if (window.SQLiteDB && window.SQLiteDB.syncClassesFromServer) await window.SQLiteDB.syncClassesFromServer();
+            if (window.SQLiteDB && window.SQLiteDB.syncUsersFromServer) await window.SQLiteDB.syncUsersFromServer();
+            populateClassDropdowns();
+            loadUsersList();
+        }
+        if (tabName === 'nilai') {
+            if (window.SQLiteDB && window.SQLiteDB.syncClassesFromServer) await window.SQLiteDB.syncClassesFromServer();
+            if (window.SQLiteDB && window.SQLiteDB.syncScoresFromServer) await window.SQLiteDB.syncScoresFromServer();
+            populateClassDropdowns();
+            loadScoresReport();
+        }
+        updateTabBadges();
+    }
+
+    // ==========================================
+    // TAB 1: DASHBOARD
+    // ==========================================
+    function loadDashboardStats() {
+        const stats = SQLiteDB.getAdminStats();
+        document.getElementById('dashTotalSiswa').textContent = stats.totalSiswa;
+        document.getElementById('dashTotalMateri').textContent = stats.totalMateri;
+        document.getElementById('dashTotalSoal').textContent = stats.totalSoal;
+        document.getElementById('dashRataRata').textContent = stats.rataRata + ' / 100';
+
+        const tbody = document.getElementById('dashRecentScoresTable');
+        if (stats.recentScores.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:2rem; color:#94a3b8;">Belum ada latihan yang diselesaikan oleh siswa.</td></tr>`;
+            return;
+        }
+
+        let html = '';
+        stats.recentScores.forEach(s => {
+            const isPass = s.nilai >= 75;
+            html += `
+                <tr>
+                    <td><strong>${s.nama_lengkap}</strong></td>
+                    <td><span class="badge-admin badge-user">${s.kelas}</span></td>
+                    <td>${s.judul_indo}</td>
+                    <td><span class="score-tag ${isPass ? 'high' : 'low'}">${s.nilai}</span></td>
+                    <td>${isPass ? '<span class="badge-admin badge-pass">✅ Lulus KKM</span>' : '<span class="badge-admin badge-remedial">⚠️ Remedial</span>'}</td>
+                    <td style="color:#64748b; font-size:0.82rem;">${s.tanggal}</td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    // ==========================================
+    // TAB 2: KELOLA MATERI
+    // ==========================================
+    function loadMaterialsList() {
+        const materials = SQLiteDB.getMaterials();
+        const tbody = document.getElementById('materialsTableBody');
+        let html = '';
+
+        materials.forEach(m => {
+            const hasAudio = !!(m.audio_url && m.audio_url.trim());
+            const audioBtnHtml = hasAudio 
+                ? `<button type="button" class="btn-admin btn-admin-primary btn-admin-sm" onclick="playAudioFile('${m.audio_url}', this)" title="Putar file audio upload">🔊 File Audio</button>`
+                : `<span class="badge-admin" style="background:#f1f5f9; color:#64748b; font-size:0.75rem;">🔊 TTS Sintetis</span>`;
+
+            html += `
+                <tr>
+                    <td><strong style="color:#0284c7;">#${m.nomor_materi}</strong></td>
+                    <td>
+                        <strong style="color:#0f172a; font-size:0.95rem;">${m.judul_indo}</strong>
+                    </td>
+                    <td>
+                        <span class="text-arabic-cell" dir="rtl">${m.judul_arab}</span>
+                    </td>
+                    <td><small style="color:#64748b;">${(m.deskripsi || '').substring(0, 85)}...</small></td>
+                    <td>${audioBtnHtml}</td>
+                    <td>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn-admin btn-admin-secondary btn-admin-sm" onclick="editMaterial(${m.id})">✏️ Edit</button>
+                            <button class="btn-admin btn-admin-danger btn-admin-sm" onclick="deleteMaterial(${m.id})">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    function showMaterialForm(data = null) {
+        initMaterialRichEditors();
+        const box = document.getElementById('materialFormBox');
+        box.style.display = 'block';
+        if (data) {
+            document.getElementById('matFormTitle').textContent = 'Edit Materi: ' + data.judul_indo;
+            document.getElementById('mat_id').value = data.id;
+            document.getElementById('mat_nomor').value = data.nomor_materi;
+            document.getElementById('mat_judul_indo').value = data.judul_indo;
+            document.getElementById('mat_judul_arab').value = data.judul_arab;
+            document.getElementById('mat_desc').value = data.deskripsi || '';
+            if (window.RichMaterialEditor) {
+                window.RichMaterialEditor.setValue('mat_teks', data.teks_bacaan || '');
+                window.RichMaterialEditor.setValue('mat_terjemah', data.terjemah_bacaan || '');
+            } else {
+                document.getElementById('mat_teks').value = data.teks_bacaan || '';
+                document.getElementById('mat_terjemah').value = data.terjemah_bacaan || '';
+            }
+            document.getElementById('mat_audio_url').value = data.audio_url || '';
+            document.getElementById('mat_audio_file').value = '';
+
+            if (data.audio_url) {
+                document.getElementById('mat_audio_status').innerHTML = `✅ Audio tersimpan: <a href="${data.audio_url}" target="_blank">${data.audio_url}</a>`;
+                document.getElementById('mat_audio_player').src = data.audio_url;
+                document.getElementById('mat_audio_preview_box').style.display = 'block';
+                document.getElementById('btnRemoveMatAudio').style.display = 'inline-block';
+            } else {
+                document.getElementById('mat_audio_status').textContent = 'ℹ️ Belum ada audio yang diunggah. Teks akan dilafalkan menggunakan Web Speech API TTS.';
+                document.getElementById('mat_audio_preview_box').style.display = 'none';
+                document.getElementById('btnRemoveMatAudio').style.display = 'none';
+            }
+        } else {
+            document.getElementById('matFormTitle').textContent = 'Tambah Modul Materi Baru';
+            document.getElementById('materialForm').reset();
+            document.getElementById('mat_id').value = '';
+            if (window.RichMaterialEditor) {
+                window.RichMaterialEditor.setValue('mat_teks', '');
+                window.RichMaterialEditor.setValue('mat_terjemah', '');
+            }
+            document.getElementById('mat_audio_url').value = '';
+            document.getElementById('mat_audio_status').textContent = 'ℹ️ Belum ada audio yang diunggah. Teks akan dilafalkan menggunakan Web Speech API TTS.';
+            document.getElementById('mat_audio_preview_box').style.display = 'none';
+            document.getElementById('btnRemoveMatAudio').style.display = 'none';
+            const mats = SQLiteDB.getMaterials();
+            const nextNum = mats.length > 0 ? Math.max(...mats.map(m => m.nomor_materi || 0)) + 1 : 1;
+            document.getElementById('mat_nomor').value = nextNum;
+        }
+        box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function hideMaterialForm() {
+        document.getElementById('materialFormBox').style.display = 'none';
+        const player = document.getElementById('mat_audio_player');
+        if (player) { player.pause(); player.src = ''; }
+    }
+
+    function editMaterial(id) {
+        const mat = SQLiteDB.getMaterial(id);
+        if (mat) showMaterialForm(mat);
+    }
+
+    async function deleteMaterial(id) {
+        if (confirm('Apakah Anda yakin ingin menghapus materi ini beserta butir soal dan nilainya dari SQLite?')) {
+            const res = await SQLiteDB.deleteMaterial(id);
+            showAdminToast(res.message);
+            if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) await window.SQLiteDB.syncAllFromServer();
+            loadMaterialsList();
+            loadMateriDropdownForVocab();
+            loadMateriDropdownForSoal();
+            updateTabBadges();
+        }
+    }
+
+    async function handleSaveMaterial(e) {
+        e.preventDefault();
+        const teksBacaan = window.RichMaterialEditor
+            ? window.RichMaterialEditor.getValue('mat_teks')
+            : document.getElementById('mat_teks').value.trim();
+        const terjemahBacaan = window.RichMaterialEditor
+            ? window.RichMaterialEditor.getValue('mat_terjemah')
+            : document.getElementById('mat_terjemah').value.trim();
+
+        if (!teksBacaan) {
+            showAdminToast('Teks Bacaan Arab tidak boleh kosong!', 'danger');
+            if (window.RichMaterialEditor) window.RichMaterialEditor.focus('mat_teks');
+            return;
+        }
+
+        const data = {
+            id: document.getElementById('mat_id').value,
+            nomor_materi: document.getElementById('mat_nomor').value,
+            judul_indo: document.getElementById('mat_judul_indo').value,
+            judul_arab: document.getElementById('mat_judul_arab').value,
+            deskripsi: document.getElementById('mat_desc').value,
+            teks_bacaan: teksBacaan,
+            terjemah_bacaan: terjemahBacaan,
+            audio_url: document.getElementById('mat_audio_url').value.trim()
+        };
+
+        const res = await SQLiteDB.saveMaterial(data);
+        showAdminToast(res.message);
+        hideMaterialForm();
+        if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) await window.SQLiteDB.syncAllFromServer();
+        loadMaterialsList();
+        loadMateriDropdownForVocab();
+        loadMateriDropdownForSoal();
+        updateTabBadges();
+    }
+
+    async function handleMaterialAudioSelected(input) {
+        if (!input.files || input.files.length === 0) return;
+        const file = input.files[0];
+        const statusEl = document.getElementById('mat_audio_status');
+        statusEl.innerHTML = `⏳ Mengunggah file audio <strong>${file.name}</strong>...`;
+        try {
+            const res = await SQLiteDB.uploadAudio(file, 'material', document.getElementById('mat_id').value || 0);
+            document.getElementById('mat_audio_url').value = res.url;
+            statusEl.innerHTML = `✅ Audio berhasil diunggah: <strong>${res.filename}</strong>`;
+            const player = document.getElementById('mat_audio_player');
+            player.src = res.url;
+            document.getElementById('mat_audio_preview_box').style.display = 'block';
+            document.getElementById('btnRemoveMatAudio').style.display = 'inline-block';
+            showAdminToast('File audio teks bacaan berhasil diunggah!');
+        } catch (err) {
+            statusEl.innerHTML = `❌ Gagal mengunggah: ${err.message}`;
+            showAdminToast(err.message, 'danger');
+        }
+    }
+
+    function removeMaterialAudio() {
+        document.getElementById('mat_audio_url').value = '';
+        document.getElementById('mat_audio_file').value = '';
+        document.getElementById('mat_audio_status').textContent = 'ℹ️ Audio dihapus. Teks akan dilafalkan menggunakan Web Speech API TTS.';
+        document.getElementById('mat_audio_preview_box').style.display = 'none';
+        document.getElementById('btnRemoveMatAudio').style.display = 'none';
+        const player = document.getElementById('mat_audio_player');
+        if (player) { player.pause(); player.src = ''; }
+    }
+
+    // ==========================================
+    // TAB KOSAKATA (MUFRADAT) CRUD & AUDIO
+    // ==========================================
+    function loadMateriDropdownForVocab() {
+        const materials = SQLiteDB.getMaterials();
+        const sel = document.getElementById('selectMateriVocab');
+        const formSel = document.getElementById('vocab_mat_id');
+        if (sel) {
+            const curVal = sel.value;
+            sel.innerHTML = '';
+            materials.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m.id;
+                opt.textContent = `Materi ${m.nomor_materi}: ${m.judul_indo}`;
+                sel.appendChild(opt);
+            });
+            if (curVal && Array.from(sel.options).some(o => o.value == curVal)) {
+                sel.value = curVal;
+            }
+        }
+        if (formSel) {
+            formSel.innerHTML = '';
+            materials.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m.id;
+                opt.textContent = `Materi ${m.nomor_materi}: ${m.judul_indo}`;
+                formSel.appendChild(opt);
+            });
+        }
+        loadVocabulariesForSelectedMateri();
+    }
+
+    function loadVocabulariesForSelectedMateri() {
+        const sel = document.getElementById('selectMateriVocab');
+        const mId = sel ? sel.value : null;
+        if (!mId) return;
+
+        const vocabs = SQLiteDB.getVocabularies(mId);
+        const tbody = document.getElementById('vocabTableBody');
+        if (!tbody) return;
+
+        if (vocabs.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:2rem; color:#94a3b8;">Belum ada kosakata untuk materi ini. Klik <strong>+ Tambah Kosakata Baru</strong> untuk menambahkan.</td></tr>`;
+            return;
+        }
+
+        let html = '';
+        vocabs.forEach((v, idx) => {
+            const hasAudio = !!(v.audio_url && v.audio_url.trim());
+            const audioBtnHtml = hasAudio 
+                ? `<button type="button" class="btn-admin btn-admin-primary btn-admin-sm" onclick="playAudioFile('${v.audio_url}', this)" title="Putar file audio upload">🔊 File Audio</button>`
+                : `<button type="button" class="btn-admin btn-admin-secondary btn-admin-sm" onclick="window.ArabicAudio.speak('${(v.kata_arab || '').replace(/'/g, "\\'")}', this)" title="Lafalkan via TTS">🔊 TTS</button>`;
+
+            html += `
+                <tr>
+                    <td><strong>#${idx + 1}</strong></td>
+                    <td>
+                        <span class="text-arabic-cell" dir="rtl" style="font-size:1.25rem; font-weight:700;">${v.kata_arab}</span>
+                    </td>
+                    <td><em style="color:#0284c7;">${v.transliterasi || '-'}</em></td>
+                    <td><strong style="color:#0f172a;">${v.arti_indo}</strong></td>
+                    <td>${audioBtnHtml}</td>
+                    <td>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn-admin btn-admin-secondary btn-admin-sm" onclick="editVocab(${v.id})">✏️ Edit</button>
+                            <button class="btn-admin btn-admin-danger btn-admin-sm" onclick="deleteVocab(${v.id})">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    function showVocabForm(data = null) {
+        const box = document.getElementById('vocabFormBox');
+        const selMateri = document.getElementById('selectMateriVocab');
+        box.style.display = 'block';
+
+        if (data) {
+            document.getElementById('vocabFormTitle').textContent = `Edit Kosakata: ${data.kata_arab}`;
+            document.getElementById('vocab_id').value = data.id;
+            document.getElementById('vocab_mat_id').value = data.material_id;
+            document.getElementById('vocab_kata_arab').value = data.kata_arab;
+            document.getElementById('vocab_transliterasi').value = data.transliterasi || '';
+            document.getElementById('vocab_arti_indo').value = data.arti_indo;
+            document.getElementById('vocab_audio_url').value = data.audio_url || '';
+            document.getElementById('vocab_audio_file').value = '';
+
+            if (data.audio_url) {
+                document.getElementById('vocab_audio_status').innerHTML = `✅ Audio tersimpan: <a href="${data.audio_url}" target="_blank">${data.audio_url}</a>`;
+                document.getElementById('vocab_audio_player').src = data.audio_url;
+                document.getElementById('vocab_audio_preview_box').style.display = 'block';
+                document.getElementById('btnRemoveVocabAudio').style.display = 'inline-block';
+            } else {
+                document.getElementById('vocab_audio_status').textContent = 'ℹ️ Opsional. Jika tidak diunggah, pelafalan akan otomatis menggunakan Web Speech API TTS.';
+                document.getElementById('vocab_audio_preview_box').style.display = 'none';
+                document.getElementById('btnRemoveVocabAudio').style.display = 'none';
+            }
+            const btnSave = document.getElementById('btnSaveVocab');
+            if (btnSave) btnSave.textContent = '💾 Perbarui Kosakata ke SQLite';
+        } else {
+            document.getElementById('vocabFormTitle').textContent = 'Tambah Kosakata Baru';
+            document.getElementById('vocabForm').reset();
+            document.getElementById('vocab_id').value = '';
+            document.getElementById('vocab_audio_url').value = '';
+            document.getElementById('vocab_mat_id').value = selMateri ? (selMateri.value || 1) : 1;
+            document.getElementById('vocab_audio_status').textContent = 'ℹ️ Opsional. Jika tidak diunggah, pelafalan akan otomatis menggunakan Web Speech API TTS.';
+            document.getElementById('vocab_audio_preview_box').style.display = 'none';
+            document.getElementById('btnRemoveVocabAudio').style.display = 'none';
+            const btnSave = document.getElementById('btnSaveVocab');
+            if (btnSave) btnSave.textContent = '💾 Simpan Kosakata Baru ke SQLite';
+        }
+        box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function hideVocabForm() {
+        document.getElementById('vocabFormBox').style.display = 'none';
+        const player = document.getElementById('vocab_audio_player');
+        if (player) { player.pause(); player.src = ''; }
+    }
+
+    function editVocab(id) {
+        let v = SQLiteDB.getVocabulary(id);
+        if (!v) {
+            const all = SQLiteDB.getVocabularies();
+            v = all.find(item => parseInt(item.id) === parseInt(id));
+        }
+        if (v) {
+            showVocabForm(v);
+        } else {
+            showAdminToast('Data kosakata tidak ditemukan. Muat ulang halaman.', 'danger');
+        }
+    }
+
+    async function deleteVocab(id) {
+        if (confirm('Apakah Anda yakin ingin menghapus kosakata ini dari SQLite?')) {
+            const res = await SQLiteDB.deleteVocabulary(id);
+            showAdminToast(res.message);
+            if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) await window.SQLiteDB.syncAllFromServer();
+            loadVocabulariesForSelectedMateri();
+            updateTabBadges();
+        }
+    }
+
+    async function handleSaveVocab(e) {
+        e.preventDefault();
+        const matId = document.getElementById('vocab_mat_id').value;
+        const data = {
+            id: document.getElementById('vocab_id').value,
+            material_id: matId,
+            kata_arab: document.getElementById('vocab_kata_arab').value.trim(),
+            transliterasi: document.getElementById('vocab_transliterasi').value.trim(),
+            arti_indo: document.getElementById('vocab_arti_indo').value.trim(),
+            audio_url: document.getElementById('vocab_audio_url').value.trim()
+        };
+
+        const res = await SQLiteDB.saveVocabulary(data);
+        showAdminToast(res.message);
+        hideVocabForm();
+        if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) await window.SQLiteDB.syncAllFromServer();
+        
+        const selMateri = document.getElementById('selectMateriVocab');
+        if (selMateri && matId) selMateri.value = matId;
+
+        loadVocabulariesForSelectedMateri();
+        updateTabBadges();
+    }
+
+    async function handleVocabAudioSelected(input) {
+        if (!input.files || input.files.length === 0) return;
+        const file = input.files[0];
+        const statusEl = document.getElementById('vocab_audio_status');
+        statusEl.innerHTML = `⏳ Mengunggah audio <strong>${file.name}</strong>...`;
+        try {
+            const res = await SQLiteDB.uploadAudio(file, 'vocabulary', document.getElementById('vocab_id').value || 0);
+            document.getElementById('vocab_audio_url').value = res.url;
+            statusEl.innerHTML = `✅ Audio berhasil diunggah: <strong>${res.filename}</strong>`;
+            const player = document.getElementById('vocab_audio_player');
+            player.src = res.url;
+            document.getElementById('vocab_audio_preview_box').style.display = 'block';
+            document.getElementById('btnRemoveVocabAudio').style.display = 'inline-block';
+            showAdminToast('File audio kosakata berhasil diunggah!');
+        } catch (err) {
+            statusEl.innerHTML = `❌ Gagal mengunggah: ${err.message}`;
+            showAdminToast(err.message, 'danger');
+        }
+    }
+
+    function removeVocabAudio() {
+        document.getElementById('vocab_audio_url').value = '';
+        document.getElementById('vocab_audio_file').value = '';
+        document.getElementById('vocab_audio_status').textContent = 'ℹ️ Audio dihapus. Pelafalan akan otomatis menggunakan Web Speech API TTS.';
+        document.getElementById('vocab_audio_preview_box').style.display = 'none';
+        document.getElementById('btnRemoveVocabAudio').style.display = 'none';
+        const player = document.getElementById('vocab_audio_player');
+        if (player) { player.pause(); player.src = ''; }
+    }
+
+    let _adminAudioPlayer = null;
+    function playAudioFile(url, btn = null) {
+        if (_adminAudioPlayer) {
+            _adminAudioPlayer.pause();
+            _adminAudioPlayer = null;
+            document.querySelectorAll('.btn-admin').forEach(b => b.classList.remove('playing'));
+        }
+        if (!url) return;
+        const audio = new Audio(url);
+        _adminAudioPlayer = audio;
+        if (btn) btn.classList.add('playing');
+        audio.onended = () => {
+            if (btn) btn.classList.remove('playing');
+            _adminAudioPlayer = null;
+        };
+        audio.onerror = () => {
+            alert('File audio tidak dapat diputar.');
+            if (btn) btn.classList.remove('playing');
+            _adminAudioPlayer = null;
+        };
+        audio.play().catch(e => {
+            console.warn(e);
+            if (btn) btn.classList.remove('playing');
+        });
+    }
+
+    // ==========================================
+    // TAB 3: KELOLA SOAL
+    // ==========================================
+    function loadMateriDropdownForSoal() {
+        const materials = SQLiteDB.getMaterials();
+        const sel = document.getElementById('selectMateriSoal');
+        sel.innerHTML = '';
+        materials.forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m.id;
+            opt.textContent = `Materi ${m.nomor_materi}: ${m.judul_indo}`;
+            sel.appendChild(opt);
+        });
+        loadQuestionsForSelectedMateri();
+    }
+
+    function loadQuestionsForSelectedMateri() {
+        const sel = document.getElementById('selectMateriSoal');
+        const mId = sel.value;
+        if (!mId) return;
+
+        const questions = SQLiteDB.getQuestions(mId);
+        const tbody = document.getElementById('questionsTableBody');
+
+        if (questions.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:2rem; color:#94a3b8;">Belum ada butir soal untuk materi ini. Silakan klik + Tambah Soal.</td></tr>`;
+            return;
+        }
+
+        let html = '';
+        questions.forEach(q => {
+            let optsHtml = '';
+            if (Array.isArray(q.pilihan) && q.pilihan.length > 0) {
+                optsHtml = `<div style="display:flex; flex-wrap:wrap; gap:4px; max-width:260px;">` + 
+                    q.pilihan.map((opt, i) => {
+                        const letter = ['أ', 'ب', 'ج', 'د'][i] || (i+1);
+                        const isKey = (opt.trim() === q.kunci_jawaban.trim());
+                        return `<span style="font-size:0.78rem; padding:2px 7px; border-radius:12px; background:${isKey ? '#dcfce7' : '#f1f5f9'}; border:1px solid ${isKey ? '#86efac' : '#cbd5e1'}; font-weight:${isKey ? '700' : '400'}; color:${isKey ? '#15803d' : '#334155'}; font-family:'Amiri', serif;"><b>${letter}.</b> ${opt}</span>`;
+                    }).join('') + `</div>`;
+            } else {
+                optsHtml = `<span style="color:#94a3b8; font-size:0.8rem;">(Belum disetel)</span>`;
+            }
+
+            const audioCellHtml = q.audio_url
+                ? `<button type="button" class="btn-admin btn-admin-success btn-admin-sm" onclick="playAudioFile('${q.audio_url.replace(/'/g, "\\'")}', this)" title="Putar rekaman audio soal">🔊 Putar</button>`
+                : `<button type="button" class="btn-admin btn-admin-secondary btn-admin-sm" onclick="window.ArabicAudio.speak('${(q.pertanyaan || '').replace(/'/g, "\\'")}', this)" title="Dengarkan lewat TTS otomatis">🗣️ TTS</button>`;
+
+            html += `
+                <tr>
+                    <td><strong style="color:#0284c7;">#${q.nomor_soal}</strong></td>
+                    <td dir="rtl" class="text-arabic-cell" style="font-size:1.1rem;">${q.pertanyaan}</td>
+                    <td>${optsHtml}</td>
+                    <td><strong style="color:#10b981; font-family:'Amiri', serif; font-size:1.15rem;">${q.kunci_jawaban}</strong></td>
+                    <td>${audioCellHtml}</td>
+                    <td>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn-admin btn-admin-secondary btn-admin-sm" onclick="editQuestion(${q.id})">✏️ Edit</button>
+                            <button class="btn-admin btn-admin-danger btn-admin-sm" onclick="deleteQuestion(${q.id})">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    function updateKeySelectLabels() {
+        const sel = document.getElementById('q_kunci_select');
+        if (!sel) return;
+        const o1 = (document.getElementById('q_opt_1').value || '').trim();
+        const o2 = (document.getElementById('q_opt_2').value || '').trim();
+        const o3 = (document.getElementById('q_opt_3').value || '').trim();
+        const o4 = (document.getElementById('q_opt_4').value || '').trim();
+
+        sel.options[0].text = `Pilihan (1) - أ ${o1 ? ': ' + o1 : ''}`;
+        sel.options[1].text = `Pilihan (2) - ب ${o2 ? ': ' + o2 : ''}`;
+        sel.options[2].text = `Pilihan (3) - ج ${o3 ? ': ' + o3 : ''}`;
+        sel.options[3].text = `Pilihan (4) - د ${o4 ? ': ' + o4 : ''}`;
+    }
+
+    function showQuestionForm(data = null) {
+        const box = document.getElementById('questionFormBox');
+        const selMateri = document.getElementById('selectMateriSoal');
+        box.style.display = 'block';
+
+        const audioFileInput = document.getElementById('q_audio_file');
+        if (audioFileInput) audioFileInput.value = '';
+
+        if (data) {
+            document.getElementById('qFormTitle').textContent = `Edit Soal #${data.nomor_soal}`;
+            document.getElementById('q_id').value = data.id;
+            document.getElementById('q_mat_id').value = data.material_id;
+            document.getElementById('q_nomor').value = data.nomor_soal;
+            document.getElementById('q_pertanyaan').value = data.pertanyaan;
+            document.getElementById('q_audio_url').value = data.audio_url || '';
+
+            const opts = (data.pilihan && Array.isArray(data.pilihan)) ? data.pilihan : [];
+            document.getElementById('q_opt_1').value = opts[0] || '';
+            document.getElementById('q_opt_2').value = opts[1] || '';
+            document.getElementById('q_opt_3').value = opts[2] || '';
+            document.getElementById('q_opt_4').value = opts[3] || '';
+
+            updateKeySelectLabels();
+
+            // Cocokkan pilihan mana yang merupakan kunci jawaban
+            let matchIdx = '1';
+            const curKey = (data.kunci_jawaban || '').trim();
+            opts.forEach((p, idx) => {
+                if (p.trim() === curKey) {
+                    matchIdx = String(idx + 1);
+                }
+            });
+            document.getElementById('q_kunci_select').value = matchIdx;
+
+            if (data.audio_url) {
+                document.getElementById('q_audio_status').innerHTML = `✅ Audio tersimpan: <strong>${data.audio_url.split('/').pop()}</strong>`;
+                const player = document.getElementById('q_audio_player');
+                player.src = data.audio_url;
+                document.getElementById('q_audio_preview_box').style.display = 'block';
+                document.getElementById('btnRemoveQuestionAudio').style.display = 'inline-block';
+            } else {
+                document.getElementById('q_audio_status').textContent = 'ℹ️ Opsional. Jika tidak diunggah, tombol Dengarkan Soal siswa akan otomatis menggunakan Web Speech API TTS.';
+                document.getElementById('q_audio_preview_box').style.display = 'none';
+                document.getElementById('btnRemoveQuestionAudio').style.display = 'none';
+            }
+        } else {
+            document.getElementById('qFormTitle').textContent = 'Tambah Butir Soal Baru';
+            document.getElementById('questionForm').reset();
+            document.getElementById('q_id').value = '';
+            document.getElementById('q_audio_url').value = '';
+            document.getElementById('q_mat_id').value = selMateri.value || 1;
+            const currentQuestions = SQLiteDB.getQuestions(selMateri.value || 1);
+            document.getElementById('q_nomor').value = currentQuestions.length + 1;
+            document.getElementById('q_opt_1').value = '';
+            document.getElementById('q_opt_2').value = '';
+            document.getElementById('q_opt_3').value = '';
+            document.getElementById('q_opt_4').value = '';
+            document.getElementById('q_kunci_select').value = '1';
+            document.getElementById('q_audio_status').textContent = 'ℹ️ Opsional. Jika tidak diunggah, tombol Dengarkan Soal siswa akan otomatis menggunakan Web Speech API TTS.';
+            document.getElementById('q_audio_preview_box').style.display = 'none';
+            document.getElementById('btnRemoveQuestionAudio').style.display = 'none';
+            updateKeySelectLabels();
+        }
+        box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function hideQuestionForm() {
+        document.getElementById('questionFormBox').style.display = 'none';
+        const player = document.getElementById('q_audio_player');
+        if (player) { player.pause(); player.src = ''; }
+    }
+
+    async function handleQuestionAudioSelected(input) {
+        if (!input.files || input.files.length === 0) return;
+        const file = input.files[0];
+        const statusEl = document.getElementById('q_audio_status');
+        statusEl.innerHTML = `⏳ Mengunggah audio soal <strong>${file.name}</strong>...`;
+        try {
+            const res = await SQLiteDB.uploadAudio(file, 'question', document.getElementById('q_id').value || 0);
+            document.getElementById('q_audio_url').value = res.url;
+            statusEl.innerHTML = `✅ Audio soal berhasil diunggah: <strong>${res.filename}</strong>`;
+            const player = document.getElementById('q_audio_player');
+            player.src = res.url;
+            document.getElementById('q_audio_preview_box').style.display = 'block';
+            document.getElementById('btnRemoveQuestionAudio').style.display = 'inline-block';
+            showAdminToast('File audio soal berhasil diunggah!');
+        } catch (err) {
+            statusEl.innerHTML = `❌ Gagal mengunggah: ${err.message}`;
+            showAdminToast(err.message, 'danger');
+        }
+    }
+
+    function removeQuestionAudio() {
+        document.getElementById('q_audio_url').value = '';
+        document.getElementById('q_audio_file').value = '';
+        document.getElementById('q_audio_status').textContent = 'ℹ️ Audio dihapus. Tombol Dengarkan Soal akan menggunakan Web Speech API TTS.';
+        document.getElementById('q_audio_preview_box').style.display = 'none';
+        document.getElementById('btnRemoveQuestionAudio').style.display = 'none';
+        const player = document.getElementById('q_audio_player');
+        if (player) { player.pause(); player.src = ''; }
+    }
+
+    function editQuestion(id) {
+        const q = SQLiteDB.getQuestion(id);
+        if (q) showQuestionForm(q);
+    }
+
+    async function deleteQuestion(id) {
+        if (confirm('Hapus butir soal ini dari database SQLite?')) {
+            const res = await SQLiteDB.deleteQuestion(id);
+            showAdminToast(res.message);
+            if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) await window.SQLiteDB.syncAllFromServer();
+            loadQuestionsForSelectedMateri();
+            loadDashboardStats();
+            updateTabBadges();
+        }
+    }
+
+    async function handleSaveQuestion(e) {
+        e.preventDefault();
+        const o1 = document.getElementById('q_opt_1').value.trim();
+        const o2 = document.getElementById('q_opt_2').value.trim();
+        const o3 = document.getElementById('q_opt_3').value.trim();
+        const o4 = document.getElementById('q_opt_4').value.trim();
+
+        if (!o1 || !o2 || !o3 || !o4) {
+            alert('Harap isi lengkap ke-4 pilihan jawaban (Pilihan 1 sampai 4)!');
+            return;
+        }
+
+        const pilihanArr = [o1, o2, o3, o4];
+        const selectedKeyIdx = parseInt(document.getElementById('q_kunci_select').value) - 1;
+        const kunciJawaban = pilihanArr[selectedKeyIdx] || o1;
+
+        const data = {
+            id: document.getElementById('q_id').value,
+            material_id: document.getElementById('q_mat_id').value,
+            nomor_soal: document.getElementById('q_nomor').value,
+            pertanyaan: document.getElementById('q_pertanyaan').value.trim(),
+            pilihan: pilihanArr,
+            kunci_jawaban: kunciJawaban,
+            kata_kunci: kunciJawaban,
+            pembahasan: '',
+            audio_url: document.getElementById('q_audio_url').value.trim()
+        };
+
+        const res = await SQLiteDB.saveQuestion(data);
+        showAdminToast(res.message);
+        hideQuestionForm();
+        if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) await window.SQLiteDB.syncAllFromServer();
+        loadQuestionsForSelectedMateri();
+        updateTabBadges();
+    }
+
+    // ==========================================
+    // TAB KELAS: KELOLA DAFTAR KELAS (CRUD)
+    // ==========================================
+    function populateClassDropdowns(selectedUserClass = null) {
+        const classes = SQLiteDB.getClasses();
+        const allUsers = SQLiteDB.getUsers();
+
+        // 1. Dropdown pada form Tambah / Edit Pengguna (#u_kelas)
+        const uKelasSel = document.getElementById('u_kelas');
+        if (uKelasSel) {
+            const currentVal = selectedUserClass !== null ? selectedUserClass : uKelasSel.value;
+            const classNames = classes.map(c => c.nama_kelas);
+            let optsHtml = classNames.map(name => `<option value="${name}">${name}</option>`).join('');
+            optsHtml += `<option value="Guru Pengampu">Guru Pengampu</option>`;
+            if (currentVal && !classNames.includes(currentVal) && currentVal !== 'Guru Pengampu') {
+                optsHtml = `<option value="${currentVal}">${currentVal}</option>` + optsHtml;
+            }
+            uKelasSel.innerHTML = optsHtml;
+            if (currentVal) {
+                uKelasSel.value = currentVal;
+            } else if (classNames.length > 0) {
+                uKelasSel.value = classNames[0];
+            }
+        }
+
+        // 2. Dropdown filter kelas pada Tab Rekap Nilai (#filterKelas)
+        const filterKelasSel = document.getElementById('filterKelas');
+        if (filterKelasSel) {
+            const prevFilter = filterKelasSel.value;
+            const uniqueSet = new Set(classes.map(c => c.nama_kelas));
+            allUsers.forEach(u => {
+                if (u.role === 'user' && u.kelas) uniqueSet.add(u.kelas);
+            });
+            const sortedNames = Array.from(uniqueSet).sort();
+            filterKelasSel.innerHTML = `<option value="">-- Semua Kelas --</option>` +
+                sortedNames.map(name => `<option value="${name}">${name}</option>`).join('');
+            if (prevFilter && uniqueSet.has(prevFilter)) {
+                filterKelasSel.value = prevFilter;
+            }
+        }
+    }
+
+    function loadClassesList() {
+        const classes = SQLiteDB.getClasses();
+        const students = SQLiteDB.getUsers('user');
+        const tbody = document.getElementById('classesTableBody');
+        if (!tbody) return;
+
+        if (classes.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:2rem; color:#94a3b8;">Belum ada daftar kelas. Silakan klik + Tambah Kelas Baru.</td></tr>`;
+            return;
+        }
+
+        let html = '';
+        classes.forEach((cls, idx) => {
+            const studentCount = students.filter(s => (s.kelas || '').toLowerCase() === (cls.nama_kelas || '').toLowerCase()).length;
+            html += `
+                <tr>
+                    <td><strong>${idx + 1}</strong></td>
+                    <td><span class="badge-admin badge-user" style="font-size:0.9rem; padding:4px 12px;">🏫 ${cls.nama_kelas}</span></td>
+                    <td style="color:#334155;">${cls.wali_kelas || '<span style="color:#94a3b8;">-</span>'}</td>
+                    <td style="color:#64748b; font-size:0.86rem;">${cls.keterangan || '-'}</td>
+                    <td><strong style="color:#0284c7;">${studentCount} Siswa</strong></td>
+                    <td>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn-admin btn-admin-secondary btn-admin-sm" onclick="editClass(${cls.id})">✏️ Edit</button>
+                            <button class="btn-admin btn-admin-danger btn-admin-sm" onclick="deleteClass(${cls.id})">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    function showClassForm(data = null) {
+        const box = document.getElementById('classFormBox');
+        box.style.display = 'block';
+
+        if (data) {
+            document.getElementById('classFormTitle').textContent = `Edit Kelas: ${data.nama_kelas}`;
+            document.getElementById('c_id').value = data.id;
+            document.getElementById('c_nama').value = data.nama_kelas || '';
+            document.getElementById('c_wali').value = data.wali_kelas || '';
+            document.getElementById('c_ket').value = data.keterangan || '';
+            const btnSave = document.getElementById('btnSaveClass');
+            if (btnSave) btnSave.textContent = '💾 Perbarui Kelas ke SQLite';
+        } else {
+            document.getElementById('classFormTitle').textContent = 'Tambah Kelas Baru';
+            document.getElementById('classForm').reset();
+            document.getElementById('c_id').value = '';
+            const btnSave = document.getElementById('btnSaveClass');
+            if (btnSave) btnSave.textContent = '💾 Simpan Kelas ke SQLite';
+        }
+        box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function hideClassForm() {
+        document.getElementById('classFormBox').style.display = 'none';
+    }
+
+    function editClass(id) {
+        const cls = SQLiteDB.getClass(id);
+        if (cls) {
+            showClassForm(cls);
+        } else {
+            showAdminToast('Data kelas tidak ditemukan.', 'danger');
+        }
+    }
+
+    async function deleteClass(id) {
+        const cls = SQLiteDB.getClass(id);
+        const label = cls ? cls.nama_kelas : 'ini';
+        if (confirm(`Apakah Anda yakin ingin menghapus kelas "${label}" dari database SQLite?`)) {
+            const res = await SQLiteDB.deleteClass(id);
+            showAdminToast(res.message);
+            if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) await window.SQLiteDB.syncAllFromServer();
+            loadClassesList();
+            populateClassDropdowns();
+            updateTabBadges();
+        }
+    }
+
+    async function handleSaveClass(e) {
+        e.preventDefault();
+        const data = {
+            id: document.getElementById('c_id').value,
+            nama_kelas: document.getElementById('c_nama').value.trim(),
+            wali_kelas: document.getElementById('c_wali').value.trim(),
+            keterangan: document.getElementById('c_ket').value.trim()
+        };
+
+        const res = await SQLiteDB.saveClass(data);
+        if (!res.success) {
+            showAdminToast(res.message, 'danger');
+            return;
+        }
+        showAdminToast(res.message);
+        hideClassForm();
+        if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) await window.SQLiteDB.syncAllFromServer();
+        loadClassesList();
+        populateClassDropdowns();
+        loadUsersList();
+        updateTabBadges();
+    }
+
+    // ==========================================
+    // TAB 4: KELOLA PENGGUNA
+    // ==========================================
+    function loadUsersList() {
+        _allUsersCache = SQLiteDB.getUsers();
+        renderUsersTable(_allUsersCache);
+    }
+
+    function filterUsersList() {
+        const q = (document.getElementById('searchUserInput').value || '').toLowerCase().trim();
+        if (!q) {
+            renderUsersTable(_allUsersCache);
+            return;
+        }
+        const filtered = _allUsersCache.filter(u => 
+            u.nama_lengkap.toLowerCase().includes(q) || 
+            (u.kelas && u.kelas.toLowerCase().includes(q)) ||
+            (u.email && u.email.toLowerCase().includes(q))
+        );
+        renderUsersTable(filtered);
+    }
+
+    function renderUsersTable(users) {
+        const tbody = document.getElementById('usersTableBody');
+        let html = '';
+
+        if (users.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:2rem; color:#94a3b8;">Tidak ada pengguna yang cocok dengan pencarian.</td></tr>`;
+            return;
+        }
+
+        users.slice().sort((a, b) => a.id - b.id).forEach(u => {
+            const isAdmin = u.role === 'admin';
+            html += `
+                <tr>
+                    <td><strong>#${u.id}</strong></td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <div class="user-avatar-sm" style="background:${isAdmin ? '#b45309' : '#0284c7'};">${u.nama_lengkap.charAt(0).toUpperCase()}</div>
+                            <strong>${u.nama_lengkap}</strong>
+                        </div>
+                    </td>
+                    <td><span class="badge-admin badge-user">${u.kelas}</span></td>
+                    <td style="color:#64748b;">${u.email}</td>
+                    <td><code style="background:#f1f5f9; padding:3px 8px; border-radius:6px; font-weight:700; color:#0f172a; font-size:0.85rem;">${u.password || 'siswa123'}</code></td>
+                    <td>
+                        <span class="badge-admin ${isAdmin ? 'badge-admin-role' : 'badge-user'}">
+                            ${isAdmin ? '👑 GURU (ADMIN)' : '🎓 SISWA'}
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn-admin btn-admin-secondary btn-admin-sm" onclick="editUser(${u.id})">✏️ Edit</button>
+                            ${u.id !== 1 ? `<button class="btn-admin btn-admin-danger btn-admin-sm" onclick="deleteUser(${u.id})">🗑️</button>` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    function showUserForm(data = null) {
+        const box = document.getElementById('userFormBox');
+        box.style.display = 'block';
+
+        if (data) {
+            document.getElementById('userFormTitle').textContent = 'Edit Pengguna: ' + data.nama_lengkap;
+            document.getElementById('u_id').value = data.id;
+            document.getElementById('u_nama').value = data.nama_lengkap;
+            document.getElementById('u_role').value = data.role;
+            populateClassDropdowns(data.kelas);
+            document.getElementById('u_email').value = data.email;
+            document.getElementById('u_pass').value = data.password || '';
+        } else {
+            document.getElementById('userFormTitle').textContent = 'Tambah Pengguna Baru';
+            document.getElementById('userForm').reset();
+            document.getElementById('u_id').value = '';
+            populateClassDropdowns('');
+        }
+        box.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function hideUserForm() {
+        document.getElementById('userFormBox').style.display = 'none';
+    }
+
+    function editUser(id) {
+        const u = SQLiteDB.getUser(id);
+        if (u) showUserForm(u);
+    }
+
+    async function deleteUser(id) {
+        if (confirm('Hapus pengguna ini beserta seluruh riwayat nilainya dari SQLite?')) {
+            const res = await SQLiteDB.deleteUser(id);
+            showAdminToast(res.message);
+            if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) await window.SQLiteDB.syncAllFromServer();
+            loadUsersList();
+            loadClassesList();
+            loadScoresReport();
+            loadDashboardStats();
+            updateTabBadges();
+        }
+    }
+
+    async function handleSaveUser(e) {
+        e.preventDefault();
+        const data = {
+            id: document.getElementById('u_id').value,
+            nama_lengkap: document.getElementById('u_nama').value,
+            role: document.getElementById('u_role').value,
+            kelas: document.getElementById('u_kelas').value,
+            email: document.getElementById('u_email').value,
+            password: document.getElementById('u_pass').value
+        };
+
+        const res = await SQLiteDB.saveUser(data);
+        showAdminToast(res.message);
+        hideUserForm();
+        if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) await window.SQLiteDB.syncAllFromServer();
+        loadUsersList();
+        updateTabBadges();
+    }
+
+    // ==========================================
+    // TAB 5: REKAPITULASI & CETAK NILAI
+    // ==========================================
+    function loadScoresReport() {
+        const fKelas = document.getElementById('filterKelas').value;
+        const fMateri = document.getElementById('filterMateri').value;
+        const fSearch = document.getElementById('filterSearch').value;
+
+        const scores = SQLiteDB.getAllScoresFiltered(fKelas, fMateri, fSearch);
+        const tbody = document.getElementById('scoresReportTableBody');
+
+        let lulusCount = 0;
+        let remedialCount = 0;
+
+        scores.forEach(s => {
+            if (s.nilai >= 75) lulusCount++;
+            else remedialCount++;
+        });
+
+        const total = scores.length;
+        const persen = total > 0 ? Math.round((lulusCount / total) * 100) : 0;
+
+        document.getElementById('kkmLulusCount').textContent = lulusCount;
+        document.getElementById('kkmRemedialCount').textContent = remedialCount;
+        document.getElementById('kkmPersen').textContent = persen + '%';
+
+        if (scores.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:2rem; color:#94a3b8;">Tidak ada catatan nilai yang cocok dengan filter.</td></tr>`;
+            return;
+        }
+
+        let html = '';
+        scores.forEach((s, idx) => {
+            let predikat = '';
+            if (s.nilai >= 90) predikat = '<span class="badge-admin badge-mumtaz">Mumtaz</span>';
+            else if (s.nilai >= 75) predikat = '<span class="badge-admin badge-pass">Jayyid Jiddan</span>';
+            else if (s.nilai >= 60) predikat = '<span class="badge-admin" style="background:#fef3c7; color:#b45309;">Jayyid</span>';
+            else predikat = '<span class="badge-admin badge-remedial">Maqbul</span>';
+
+            html += `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${s.nama_lengkap}</strong></td>
+                    <td><span class="badge-admin badge-user">${s.kelas}</span></td>
+                    <td><strong>Materi ${s.nomor_materi}:</strong> ${s.judul_indo}</td>
+                    <td><strong>${s.jawaban_benar}</strong> / ${s.total_soal}</td>
+                    <td><span class="score-tag ${s.nilai >= 75 ? 'high' : 'low'}">${s.nilai}</span></td>
+                    <td>${predikat}</td>
+                    <td style="color:#64748b; font-size:0.82rem;">${s.tanggal}</td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    function handleResetDatabase() {
+        if (confirm('PERINGATAN: Apakah Anda yakin ingin mereset database ke setelan awal? Semua data nilai dan akun baru akan dikembalikan ke setelan pabrik.')) {
+            SQLiteDB.resetDatabase();
+            alert('Database berhasil direset ke kondisi awal!');
+            window.location.reload();
+        }
+    }
+    </script>
+</body>
+</html>
