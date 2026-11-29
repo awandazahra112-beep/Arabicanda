@@ -111,7 +111,9 @@
     <script src="assets/js/db.js"></script>
     <script>
     document.addEventListener('DOMContentLoaded', async () => {
-        if (window.SQLiteDB && window.SQLiteDB.syncClassesFromServer) {
+        if (window.SQLiteDB && window.SQLiteDB.syncAllFromServer) {
+            await window.SQLiteDB.syncAllFromServer();
+        } else if (window.SQLiteDB && window.SQLiteDB.syncClassesFromServer) {
             await window.SQLiteDB.syncClassesFromServer();
         }
         const classes = window.SQLiteDB ? window.SQLiteDB.getClasses() : [];
@@ -144,7 +146,7 @@
         box.style.display = 'flex';
     }
 
-    function handleRegister(e) {
+    async function handleRegister(e) {
         e.preventDefault();
         const nama = document.getElementById('nama_lengkap').value.trim();
         const kelas = document.getElementById('kelas').value.trim();
@@ -167,14 +169,33 @@
             return;
         }
 
-        const res = SQLiteDB.register(nama, kelas, email, pass);
-        if (res.success) {
-            // Bersihkan sesi lama jika ada agar tidak langsung login akun lama
-            sessionStorage.removeItem('al_arabiyyah_session_user');
-            localStorage.removeItem('al_arabiyyah_session_user');
-            window.location.href = `login.html?registered=1&nama=${encodeURIComponent(nama)}`;
-        } else {
-            showAlert(res.message, 'danger');
+        const submitBtn = document.querySelector('#registerForm button[type="submit"]');
+        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Menyimpan Akun...</span>';
+        }
+
+        try {
+            const res = await SQLiteDB.register(nama, kelas, email, pass);
+            if (res.success) {
+                // Bersihkan sesi lama jika ada agar tidak langsung login akun lama
+                sessionStorage.removeItem('al_arabiyyah_session_user');
+                localStorage.removeItem('al_arabiyyah_session_user');
+                window.location.href = `login.html?registered=1&nama=${encodeURIComponent(nama)}`;
+            } else {
+                showAlert(res.message, 'danger');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHtml;
+                }
+            }
+        } catch (err) {
+            showAlert('Gagal mendaftarkan akun: ' + err.message, 'danger');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            }
         }
     }
     </script>

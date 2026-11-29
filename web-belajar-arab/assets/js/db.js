@@ -390,8 +390,22 @@
                     if (seedRes.ok) {
                         const seedData = await seedRes.json();
                         if (seedData && typeof seedData === 'object') {
+                            // Gabungkan pengguna lokal yang sudah terdaftar agar tidak tertimpa saat seed dimuat
+                            let mergedUsers = Array.isArray(seedData.users) ? seedData.users.slice() : [];
+                            if (!forceSeed && Array.isArray(currentDb.users) && currentDb.users.length > 0) {
+                                currentDb.users.forEach(lu => {
+                                    const exists = mergedUsers.some(su =>
+                                        (su.email && lu.email && su.email.toLowerCase() === lu.email.toLowerCase()) ||
+                                        (su.nama_lengkap && lu.nama_lengkap && su.nama_lengkap.toLowerCase() === lu.nama_lengkap.toLowerCase())
+                                    );
+                                    if (!exists) {
+                                        const nextUid = mergedUsers.length > 0 ? Math.max(...mergedUsers.map(x => x.id || 0)) + 1 : 1;
+                                        mergedUsers.push({ ...lu, id: nextUid });
+                                    }
+                                });
+                            }
                             const hydrated = {
-                                users: Array.isArray(seedData.users) ? seedData.users : currentDb.users,
+                                users: mergedUsers,
                                 classes: Array.isArray(seedData.classes) ? seedData.classes : currentDb.classes,
                                 materials: Array.isArray(seedData.materials) ? seedData.materials : currentDb.materials,
                                 vocabularies: Array.isArray(seedData.vocabularies) ? seedData.vocabularies : currentDb.vocabularies,
@@ -603,8 +617,7 @@
             return { success: false, message: 'Kata sandi tidak sesuai!' };
         },
 
-        register: function(nama, kelas, email, password) {
-            const db = this._getData();
+        register: async function(nama, kelas, email, password) {
             const cleanNama = (nama || '').trim();
             const cleanKelas = (kelas || 'XI IPA 1').trim();
             const cleanEmail = (email || '').trim().toLowerCase();
@@ -614,16 +627,20 @@
                 return { success: false, message: 'Semua kolom wajib diisi!' };
             }
 
+            // Pastikan data terbaru sudah disinkronkan sebelum memeriksa duplikasi
+            await this.syncAllFromServer();
+            const db = this._getData();
+
             const exists = db.users.find(u => 
-                u.email.toLowerCase() === cleanEmail || 
-                u.nama_lengkap.toLowerCase() === cleanNama.toLowerCase()
+                (u.email && u.email.toLowerCase() === cleanEmail) || 
+                (u.nama_lengkap && u.nama_lengkap.toLowerCase() === cleanNama.toLowerCase())
             );
 
             if (exists) {
                 return { success: false, message: 'Nama lengkap atau email sudah terdaftar!' };
             }
 
-            const newId = (db.users.length > 0) ? Math.max(...db.users.map(u => u.id)) + 1 : 1;
+            const newId = (db.users.length > 0) ? Math.max(...db.users.map(u => u.id || 0)) + 1 : 1;
             const newUser = {
                 id: newId,
                 nama_lengkap: cleanNama,
@@ -634,17 +651,34 @@
                 created_at: new Date().toISOString().replace('T', ' ').substring(0, 19)
             };
 
-            db.users.push(newUser);
-            this._saveData(db);
-
-            // Simpan juga ke database.sqlite fisik via server.py
+            // Simpan ke server backend (SQLite lokal / Netlify Blobs cloud) dan tunggu selesai
+            let syncedFromServer = false;
             try {
-                fetch('/api/register', {
+                const res = await fetch('/api/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(newUser)
-                }).catch(e => console.warn('Gagal sync register ke backend SQLite:', e));
-            } catch(e) {}
+                });
+                const ct = (res.headers.get('content-type') || '').toLowerCase();
+                if (res.ok && ct.includes('application/json')) {
+                    const resp = await res.json();
+                    if (resp && resp.already_exists) {
+                        return { success: false, message: resp.message || 'Nama lengkap atau email sudah terdaftar!' };
+                    }
+                    if (resp && resp.user_id) {
+                        newUser.id = resp.user_id;
+                    }
+                    await this.syncAllFromServer();
+                    syncedFromServer = true;
+                }
+            } catch(e) {
+                console.warn('Gagal sync register ke backend:', e);
+            }
+
+            if (!syncedFromServer) {
+                db.users.push(newUser);
+                this._saveData(db);
+            }
 
             return { success: true, user: newUser };
         },
