@@ -352,13 +352,15 @@
 
         /**
          * Sinkronisasi SELURUH data secara komprehensif dari database.sqlite (/api/all_data)
+         * Dengan fallback otomatis ke assets/data/seed_data.json untuk hosting statis (seperti Netlify)
          */
-        syncAllFromServer: async function() {
+        syncAllFromServer: async function(forceSeed = false) {
             try {
                 const res = await fetch('/api/all_data');
-                if (res.ok) {
+                const ct = (res.headers.get('content-type') || '').toLowerCase();
+                if (res.ok && ct.includes('application/json')) {
                     const serverData = await res.json();
-                    if (serverData && typeof serverData === 'object') {
+                    if (serverData && typeof serverData === 'object' && Array.isArray(serverData.materials)) {
                         const currentDb = this._getData();
                         const merged = {
                             users: Array.isArray(serverData.users) ? serverData.users : currentDb.users,
@@ -373,17 +375,46 @@
                     }
                 }
             } catch (e) {
-                console.warn('[SQLite Client] Server backend tidak merespons, menggunakan cache lokal:', e);
+                console.warn('[SQLite Client] Server backend tidak merespons, mencoba data statis / cache lokal:', e);
             }
-            return this._getData();
+
+            // Fallback untuk hosting statis (Netlify / GitHub Pages / buka langsung)
+            const currentDb = this._getData();
+            const needsSeed = forceSeed ||
+                !Array.isArray(currentDb.users) || currentDb.users.length === 0 ||
+                !Array.isArray(currentDb.materials) || currentDb.materials.length === 0;
+
+            if (needsSeed) {
+                try {
+                    const seedRes = await fetch('assets/data/seed_data.json');
+                    if (seedRes.ok) {
+                        const seedData = await seedRes.json();
+                        if (seedData && typeof seedData === 'object') {
+                            const hydrated = {
+                                users: Array.isArray(seedData.users) ? seedData.users : currentDb.users,
+                                classes: Array.isArray(seedData.classes) ? seedData.classes : currentDb.classes,
+                                materials: Array.isArray(seedData.materials) ? seedData.materials : currentDb.materials,
+                                vocabularies: Array.isArray(seedData.vocabularies) ? seedData.vocabularies : currentDb.vocabularies,
+                                questions: Array.isArray(seedData.questions) ? seedData.questions : currentDb.questions,
+                                scores: Array.isArray(seedData.scores) ? seedData.scores : currentDb.scores
+                            };
+                            this._saveData(hydrated);
+                            return hydrated;
+                        }
+                    }
+                } catch (seedErr) {
+                    console.warn('[SQLite Client] Gagal memuat assets/data/seed_data.json:', seedErr);
+                }
+            }
+            return currentDb;
         },
 
         /**
-         * Reset database lokal dan sinkronkan ulang dari database.sqlite fisik
+         * Reset database lokal dan sinkronkan ulang dari database.sqlite fisik atau seed_data.json
          */
         resetDatabase: async function() {
             localStorage.removeItem(DB_STORAGE_KEY);
-            return await this.syncAllFromServer();
+            return await this.syncAllFromServer(true);
         },
 
         // ==========================================
@@ -517,7 +548,8 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ nama: cleanNama, password: cleanPass })
                 });
-                if (apiRes.ok) {
+                const ct = (apiRes.headers.get('content-type') || '').toLowerCase();
+                if (apiRes.ok && ct.includes('application/json')) {
                     const data = await apiRes.json();
                     if (data && data.success && data.user) {
                         this.setCurrentUser(data.user);
@@ -539,9 +571,12 @@
                 console.warn('Backend SQLite tidak merespons, menggunakan fallback client database:', netErr);
             }
 
-            // 2. Fallback verifikasi lokal jika server sedang offline
-            const db = this._getData();
-            const user = db.users.find(u => 
+            // 2. Fallback verifikasi lokal jika server sedang offline / hosting statis (Netlify)
+            let db = this._getData();
+            if (!db.users || db.users.length === 0) {
+                db = await this.syncAllFromServer();
+            }
+            const user = (db.users || []).find(u => 
                 u.nama_lengkap.trim().toLowerCase() === cleanNama || 
                 (u.email && u.email.trim().toLowerCase() === cleanNama)
             );

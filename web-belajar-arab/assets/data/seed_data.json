@@ -1,0 +1,917 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nama_lengkap": "admin",
+      "kelas": "Guru Pengampu",
+      "email": "admin@sekolah.sch.id",
+      "password": "admin123",
+      "role": "admin",
+      "created_at": "2026-11-22 13:35:11"
+    },
+    {
+      "id": 2,
+      "nama_lengkap": "Andika",
+      "kelas": "XI F3",
+      "email": "dika@gmail.com",
+      "password": "1111",
+      "role": "user",
+      "created_at": "2026-11-22 15:12:09"
+    },
+    {
+      "id": 3,
+      "nama_lengkap": "Awanda",
+      "kelas": "XI IPS 1",
+      "email": "awanda@siswa.sch.id",
+      "password": "siswa123",
+      "role": "user",
+      "created_at": "2026-11-22 22:19:26"
+    },
+    {
+      "id": 4,
+      "nama_lengkap": "gaten",
+      "kelas": "XI F3",
+      "email": "wahyu@gmail.com",
+      "password": "1111",
+      "role": "user",
+      "created_at": "2026-11-22 16:04:22"
+    },
+    {
+      "id": 5,
+      "nama_lengkap": "Hafiz",
+      "kelas": "XI F2",
+      "email": "hafis@gmail.com",
+      "password": "1111",
+      "role": "user",
+      "created_at": "2026-11-25 09:58:08"
+    },
+    {
+      "id": 6,
+      "nama_lengkap": "Alfaro",
+      "kelas": "XI F2",
+      "email": "alvaro@gmail.com",
+      "password": "1234",
+      "role": "user",
+      "created_at": "2026-11-28 07:53:17"
+    },
+    {
+      "id": 7,
+      "nama_lengkap": "manda",
+      "kelas": "XI F1",
+      "email": "manda123@gmail.com",
+      "password": "2345",
+      "role": "user",
+      "created_at": "2026-11-29 04:51:25"
+    }
+  ],
+  "classes": [
+    {
+      "id": 3,
+      "nama_kelas": "XI F1",
+      "wali_kelas": "",
+      "keterangan": "Kelas XI 1",
+      "created_at": "2026-11-27 06:09:09"
+    },
+    {
+      "id": 2,
+      "nama_kelas": "XI F2",
+      "wali_kelas": "",
+      "keterangan": "Kelas XI F2",
+      "created_at": "2026-11-27 06:09:09"
+    },
+    {
+      "id": 1,
+      "nama_kelas": "XI F3",
+      "wali_kelas": "",
+      "keterangan": "Kelas XI F3",
+      "created_at": "2026-11-27 06:09:09"
+    }
+  ],
+  "materials": [
+    {
+      "id": 1,
+      "nomor_materi": 1,
+      "judul_arab": "حَمْدَانُ مَرِيضٌ",
+      "judul_indo": "Hamdan Sakit",
+      "deskripsi": "Peserta didik mampu memahami isi teks bacaan tentang kesehatan (الصحة) serta mengidentifikasi informasi penting di dalamnya dengan benar.",
+      "teks_bacaan": "يَسْتَأْذِنُ حَمْدَانُ لِلْعَمَلِ لِأَنَّهُ يَشْعُرُ بِارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ وَالصُّدَاعِ. قَاسَ أَبُوْهُ دَرَجَةَ حَرَارَتِهِ فِي الْبَيْتِ بِمِقْيَاسِ الْحَرَارَةِ فَتَعَجَّبَ أَبُوهُ مِنْ اِرْتِفَاعِ دَرَجَةِ حَرَارَتِهِ، وَدَعَاهُ أَبُوهُ إِلَى الْمُسْتَشْفَى بِالسَّيَّارَةِ مُبَاشَرَةً . وَفِي الْمُسْتَشْفَى فَحَصَهُ الطَّبِيبُ فِي غُرْفَةٍ وَيَرَى الْإِلْتِهَابَ دَاخِلَ الْخَلْقِ وَهُوَ سَبَبُ ارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ فِي جَسَدِ حَمْدَانَ. وَبَعْدَ ذَلِكَ أَعْطَى الطَّبِيبُ حَمْدَانَ وَصْفَةً طِيَّةً وَنَصَائِحَ لِشِفَائِهِ بِإِذْنِ اللَّهِ : أَوَّلًا : تَنَاوَلِ الدَّوَاءَ ثَلَاثَ مَرَّاتٍ فِي الْيَوْمِ ! وَثَانِيَا : اِسْتَرحْ رَاحَةً كَافِيَةً ! وَثَالِثًا : لَا تَشْرَبِ الدُّخَانَ ! لِأَنَّ شُرْبَ الدُّخَانِ رَأْسُ كُلِّ الدَّاءِ وَابْتَعِدْ مِنَ الْمُدَّخِنِيْنَ! وَرَابِعًا : أَكْثِرُ مِنْ أَكْلِ الْخَضْرَوَاتِ وَالْفَوَاكِهِ",
+      "terjemah_bacaan": "Hamdan meminta izin untuk bekerja karena ia merasa demam dan sakit kepala. Ayahnya mengukur suhu tubuhnya di rumah dengan termometer, lalu ayahnya terkejut dengan tingginya suhu tubuhnya, dan ayahnya langsung membawanya ke rumah sakit dengan mobil. Di rumah sakit, dokter memeriksanya di sebuah ruangan dan melihat peradangan di dalam tenggorokan yang merupakan penyebab tingginya suhu tubuh di dalam tubuh Hamdan. Dan setelah itu, dokter memberikan Hamdan resep dokter dan nasihat untuk kesembuhannya dengan izin Allah: Pertama: Minumlah obat tiga kali dalam sehari! Kedua: Beristirahatlah dengan cukup! Ketiga: Jangan merokok! Karena merokok adalah pangkal segala penyakit dan menjauhlah dari orang-orang yang merokok! Dan Keempat: Perbanyaklah makan sayuran dan buah-buahan!",
+      "created_at": "2026-11-29 02:06:25",
+      "audio_url": "assets/audio/uploads/1795917946029_luvvoice.com-20261129-kMJZLa.mp3.mp3"
+    },
+    {
+      "id": 2,
+      "nomor_materi": 2,
+      "judul_arab": "فِي الْبَيْتِ",
+      "judul_indo": "Di Rumah",
+      "deskripsi": "Peserta didik mampu memahami isi percakapan tentang kesehatan dan mengidentifikasi informasi serta prosedur pemeriksaan di rumah sakit dengan benar.",
+      "teks_bacaan": "<p>لأب : لِمَاذَا غِبْتَ عَنِ الْعَمَلِ يَا خَلِيْلٌ ؟</p><p><br></p><p>خليل : إِسْتَأْذَنْتُ مِنَ الْعَمَلِ، لِأَتِي أَشْعُرُ بِارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ وَالصُّدَاعِ.</p><p><br></p><p><span>لأب</span><span>&nbsp;</span><span>:</span><span>&nbsp;</span><span>&nbsp;شَفَاكَ اللهُ عَاجِلًا, دَعْنِي أَقِسٌ حَرَارَتَكَ بِمِقْيَاسِ الْحَرَارَةِ ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ، تَكُوْنُ دَرَجَةُ حَرَارَتِكَ فِي أَرْبَعِيْنَ دَرَجَةً سِلْسِيُوسٍ، وَلَا بُدَّ أَنْ تَذْهَبَ إِلَى الْمُسْتَشْفَى وَسَأُرَافِقُكَ إِلَيْهِ الْآنَ، وَالطَّبِيبُ سَوْفَ يَفْحَصُكَ حَتَّى تَعْرِفَ أَيَّ مَرَضِ يُصِيبُكَ.</span></p><p><br></p><p>خَليل : حَسَنًا، هَيَّا نَذْهَبُ إِلَى الْمُسْتَشْفَى عَاجِلا !</p><p><br></p><p>فِي مَكْتَبِ الْإِسْتِقْبَالِ</p><p><br></p><p>مُوَظّفُ الْمُسْتَشْفَى : أَهْلًا وَسَهْلًا يَا سَيِّدِيَّ, أَيُّ خِذْمَةٍ ؟</p><p><br></p><p>خليل أَهْلًا بِكَ أُرِيدُ أَنْ أُقَابِلَ الطَّبِيبَ.</p><p><br></p><p>مُوَظَّفُ الْمُسْتَشْفَى : هَلْ لَدَيْكَ مَوْعِدٌ ؟</p><p><br></p><p>خليل لَا مَا عِنْدِي مَوْعِدٌ. هَذَا أَوَّلُ مَرَّةٍ أَحْضُرُ فِي هَذَا الْمُسْتَشْفَى.</p><p><br></p><p>مُوَظَّفُ الْمُسْتَشْفَى : أَيُّ خِدْمَةِ، يَا سَيِّدِي ؟</p><p><br></p><p>خليل أَشْعُرُ بِارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ، وَأَشْعُرُ بِأَلَم فِي الْخَلْقِ وَ لَمْ أَشْتَهِ فِي الأَكْلِ مُنْدُ يَوْمِ الْجُمْعَةِ.</p><p><br></p><p>مُوَظَّفُ الْمُسْتَشْفَى : أَنْصَحُكَ أَنْ تُقَابِلَ الطَّبِيبَ الْمُتَخَصِّصَ بِالْحَنْجَرَةِ, وَلِأَنَّ هَذَا أَوَّلُ حُضُورِكَ فِي هَذَا الْمُسْتَشْفَى فَلَابُدَّ لَكَ أَنْ تَعْرِفَ الْإِجْرَءَاتِ لِلْفَحْصِ فِيْهِ لِتَسْهِيْلِكَ فِي عَمَلِيَّةِ الْفَحْصِ، وَالْإِجْرَاءَتُ التِي يَجِبُ أَنْ تَقُوْمَ بِهَا، هِيَ : أَوَّلاً، إِضْغَطْ عَلَى هَذَا الْجِهَازِ لِلْحُصُولِ عَلَى رَقْمٍ فِي قَائِمَةِ الْإِنْتِظَارِ. ثَانِيَا، انْتَظِرْ حَتَّى يَدْعُوكَ الْمُوَظَّفُ، ثُمَّ اذْهَبْ إِلَيْهِ وَقُمْ بِالتَّسْجِيلِ وَامْلَا الْإِسْتِمَارَةَ الْمَطْلُوبَةَ. وَأَخِيْرًا، اذْهَبْ إِلَى غُرْفَةِ الطَّبِيبِ، سَوْفَ تَدْعُوْكَ الْمُمَرِّضَةُ هُنَاكَ.</p><p><br></p><p>خليل شُكْرًا كَثِيرًا عَلَى هَذِهِ الْمَعْلُوْمَاتِ النَّافِعَةِ</p>",
+      "terjemah_bacaan": "<p>Ayah: Mengapa kamu tidak masuk kerja, wahai Khalil?</p><p><br></p><p>Khalil: Saya meminta izin tidak masuk kerja karena merasa demam tinggi dan sakit kepala.</p><p><br></p><p>Ayah: Semoga Allah segera menyembuhkanmu. Biarkan Ayah mengukur suhu tubuhmu dengan termometer. Tidak ada daya dan kekuatan kecuali dengan pertolongan Allah. Ternyata suhu tubuhmu mencapai 40 derajat Celsius. Kamu harus pergi ke rumah sakit. Ayah akan menemanimu sekarang. Dokter akan memeriksamu agar kamu mengetahui penyakit yang sedang kamu derita.</p><p><br></p><p>Khalil: Baiklah, ayo kita segera pergi ke rumah sakit!</p><p>Di bagian pendaftaran rumah sakit</p><p>Petugas Rumah Sakit: Selamat datang, Tuan. Ada yang bisa kami bantu?</p><p><br></p><p>Khalil: Selamat datang. Saya ingin bertemu dengan dokter.</p><p><br></p><p>Petugas Rumah Sakit: Apakah Anda sudah memiliki janji temu?</p><p><br></p><p>Khalil: Tidak, saya belum memiliki janji temu. Ini pertama kalinya saya datang ke rumah sakit ini.</p><p><br></p><p>Petugas Rumah Sakit: Ada keluhan apa, Tuan?</p><p><br></p><p>Khalil: Saya merasa demam tinggi, sakit tenggorokan, dan tidak nafsu makan sejak hari Jumat.</p><p><br></p><p>Petugas Rumah Sakit: Saya sarankan Anda menemui dokter spesialis tenggorokan. Karena ini pertama kalinya Anda datang ke rumah sakit ini, Anda perlu mengetahui prosedur pemeriksaan agar proses pemeriksaan lebih mudah. Berikut langkah-langkah yang harus Anda lakukan:</p><p>1. Pertama, tekan mesin ini untuk mendapatkan nomor antrean.</p><p>2. Kedua, tunggulah sampai petugas memanggil Anda, kemudian datanglah untuk melakukan pendaftaran dan mengisi formulir yang diperlukan.</p><p>3. Terakhir, pergilah ke ruang dokter. Perawat akan memanggil Anda di sana.</p><p>Khalil: Terima kasih banyak atas informasi yang bermanfaat ini.</p>",
+      "created_at": "2026-11-29 03:01:17",
+      "audio_url": "assets/audio/uploads/1795921272520_gaungan_bab_2_audio.mp3"
+    },
+    {
+      "id": 3,
+      "nomor_materi": 3,
+      "judul_arab": "تَصْرِيْفُ الْفِعْلِ الْمُضَارِعِ اللُّغَوِيُّ",
+      "judul_indo": "Tashrif Fi'il Mudhori al-Lughowi",
+      "deskripsi": "Peserta didik mampu memahami konsep fi'il mudhari', mengidentifikasi huruf mudhara'ah, dan menerapkan tasrif lughawi fi'il mudhari' sesuai dhamir dengan benar.",
+      "teks_bacaan": "<p>Fi'il Mudhori adalah fi'il (kata kerja) yang menunjukkan suatu perbuatan yang dilakukan pada masa sekarang atau dilakukan pada masa yag akan datang. Dan diantara tanda tanda fi'il mudhori' adalah diawali dengan salah satu huruf mudhoro'ah yaitu أ ن ي ت</p><div><div>Perhatikan contoh penerapan tasfrif lughawiy fi'il madhi dalam kalimat berikut!</div></div><table class=\"material-table\" dir=\"rtl\"><thead><tr><th>هُوَ</th><th>يَشْعُرُ</th></tr></thead><tbody><tr><td>هُمَا<br></td><td>يَشْعُرَانِ</td></tr><tr><td>هُمْ</td><td>يَشْعُرُونَ</td></tr><tr><td>هي</td><td>تَشْعُرُ</td></tr><tr><td>هُمَا</td><td>تَشْعُرَانِ</td></tr><tr><td><span>هُنَّ</span></td><td>يَشْعُرْنَ</td></tr><tr><td>أَنْتَ</td><td>تَشْعُرُ</td></tr><tr><td>أَنْتُمَا</td><td>تَشْعُرَانِ</td></tr><tr><td>أَنْتُمْ</td><td>تَشْعُرُونَ</td></tr><tr><td>أَنْتِ</td><td>تَشْعُرِيْنَ</td></tr><tr><td>أَنْتُمَا</td><td>تَشْعُرَانِ</td></tr><tr><td>أَنْتُنَّ</td><td>تَشْعُرْنَ</td></tr><tr><td>أَنَا</td><td>أَشْعُرُ</td></tr><tr><td>نَحْنُ</td><td>نَشْعُرُ</td></tr></tbody></table><div><div style=\"text-align: left;\">Perhatikan contoh penerapan tasfrif lughawiy fi'il madhi dalam kalimat berikut!<br></div><div style=\"text-align: left;\"><br></div><div style=\"text-align: right;\">الْمُسْلِمُ <b>يَذْهَبُ </b>إِلَى الْمَسْجِدِ</div><div><br></div><div>الْمُسْلِمَانِ <b>يَذْهَبَانِ </b>إِلَى الْمَسْجِدِ</div><div><br></div><div>الْمُسْلِمُوْنَ <b>يَذْهَبُوْنَ </b>إِلَى الْمَسْجِدِ</div><div><br></div><div>الْمُسْلِمَةُ <b>تَذْهَبُ </b>إِلَى الْمَسْجِدِ</div><div><br></div><div>الْمُسْلِتَانِ <b>تَذْهَبَانِ </b>إِلَى الْمَسْجِدِ</div><div><br></div><div>الْمُسْلِمَاتُ <b>يَذْهَبْنَ </b>إِلَى الْمَسْجِدِ</div><div><br></div><div>يَا أَحْمَدُ مَتَى <b>تَذْهَبُ </b>إِلَى الْمَدْرَسَةِ ؟</div><div><br></div><div>يَا أَحْمَدُ وَيُوْسُفُ مَتَى <b>تَذْهَبَانِ </b>إِلَى الْمَدْرَسَةِ ؟</div><div><br></div><div>يَا طُلَّابُ مَتَى <b>تَذْهَبُوْنَ </b>إِلَى الْمَدْرَسَةِ ؟</div><div><br></div><div>يَا فَاطِمَةُ مَتَى تَذْهَبِيْنَ إِلَى الْمَدْرَسَةِ ؟</div></div>",
+      "terjemah_bacaan": "",
+      "created_at": "2026-11-29 03:42:55",
+      "audio_url": ""
+    }
+  ],
+  "vocabularies": [
+    {
+      "id": 41,
+      "material_id": 1,
+      "kata_arab": "مُسْتَشْفَى",
+      "transliterasi": "Mustasyfa",
+      "arti_indo": "Rumah Sakit",
+      "audio_url": null
+    },
+    {
+      "id": 42,
+      "material_id": 1,
+      "kata_arab": "طَبِيبٌ",
+      "transliterasi": "Thabiibun",
+      "arti_indo": "Dokter",
+      "audio_url": null
+    },
+    {
+      "id": 43,
+      "material_id": 1,
+      "kata_arab": "مَرِيضٌ",
+      "transliterasi": "Mariidhun",
+      "arti_indo": "Pasien / Orang Sakit",
+      "audio_url": null
+    },
+    {
+      "id": 44,
+      "material_id": 1,
+      "kata_arab": "صَيْدَلِيَّةٌ",
+      "transliterasi": "Shaidaliyyah",
+      "arti_indo": "Apotek",
+      "audio_url": null
+    },
+    {
+      "id": 45,
+      "material_id": 1,
+      "kata_arab": "دَوَاءٌ",
+      "transliterasi": "Dawaa-un",
+      "arti_indo": "Obat",
+      "audio_url": null
+    },
+    {
+      "id": 46,
+      "material_id": 1,
+      "kata_arab": "صُدَاعٌ",
+      "transliterasi": "Shudaa'un",
+      "arti_indo": "Sakit Kepala / Pusing",
+      "audio_url": null
+    },
+    {
+      "id": 47,
+      "material_id": 1,
+      "kata_arab": "حُمَّى",
+      "transliterasi": "Hummaa",
+      "arti_indo": "Demam",
+      "audio_url": null
+    },
+    {
+      "id": 48,
+      "material_id": 1,
+      "kata_arab": "عِيَادَةٌ",
+      "transliterasi": "‘Iyaadah",
+      "arti_indo": "Klinik",
+      "audio_url": null
+    },
+    {
+      "id": 49,
+      "material_id": 1,
+      "kata_arab": "مُمَرِّضَةٌ",
+      "transliterasi": "Mumarridhoh",
+      "arti_indo": "Perawat",
+      "audio_url": null
+    },
+    {
+      "id": 50,
+      "material_id": 1,
+      "kata_arab": "وَصْفَةٌ طِبِّيَّةٌ",
+      "transliterasi": "Washfah Thibbiyyah",
+      "arti_indo": "Resep Dokter",
+      "audio_url": null
+    },
+    {
+      "id": 51,
+      "material_id": 1,
+      "kata_arab": "وِقَايَةٌ",
+      "transliterasi": "Wiqooyah",
+      "arti_indo": "Pencegahan",
+      "audio_url": null
+    },
+    {
+      "id": 52,
+      "material_id": 1,
+      "kata_arab": "فَحْصٌ طِبِّيٌّ",
+      "transliterasi": "Fahshun Thibbiyyun",
+      "arti_indo": "Pemeriksaan Medis",
+      "audio_url": null
+    },
+    {
+      "id": 77,
+      "material_id": 2,
+      "kata_arab": "مَوْعِدٌ",
+      "transliterasi": "Maw'idun",
+      "arti_indo": "Janji",
+      "audio_url": ""
+    },
+    {
+      "id": 78,
+      "material_id": 2,
+      "kata_arab": "مُوَظَّفُ الْمُسْتَشْفَى",
+      "transliterasi": "Muwaddzofun al-Mustasyfa",
+      "arti_indo": "Pegawai Rumah Sakit",
+      "audio_url": ""
+    },
+    {
+      "id": 79,
+      "material_id": 2,
+      "kata_arab": "مَكْتَبِ الْإِسْتِقْبَالِ",
+      "transliterasi": "Maktabil istiqbal",
+      "arti_indo": "Meja Resepsionis",
+      "audio_url": ""
+    },
+    {
+      "id": 80,
+      "material_id": 2,
+      "kata_arab": "ارْتِفَاعُ دَرَجَةِ الْحَرَارَةِ",
+      "transliterasi": "Irtifaa'u Darojatil Harooroh",
+      "arti_indo": "Demam/Suhu Tinggi",
+      "audio_url": ""
+    },
+    {
+      "id": 81,
+      "material_id": 2,
+      "kata_arab": "أَلَمٌ فِي الْحَلْقِ",
+      "transliterasi": "Alam fil Halqi",
+      "arti_indo": "Sakit Tenggorokan",
+      "audio_url": ""
+    },
+    {
+      "id": 82,
+      "material_id": 2,
+      "kata_arab": "الْإِجْرَاءَاتُ",
+      "transliterasi": "Al ijrooaat",
+      "arti_indo": "Prosedur/ Langka-langka",
+      "audio_url": ""
+    },
+    {
+      "id": 83,
+      "material_id": 2,
+      "kata_arab": "قَائِمَةُ الِانْتِظَارِ",
+      "transliterasi": "Qooimatul Intidzoori",
+      "arti_indo": "Daftar Tunggu",
+      "audio_url": ""
+    },
+    {
+      "id": 84,
+      "material_id": 2,
+      "kata_arab": "الْاسْتِمَارَةُ",
+      "transliterasi": "Al istimaarotu",
+      "arti_indo": "Formulir",
+      "audio_url": ""
+    },
+    {
+      "id": 85,
+      "material_id": 2,
+      "kata_arab": "غُرْفَةُ الطَّبِيبِ",
+      "transliterasi": "Gurfatut tobiib",
+      "arti_indo": "Ruang Dokter",
+      "audio_url": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "material_id": 1,
+      "nomor_soal": 1,
+      "pertanyaan": "(صَيْدَلِيَّةٌ) ما هو المعنى الصحيح لكلمة؟[...]",
+      "kunci_jawaban": "Apotek",
+      "kata_kunci": "Apotek",
+      "pembahasan": "",
+      "pilihan": [
+        "Rumah Sakit",
+        "Apotek",
+        "Dokter",
+        "Obat"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 2,
+      "material_id": 1,
+      "nomor_soal": 2,
+      "pertanyaan": "(مِقْيَاسُ الْحَرَارَةِ) بناءً على المفردات الطبية، ما هو المعنى الصحيح لـ[....]",
+      "kunci_jawaban": "Termometer",
+      "kata_kunci": "Termometer",
+      "pembahasan": "",
+      "pilihan": [
+        "Termometer",
+        "Stetoskop",
+        "Suntikan",
+        "Resep Dokter"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 3,
+      "material_id": 1,
+      "nomor_soal": 3,
+      "pertanyaan": "لِمَ يَسْتَأْذِنُ حَمْدَانُ لِلْعَمَلِ فِي نَصِّ الْقِرَاءَةِ؟[...]",
+      "kunci_jawaban": "لِأَنَّهُ يَشْعُرُ بِارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ وَالصُّدَاعِ",
+      "kata_kunci": "لِأَنَّهُ يَشْعُرُ بِارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ وَالصُّدَاعِ",
+      "pembahasan": "",
+      "pilihan": [
+        "لِأَنَّهُ يُرِيدُ السَّفَرَ خَارِجَ الْمَدِينَةِ",
+        "لِأَنَّهُ يَشْعُرُ بِارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ وَالصُّدَاعِ",
+        "لِأَنَّهُ يَذْهَبُ إِلَى الصَّيْدَلِيَّةِ لِشِرَاءِ الدَّوَاءِ",
+        "لِأَنَّهُ يَزُورُ صَدِيقَهُ فِي الْمُسْتَشْفَى"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 4,
+      "material_id": 1,
+      "nomor_soal": 4,
+      "pertanyaan": "بِمَ قَاسَ أَبُوْهُ دَرَجَةَ حَرَارَتِهِ فِي الْبَيْتِ؟[...]",
+      "kunci_jawaban": "بِمِقْيَاسِ الْحَرَارَةِ",
+      "kata_kunci": "بِمِقْيَاسِ الْحَرَارَةِ",
+      "pembahasan": "",
+      "pilihan": [
+        "بِالْيَدِ الْمُبَاشَرَةِ",
+        "بِمِقْيَاسِ الْحَرَارَةِ",
+        "بِالسَّمَّاعَةِ الطِّبِّيَّةِ",
+        "بِجِهَازِ ضَغْطِ الدَّمِ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 5,
+      "material_id": 1,
+      "nomor_soal": 5,
+      "pertanyaan": "مَا هُوَ سَبَبُ ارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ فِي جَسَدِ حَمْدَانَ؟[...]",
+      "kunci_jawaban": "اَلْإِلْتِهَابُ دَاخِلَ الْحَلْقِ",
+      "kata_kunci": "اَلْإِلْتِهَابُ دَاخِلَ الْحَلْقِ",
+      "pembahasan": "",
+      "pilihan": [
+        "اَلْإِلْتِهَابُ دَاخِلَ الْحَلْقِ",
+        "اَلْإِسْهَالُ وَالزُّكَامُ الشَّدِيدُ",
+        "صُدَاعٌ فِي الرَّأْسِ",
+        "سُعَالٌ قَوِيٌّ فِي الصَّدْرِ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 6,
+      "material_id": 1,
+      "nomor_soal": 6,
+      "pertanyaan": "مَا مَعْنَى كَلِمَةِ (سُعَالٌ) فِي الْمُفْرَدَاتِ الطِّبِّيَّةِ؟[...]",
+      "kunci_jawaban": "Batuk",
+      "kata_kunci": "Batuk",
+      "pembahasan": "",
+      "pilihan": [
+        "Pilek",
+        "Diare",
+        "Batuk",
+        "Demam"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 7,
+      "material_id": 1,
+      "nomor_soal": 7,
+      "pertanyaan": "كَمْ مَرَّةً أَمَرَ الطَّبِيبُ حَمْدَانَ بِتَنَاوُلِ الدَّوَاءِ فِي الْيَوْمِ؟[...]",
+      "kunci_jawaban": "ثَلَاثَ مَرَّاتٍ فِي الْيَوْمِ",
+      "kata_kunci": "ثَلَاثَ مَرَّاتٍ فِي الْيَوْمِ",
+      "pembahasan": "",
+      "pilihan": [
+        "مَرَّةً وَاحِدَةً فِي الْيَوْمِ",
+        "مَرَّتَيْنِ فِي الْيَوْمِ",
+        "ثَلَاثَ مَرَّاتٍ فِي الْيَوْمِ",
+        "أَرْبَعَ مَرَّاتٍ فِي الْيَوْمِ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 8,
+      "material_id": 1,
+      "nomor_soal": 8,
+      "pertanyaan": "مَاذَا طَلَبَ الطَّبِيبُ مِنَ الْمَرِيضِ أَنْ يَفْعَلَ بِالنِّسْبَةِ لِلدُّخَانِ؟[...]",
+      "kunci_jawaban": "لَا تَشْرَبِ الدُّخَانَ وَابْتَعِدْ مِنَ الْمُدَّخِنِينَ",
+      "kata_kunci": "لَا تَشْرَبِ الدُّخَانَ وَابْتَعِدْ مِنَ الْمُدَّخِنِينَ",
+      "pembahasan": "",
+      "pilihan": [
+        "اشْرَبِ الدُّخَانَ كَثِيرًا",
+        "اذْهَبْ إِلَى الْمُسْتَشْفَى مُبَاشَرَةً",
+        "اسْتَرِحْ رَاحَةً كَافِيَةً",
+        "لَا تَشْرَبِ الدُّخَانَ وَابْتَعِدْ مِنَ الْمُدَّخِنِينَ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 9,
+      "material_id": 1,
+      "nomor_soal": 9,
+      "pertanyaan": "مَا مَعْنَى كَلِمَةِ (دُخَانٌ) فِي نَصِّ الْقِرَاءَةِ؟[...]",
+      "kunci_jawaban": "Asap/ Rokok",
+      "kata_kunci": "Asap/ Rokok",
+      "pembahasan": "",
+      "pilihan": [
+        "Udara Bersih",
+        "Asap/ Rokok",
+        "Obat Medis",
+        "Air Dingin"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 10,
+      "material_id": 1,
+      "nomor_soal": 10,
+      "pertanyaan": "مَاذَا طَلَبَ الطَّبِيبُ مِنْ حَمْدَانَ أَنْ يُكْثِرَ مِنْ أَكْلِهِ لِشِفَائِهِ؟[...]",
+      "kunci_jawaban": "الْخَضْرَوَاتِ وَالْفَوَاكِهِ",
+      "kata_kunci": "الْخَضْرَوَاتِ وَالْفَوَاكِهِ",
+      "pembahasan": "",
+      "pilihan": [
+        "الْخَضْرَوَاتِ وَالْفَوَاكِهِ",
+        "اللُُّحُومَ وَالدَّوَاجِنَ",
+        "السَّكَرِيَّاتِ وَالْحَلْوَيَاتِ",
+        "الطَّعَامَ السَّرِيعَ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 11,
+      "material_id": 2,
+      "nomor_soal": 1,
+      "pertanyaan": "لِمَاذَا غَابَ خَلِيلٌ عَنِ الْعَمَلِ؟[...]",
+      "kunci_jawaban": "لِأَنَّهُ يَشْعُرُ بِالصُّدَاعِ وَارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ",
+      "kata_kunci": "لِأَنَّهُ يَشْعُرُ بِالصُّدَاعِ وَارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ",
+      "pembahasan": "",
+      "pilihan": [
+        "لِأَنَّهُ يَشْعُرُ بِالصُّدَاعِ وَارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ",
+        "لِأَنَّهُ يُرِيْدُ السَّفَرَ",
+        "لِأَنَّهُ يُرِيْدُ الرَّاحَةَ",
+        "لِأَنَّهُ مَشْغُوْلٌ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 12,
+      "material_id": 2,
+      "nomor_soal": 2,
+      "pertanyaan": "بِمَاذَا قَاسَ الْأَبُ دَرَجَةَ حَرَارَةِ خَلِيلٍ؟[...]",
+      "kunci_jawaban": "بِمِقْيَاسِ الْحَرَارَةِ",
+      "kata_kunci": "بِمِقْيَاسِ الْحَرَارَةِ",
+      "pembahasan": "",
+      "pilihan": [
+        "بِالْمِيزَانِ",
+        "بِمِقْيَاسِ الْحَرَارَةِ",
+        "بِالسَّاعَةِ",
+        "بِالْقَلَمِ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 13,
+      "material_id": 2,
+      "nomor_soal": 3,
+      "pertanyaan": "كَمْ دَرَجَةً حَرَارَةُ جَسَدِ خَلِيلٍ؟[...]",
+      "kunci_jawaban": "أَرْبَعُونَ دَرَجَةً",
+      "kata_kunci": "أَرْبَعُونَ دَرَجَةً",
+      "pembahasan": "",
+      "pilihan": [
+        "ثَلَاثُونَ دَرَجَةً",
+        "خَمْسَ وَثَلَاثُونَ دَرَجَةً",
+        "أَرْبَعُونَ دَرَجَةً",
+        "خَمْسَ وَأَرْبَعُونَ دَرَجَةً"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 14,
+      "material_id": 2,
+      "nomor_soal": 4,
+      "pertanyaan": "إِلَى أَيْنَ ذَهَبَ خَلِيلٌ مَعَ أَبِيهِ؟[...]",
+      "kunci_jawaban": "إِلَى الْمُسْتَشْفَى",
+      "kata_kunci": "إِلَى الْمُسْتَشْفَى",
+      "pembahasan": "",
+      "pilihan": [
+        "إِلَى الْمَدْرَسَةِ",
+        "إِلَى السُّوْقِ",
+        "إِلَى الْمَسْجِدِ",
+        "إِلَى الْمُسْتَشْفَى"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 15,
+      "material_id": 2,
+      "nomor_soal": 5,
+      "pertanyaan": "مَنْ سَيُفَحِّصُ خَلِيلًا فِي الْمُسْتَشْفَى؟[...]",
+      "kunci_jawaban": "الطَّبِيبُ",
+      "kata_kunci": "الطَّبِيبُ",
+      "pembahasan": "",
+      "pilihan": [
+        "الْمُمَرِّضَةُ",
+        "الطَّبِيبُ",
+        "الْمُعَلِّمُ",
+        "الْمُوَظَّفُ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 16,
+      "material_id": 2,
+      "nomor_soal": 6,
+      "pertanyaan": "هَلْ كَانَ عِنْدَ خَلِيلٍ مَوْعِدٌ مَعَ الطَّبِيبِ؟[...]",
+      "kunci_jawaban": "لَا، مَا عِنْدَهُ مَوْعِدٌ",
+      "kata_kunci": "لَا، مَا عِنْدَهُ مَوْعِدٌ",
+      "pembahasan": "",
+      "pilihan": [
+        "نَعَمْ، كَانَ عِنْدَهُ مَوْعِدٌ",
+        "نَعَمْ، مَوْعِدُهُ صَبَاحًا",
+        "لَا، مَا عِنْدَهُ مَوْعِدٌ",
+        "لَا، لَا يُرِيْدُ مُقَابَلَةَ الطَّبِيبِ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 17,
+      "material_id": 2,
+      "nomor_soal": 7,
+      "pertanyaan": "مَا الْأَعْرَاضُ الَّتِي يَشْعُرُ بِهَا خَلِيلٌ؟[...]",
+      "kunci_jawaban": "الصُّدَاعُ وَأَلَمُ الْحَنْجَرَةِ وَارْتِفَاعُ الْحَرَارَةِ",
+      "kata_kunci": "الصُّدَاعُ وَأَلَمُ الْحَنْجَرَةِ وَارْتِفَاعُ الْحَرَارَةِ",
+      "pembahasan": "",
+      "pilihan": [
+        "أَلَمُ الْبَطْنِ وَالسُّعَالُ",
+        "الصُّدَاعُ وَأَلَمُ الْحَنْجَرَةِ وَارْتِفَاعُ الْحَرَارَةِ",
+        "أَلَمُ الْأُذُنِ وَالْعَيْنِ",
+        "أَلَمُ الْأَسْنَانِ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 18,
+      "material_id": 2,
+      "nomor_soal": 8,
+      "pertanyaan": "مَاذَا نَصَحَ مُوَظَّفُ الْمُسْتَشْفَى خَلِيلًا؟[...]",
+      "kunci_jawaban": "أَنْ يُقَابِلَ الطَّبِيبَ الْمُتَخَصِّصَ بِالْحَنْجَرَةِ",
+      "kata_kunci": "أَنْ يُقَابِلَ الطَّبِيبَ الْمُتَخَصِّصَ بِالْحَنْجَرَةِ",
+      "pembahasan": "",
+      "pilihan": [
+        "أَنْ يُقَابِلَ الطَّبِيبَ الْمُتَخَصِّصَ بِالْحَنْجَرَةِ",
+        "أَنْ يَذْهَبَ إِلَى الْبَيْتِ",
+        "أَنْ يَتَنَاوَلَ الطَّعَامَ",
+        "أَنْ يَرْجِعَ إِلَى الْعَمَلِ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 19,
+      "material_id": 2,
+      "nomor_soal": 9,
+      "pertanyaan": "مَاذَا يَفْعَلُ خَلِيلٌ أَوَّلًا لِلْحُصُولِ عَلَى رَقْمِ الِانْتِظَارِ؟[...]",
+      "kunci_jawaban": "يَضْغَطُ عَلَى الْجِهَازِ",
+      "kata_kunci": "يَضْغَطُ عَلَى الْجِهَازِ",
+      "pembahasan": "",
+      "pilihan": [
+        "يَمْلَأُ الِاسْتِمَارَةَ",
+        "يَدْخُلُ غُرْفَةَ الطَّبِيبِ",
+        "يَضْغَطُ عَلَى الْجِهَازِ",
+        "يَذْهَبُ إِلَى الصَّيْدَلِيَّةِ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 20,
+      "material_id": 2,
+      "nomor_soal": 10,
+      "pertanyaan": "مَاذَا يَفْعَلُ خَلِيلٌ بَعْدَ أَنْ يَدْعُوَهُ الْمُوَظَّفُ؟[...]",
+      "kunci_jawaban": "يَقُومُ بِالتَّسْجِيلِ وَيَمْلَأُ الِاسْتِمَارَةَ",
+      "kata_kunci": "يَقُومُ بِالتَّسْجِيلِ وَيَمْلَأُ الِاسْتِمَارَةَ",
+      "pembahasan": "",
+      "pilihan": [
+        "يَرْجِعُ إِلَى الْبَيْتِ",
+        "يَقُومُ بِالتَّسْجِيلِ وَيَمْلَأُ الِاسْتِمَارَةَ",
+        "يَذْهَبُ إِلَى السُّوْقِ",
+        "يَتَنَاوَلُ الدَّوَاءَ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 21,
+      "material_id": 3,
+      "nomor_soal": 1,
+      "pertanyaan": "حُرُوفُ الْمُضَارَعَةِ هِيَ[...]",
+      "kunci_jawaban": "أ – ن – ي – ت",
+      "kata_kunci": "أ – ن – ي – ت",
+      "pembahasan": "",
+      "pilihan": [
+        "أ – ن – ي – ت",
+        "أ – ب – ي – ت",
+        "ن – م – ي – ت",
+        "أ – ن – ك – ي"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 22,
+      "material_id": 3,
+      "nomor_soal": 2,
+      "pertanyaan": "الْفِعْلُ الْمُضَارِعُ مِنْ «شَعَرَ» لِلضَّمِيرِ «هُوَ» هُوَ[...]",
+      "kunci_jawaban": "يَشْعُرُ",
+      "kata_kunci": "يَشْعُرُ",
+      "pembahasan": "",
+      "pilihan": [
+        "تَشْعُرُ",
+        "يَشْعُرُ",
+        "أَشْعُرُ",
+        "نَشْعُرُ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 23,
+      "material_id": 3,
+      "nomor_soal": 3,
+      "pertanyaan": "الْفِعْلُ الْمُضَارِعُ مِنْ «جَعَلَ» لِلضَّمِيرِ «هُمْ» هُوَ[...]",
+      "kunci_jawaban": "يَجْعَلُونَ",
+      "kata_kunci": "يَجْعَلُونَ",
+      "pembahasan": "",
+      "pilihan": [
+        "يَجْعَلَانِ",
+        "تَجْعَلُونَ",
+        "يَجْعَلُونَ",
+        "يَجْعَلْنَ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 24,
+      "material_id": 3,
+      "nomor_soal": 4,
+      "pertanyaan": "الْفِعْلُ الْمُضَارِعُ مِنْ «قَالَ» لِلضَّمِيرِ «هِيَ» هُوَ[...]",
+      "kunci_jawaban": "تَقُولُ",
+      "kata_kunci": "تَقُولُ",
+      "pembahasan": "",
+      "pilihan": [
+        "يَقُولُ",
+        "أَقُولُ",
+        "نَقُولُ",
+        "تَقُولُ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 25,
+      "material_id": 3,
+      "nomor_soal": 5,
+      "pertanyaan": "الْفِعْلُ الْمُضَارِعُ مِنْ «سَاعَدَ» لِلضَّمِيرِ «هُمَا» (لِلْمُؤَنَّثَتَيْنِ) هُوَ[...]",
+      "kunci_jawaban": "تُسَاعِدَانِ",
+      "kata_kunci": "تُسَاعِدَانِ",
+      "pembahasan": "",
+      "pilihan": [
+        "يُسَاعِدَانِ",
+        "تُسَاعِدَانِ",
+        "تُسَاعِدُونَ",
+        "تُسَاعِدْنَ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 26,
+      "material_id": 3,
+      "nomor_soal": 6,
+      "pertanyaan": "لْفِعْلُ الْمُضَارِعُ مِنْ «اتَّصَلَ» لِلضَّمِيرِ «أَنَا» هُوَ[...]",
+      "kunci_jawaban": "أَتَّصِلُ",
+      "kata_kunci": "أَتَّصِلُ",
+      "pembahasan": "",
+      "pilihan": [
+        "نَتَّصِلُ",
+        "تَتَّصِلُ",
+        "يَتَّصِلُ",
+        "أَتَّصِلُ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 27,
+      "material_id": 3,
+      "nomor_soal": 7,
+      "pertanyaan": "الْفِعْلُ الْمُضَارِعُ مِنْ «شَعَرَ» لِلضَّمِيرِ «نَحْنُ» هُوَ[...]",
+      "kunci_jawaban": "نَشْعُرُ",
+      "kata_kunci": "نَشْعُرُ",
+      "pembahasan": "",
+      "pilihan": [
+        "نَشْعُرُ",
+        "أَشْعُرُ",
+        "تَشْعُرُ",
+        "يَشْعُرُونَ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 28,
+      "material_id": 3,
+      "nomor_soal": 8,
+      "pertanyaan": "الْفِعْلُ الْمُضَارِعُ مِنْ «جَعَلَ» لِلضَّمِيرِ «أَنْتِ» هُوَ[...]",
+      "kunci_jawaban": "تَجْعَلِينَ",
+      "kata_kunci": "تَجْعَلِينَ",
+      "pembahasan": "",
+      "pilihan": [
+        "تَجْعَلُ",
+        "تَجْعَلُونَ",
+        "تَجْعَلْنَ",
+        "تَجْعَلِينَ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 29,
+      "material_id": 3,
+      "nomor_soal": 9,
+      "pertanyaan": "الْفِعْلُ الْمُضَارِعُ مِنْ «قَالَ» لِلضَّمِيرِ «أَنْتُمْ» هُوَ[...]",
+      "kunci_jawaban": "تَقُولُونَ",
+      "kata_kunci": "تَقُولُونَ",
+      "pembahasan": "",
+      "pilihan": [
+        "تَقُولُونَ",
+        "تَقُولِينَ",
+        "تَقُولْنَ",
+        "يَقُولُونَ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    },
+    {
+      "id": 30,
+      "material_id": 3,
+      "nomor_soal": 10,
+      "pertanyaan": "أَكْمِلِ الْجُمْلَةَ بِالْفِعْلِ الْمُضَارِعِ الْمُنَاسِبِ:\nالْمُسْلِمَاتُ [...] إِلَى الْمَسْجِدِ.",
+      "kunci_jawaban": "يَذْهَبْنَ",
+      "kata_kunci": "يَذْهَبْنَ",
+      "pembahasan": "",
+      "pilihan": [
+        "يَذْهَبُ",
+        "يَذْهَبُونَ",
+        "يَذْهَبْنَ",
+        "تَذْهَبَانِ"
+      ],
+      "kalimat_sebelum": "",
+      "kalimat_sesudah": "",
+      "audio_url": ""
+    }
+  ],
+  "scores": [
+    {
+      "id": 13,
+      "user_id": 7,
+      "material_id": 3,
+      "nilai": 90,
+      "jawaban_benar": 9,
+      "total_soal": 10,
+      "tanggal": "2026-11-29 11:58:18",
+      "jawaban_user": {
+        "21": "أ – ن – ي – ت",
+        "22": "يَشْعُرُ",
+        "23": "يَجْعَلُونَ",
+        "24": "تَقُولُ",
+        "25": "تُسَاعِدُونَ",
+        "26": "أَتَّصِلُ",
+        "27": "نَشْعُرُ",
+        "28": "تَجْعَلِينَ",
+        "29": "تَقُولُونَ",
+        "30": "يَذْهَبْنَ"
+      },
+      "nama_lengkap": "manda",
+      "kelas": "XI F1",
+      "email": "manda123@gmail.com",
+      "judul_indo": "Tashrif Fi'il Mudhori al-Lughowi",
+      "nomor_materi": 3
+    },
+    {
+      "id": 12,
+      "user_id": 7,
+      "material_id": 2,
+      "nilai": 50,
+      "jawaban_benar": 5,
+      "total_soal": 10,
+      "tanggal": "2026-11-29 11:56:58",
+      "jawaban_user": {
+        "11": "لِأَنَّهُ يَشْعُرُ بِالصُّدَاعِ وَارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ",
+        "12": "بِالسَّاعَةِ",
+        "13": "ثَلَاثُونَ دَرَجَةً",
+        "14": "إِلَى الْمُسْتَشْفَى",
+        "15": "الطَّبِيبُ",
+        "16": "لَا، مَا عِنْدَهُ مَوْعِدٌ",
+        "17": "الصُّدَاعُ وَأَلَمُ الْحَنْجَرَةِ وَارْتِفَاعُ الْحَرَارَةِ",
+        "18": "أَنْ يَتَنَاوَلَ الطَّعَامَ",
+        "19": "يَدْخُلُ غُرْفَةَ الطَّبِيبِ",
+        "20": "يَذْهَبُ إِلَى السُّوْقِ"
+      },
+      "nama_lengkap": "manda",
+      "kelas": "XI F1",
+      "email": "manda123@gmail.com",
+      "judul_indo": "Di Rumah",
+      "nomor_materi": 2
+    },
+    {
+      "id": 11,
+      "user_id": 7,
+      "material_id": 1,
+      "nilai": 70,
+      "jawaban_benar": 7,
+      "total_soal": 10,
+      "tanggal": "2026-11-29 11:54:23",
+      "jawaban_user": {
+        "1": "Apotek",
+        "2": "Termometer",
+        "3": "لِأَنَّهُ يُرِيدُ السَّفَرَ خَارِجَ الْمَدِينَةِ",
+        "4": "بِمِقْيَاسِ الْحَرَارَةِ",
+        "5": "اَلْإِسْهَالُ وَالزُّكَامُ الشَّدِيدُ",
+        "6": "Batuk",
+        "7": "ثَلَاثَ مَرَّاتٍ فِي الْيَوْمِ",
+        "8": "اشْرَبِ الدُّخَانَ كَثِيرًا",
+        "9": "Asap/ Rokok",
+        "10": "الْخَضْرَوَاتِ وَالْفَوَاكِهِ"
+      },
+      "nama_lengkap": "manda",
+      "kelas": "XI F1",
+      "email": "manda123@gmail.com",
+      "judul_indo": "Hamdan Sakit",
+      "nomor_materi": 1
+    }
+  ]
+}
