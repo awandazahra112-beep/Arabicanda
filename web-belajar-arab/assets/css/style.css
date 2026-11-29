@@ -1374,16 +1374,72 @@ a:hover {
     color: #94a3b8;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
+/* Responsive adjustments — Desktop & Mobile Polish */
+html, body {
+    overflow-x: clip;
+}
+
+@media (min-width: 901px) {
+    /* Pada mode desktop, navigasi atas sudah lengkap — sembunyikan bottom dock mobile agar tampilan bersih */
+    .app-dock,
+    .app-bottom-dock {
+        display: none !important;
+    }
+
+    .container {
+        padding: 2rem 1.5rem 2.5rem 1.5rem;
+    }
+
+    .app-footer {
+        padding: 1.5rem 1.5rem 1.75rem 1.5rem;
+    }
+}
+
+@media (max-width: 900px) {
     .desktop-nav {
-        display: none; /* Disembunyikan di ponsel, beralih penuh ke bottom-dock navigation */
+        display: none;
+    }
+
+    .header-container {
+        padding: 0.65rem 1rem;
+        gap: 0.75rem;
+    }
+
+    .container {
+        padding: 1.25rem 1rem 5.8rem 1rem;
+    }
+
+    .app-dock {
+        padding: 0.4rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .app-footer {
+        padding: 1.25rem 1rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+@media (max-width: 768px) {
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1.35rem;
+        border-radius: 10px;
+    }
+
+    .brand-title {
+        font-size: 1.15rem;
+    }
+
+    .brand-subtitle {
+        font-size: 0.7rem;
     }
 
     .hero-card {
         flex-direction: column;
         align-items: flex-start;
-        padding: 1.6rem 1.4rem;
+        padding: 1.45rem 1.25rem;
+        margin-bottom: 1.5rem;
+        border-radius: 16px;
     }
 
     .hero-artwork {
@@ -1391,15 +1447,64 @@ a:hover {
     }
 
     .hero-title {
-        font-size: 1.45rem;
+        font-size: 1.4rem;
+    }
+
+    .hero-desc {
+        font-size: 0.88rem;
+        margin-bottom: 1rem;
+    }
+
+    .section-header {
+        margin-bottom: 1.15rem;
+        gap: 0.65rem;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
     }
 
     .materi-grid {
         grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .materi-card {
+        padding: 1.2rem;
+    }
+
+    .leaderboard-card {
+        padding: 1.15rem !important;
+        margin-bottom: 1.5rem;
+    }
+
+    .leaderboard-pill {
+        padding: 10px 12px !important;
+    }
+
+    .pill-name {
+        font-size: 0.86rem;
+    }
+
+    .pill-score {
+        font-size: 0.88rem;
+    }
+
+    .header-user {
+        gap: 0.5rem;
     }
 
     .header-user .user-meta {
         display: none;
+    }
+
+    .user-pill {
+        padding: 0.25rem;
+    }
+
+    .btn-logout {
+        padding: 0.45rem 0.6rem;
     }
 
     .logout-label {
@@ -1408,6 +1513,61 @@ a:hover {
 
     .dock-container {
         max-width: 100%;
+    }
+
+    /* Halaman Login & Register Mobile */
+    .auth-container {
+        padding: 1.25rem 0.9rem !important;
+    }
+
+    .auth-card {
+        padding: 1.35rem 1.15rem !important;
+        border-radius: 16px !important;
+    }
+
+    .auth-header h1 {
+        font-size: 1.65rem !important;
+    }
+
+    .auth-tabs {
+        gap: 0.4rem;
+    }
+
+    .auth-tab {
+        font-size: 0.82rem !important;
+        padding: 0.6rem 0.5rem !important;
+    }
+
+    .logout-confirm-card,
+    .auth-success-modal {
+        padding: 1.6rem 1.25rem 1.35rem 1.25rem;
+    }
+}
+
+@media (max-width: 440px) {
+    .container {
+        padding: 1rem 0.75rem 5.5rem 0.75rem;
+    }
+
+    .brand-subtitle {
+        display: none;
+    }
+
+    .hero-card {
+        padding: 1.2rem 1rem;
+    }
+
+    .hero-title {
+        font-size: 1.25rem;
+    }
+
+    .meta-pill {
+        font-size: 0.74rem !important;
+        padding: 0.28rem 0.65rem;
+    }
+
+    .logout-actions-grid {
+        grid-template-columns: 1fr;
     }
 }
 

@@ -1100,3 +1100,364 @@ body.admin-body {
     color: #64748b;
     border-radius: 0 0 var(--admin-radius-sm) var(--admin-radius-sm);
 }
+
+/* ========================================================
+   RESPONSIVE LAYOUT — DESKTOP, TABLET & MOBILE (ADMIN)
+   ======================================================== */
+html, body.admin-body {
+    overflow-x: clip;
+}
+
+.table-responsive-admin {
+    -webkit-overflow-scrolling: touch;
+}
+
+.modern-table td .btn-admin-sm {
+    white-space: nowrap;
+}
+
+.rich-editor-content {
+    overflow-x: auto;
+}
+
+/* Desktop wide polish */
+@media (min-width: 1100px) {
+    .admin-nav-container,
+    .admin-layout {
+        max-width: 1360px;
+    }
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+    }
+
+    .admin-card {
+        padding: 1.65rem 1.75rem;
+    }
+}
+
+/* Tablet layout */
+@media (max-width: 1024px) {
+    .admin-nav-container {
+        padding: 0.75rem 1.1rem;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .admin-user-info {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .admin-layout {
+        margin: 1.15rem auto 2.5rem;
+        padding: 0 1rem;
+    }
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .admin-card {
+        padding: 1.25rem;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .admin-nav-container {
+        padding: 0.7rem 0.85rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.65rem;
+    }
+
+    .admin-brand .brand-link {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .brand-title {
+        font-size: 0.95rem;
+    }
+
+    .sqlite-badge-nav {
+        font-size: 0.68rem;
+        padding: 0.2rem 0.55rem;
+        margin-left: auto;
+    }
+
+    .admin-user-info {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.45rem;
+    }
+
+    .user-chip {
+        padding: 0.25rem 0.6rem;
+        font-size: 0.78rem;
+    }
+
+    .admin-user-info .btn-admin-sm {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.74rem;
+    }
+
+    .admin-layout {
+        margin: 0.9rem auto 2rem;
+        padding: 0 0.75rem;
+    }
+
+    /* Tab navigasi geser horizontal yang rapi di layar HP */
+    .admin-tabs-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 6px 8px;
+        gap: 6px;
+        margin-bottom: 1rem;
+        border-radius: 12px;
+    }
+
+    .admin-tabs-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .admin-tab-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 0.52rem 0.85rem;
+        font-size: 0.8rem;
+        gap: 6px;
+    }
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .admin-stat-card {
+        padding: 0.95rem 0.85rem;
+        gap: 0.75rem;
+        border-radius: 12px;
+    }
+
+    .stat-icon-box {
+        width: 42px;
+        height: 42px;
+        font-size: 1.3rem;
+        border-radius: 10px;
+    }
+
+    .stat-label-text {
+        font-size: 0.68rem;
+    }
+
+    .stat-value-text {
+        font-size: 1.35rem;
+    }
+
+    .stat-subtext {
+        font-size: 0.7rem;
+    }
+
+    .admin-card {
+        padding: 1rem 0.9rem;
+        margin-bottom: 1rem;
+        border-radius: 14px;
+    }
+
+    .admin-card-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.8rem;
+    }
+
+    .card-title-group h4 {
+        font-size: 1.02rem;
+    }
+
+    .card-subtitle {
+        font-size: 0.78rem;
+    }
+
+    .admin-card-header > .btn-admin,
+    .admin-card-header > div {
+        width: 100%;
+    }
+
+    .admin-card-header > .btn-admin {
+        justify-content: center;
+    }
+
+    .admin-form-box {
+        padding: 1rem 0.9rem;
+        margin-bottom: 1.25rem;
+        border-radius: 12px;
+    }
+
+    .admin-form-header {
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.65rem;
+        gap: 0.5rem;
+    }
+
+    .admin-form-header h4 {
+        font-size: 0.98rem;
+    }
+
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .form-group-admin {
+        margin-bottom: 0.9rem;
+    }
+
+    .form-control-admin {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.88rem;
+    }
+
+    /* Filter Bar & KKM Cards */
+    .admin-filter-bar {
+        padding: 0.85rem;
+        gap: 0.75rem;
+    }
+
+    .filter-item {
+        width: 100%;
+        flex: 1 1 100% !important;
+        min-width: 0 !important;
+    }
+
+    .filter-item select,
+    .filter-item input {
+        width: 100%;
+        min-width: 0 !important;
+    }
+
+    .kkm-metric-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .kkm-metric-card {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .kkm-number {
+        font-size: 1.35rem;
+    }
+
+    .kkm-label {
+        font-size: 0.7rem;
+    }
+
+    /* Tabel Data Modern */
+    .modern-table {
+        font-size: 0.82rem;
+    }
+
+    .modern-table th {
+        padding: 0.65rem 0.75rem;
+        font-size: 0.72rem;
+    }
+
+    .modern-table td {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .text-arabic-cell {
+        font-size: 1.08rem;
+    }
+
+    /* Rich Editor & Table Picker Mobile */
+    .rich-editor-toolbar {
+        padding: 6px 8px;
+        gap: 4px;
+    }
+
+    .re-toolbar-sep {
+        display: none;
+    }
+
+    .re-btn {
+        padding: 5px 8px;
+        font-size: 0.76rem;
+    }
+
+    .re-table-popover {
+        left: 0;
+        width: min(252px, calc(100vw - 2.5rem));
+        padding: 10px;
+    }
+
+    .re-grid-cell {
+        width: 20px;
+        height: 20px;
+    }
+
+    .rich-editor-tablebar {
+        padding: 6px 8px;
+        gap: 4px;
+    }
+
+    .re-tbtn {
+        padding: 4px 7px;
+        font-size: 0.72rem;
+    }
+
+    .rich-editor-content {
+        min-height: 145px;
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    .rich-editor-content.arabic-rich-content {
+        font-size: 1.15rem;
+        line-height: 1.9;
+    }
+
+    .rich-editor-content table th,
+    .rich-editor-content table td {
+        padding: 6px 8px;
+        min-width: 52px;
+    }
+
+    .admin-toast {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        max-width: none;
+        padding: 0.85rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Layar HP sangat kecil */
+@media (max-width: 440px) {
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kkm-metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sqlite-badge-nav {
+        display: none;
+    }
+
+    .admin-user-info {
+        justify-content: flex-start;
+    }
+}
